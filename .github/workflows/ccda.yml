@@ -6,6 +6,9 @@ on:
       crawls:
         description: Common Crawl ids, space separated (e.g. CC-MAIN-2013-20 CC-MAIN-2014-10)
         required: true
+      merge:
+        description: Merge all crawls into da-pointers (true/false)
+        default: "false"
       max_files:
         description: Index files per crawl (0 = all)
         default: "0"
@@ -41,5 +44,22 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: ccda-${{ matrix.crawl }}
-          path: ccda-*.tsv
+          path: ccda-*.tsv.gz
+          retention-days: 30
+  merge:
+    needs: scan
+    if: ${{ always() && inputs.merge == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ccda-CC-MAIN-*
+          path: parts
+          merge-multiple: true
+      - run: python3 ccmerge.py parts da-pointers.tsv.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: da-pointers
+          path: da-pointers.tsv.gz
           retention-days: 30

@@ -1,11 +1,11 @@
 """deviantART pages in Common Crawl's URL index (2013-2019, when deviantART still had categories).
 
   python3 ccda.py CRAWL [MAX_FILES]
-    -> ccda-<CRAWL>.tsv: kind, url, status, warc_filename, offset, length
-       kind = browse (old category listing pages under /customization/) or art (item pages whose
-       title slug suggests a skin/theme); a summary line with total item-page counts goes to stdout.
+    -> ccda-<CRAWL>.tsv.gz: kind, url, status, warc_filename, offset, length, slugmatch
+       kind = browse (old category listing pages under /customization/) or art (every item page;
+       slugmatch=1 when the title slug suggests a skin/theme); a summary line goes to stdout.
 """
-import gzip, re, sys, urllib.request
+import gzip, io, re, sys, urllib.request
 import duckdb
 
 BASE = "https://data.commoncrawl.org/"
@@ -22,7 +22,7 @@ print(crawl, len(files), "index files", flush=True)
 
 con = duckdb.connect()
 con.sql("INSTALL httpfs; LOAD httpfs; SET http_retries=8; SET http_retry_wait_ms=2000;")
-out = open(f"ccda-{crawl}.tsv", "w")
+out = gzip.open(f"ccda-{crawl}.tsv.gz", "wt")
 art_total = browse = art_kept = 0
 for i, f in enumerate(files):
     rows = con.execute(
@@ -36,10 +36,9 @@ for i, f in enumerate(files):
             kind = "browse"; browse += 1
         else:
             art_total += 1
-            if not re.search(SLUG, p):
-                continue
-            kind = "art"; art_kept += 1
-        out.write("\t".join(str(x) for x in (kind, url, status, wf, off, ln)) + "\n")
-    out.flush()
+            kind = "art"
+            art_kept += bool(re.search(SLUG, p))
+        sm = int(bool(re.search(SLUG, p))) if kind == "art" else 0
+        out.write("\t".join(str(x) for x in (kind, url, status, wf, off, ln, sm)) + "\n")
     print(f"{i + 1}/{len(files)} files: {art_total} item pages, {art_kept} with skin-like slugs, {browse} category pages", flush=True)
 print(f"SUMMARY {crawl}: {art_total} item pages, {art_kept} with skin-like slugs, {browse} category pages", flush=True)
