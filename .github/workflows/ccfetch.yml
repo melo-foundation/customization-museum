@@ -1,0 +1,110 @@
+name: ccfetch
+
+on:
+  workflow_dispatch:
+    inputs:
+      ptr_run:
+        description: ccda run id holding the da-pointers artifact
+        required: true
+      shards:
+        description: Shards per phase
+        default: "20"
+      resume_run:
+        description: Earlier ccfetch run id to resume from (optional)
+        default: ""
+      phase2:
+        description: Run phase 2 (other items by skin authors)
+        default: "true"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.s.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: s
+        run: echo "shards=$(seq 0 $(( ${{ inputs.shards }} - 1 )) | jq -sc .)" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with: {name: da-pointers, run-id: "${{ inputs.ptr_run }}", github-token: "${{ github.token }}"}
+      - run: python3 ccplan.py 1 da-pointers.tsv.gz list1.tsv.gz
+      - uses: actions/upload-artifact@v4
+        with: {name: list1, path: list1.tsv.gz, retention-days: 30}
+
+  fetch1:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        shard: ${{ fromJson(needs.plan.outputs.shards) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: list1}
+      - uses: actions/download-artifact@v4
+        if: ${{ inputs.resume_run != '' }}
+        continue-on-error: true
+        with: {name: "f1-${{ matrix.shard }}", run-id: "${{ inputs.resume_run }}", github-token: "${{ github.token }}", path: prev}
+      - run: |
+          cp prev/out.jsonl.gz out.jsonl.gz 2>/dev/null || true
+          mkdir -p res
+          python3 ccfetch.py list1.tsv.gz out.jsonl.gz --shard ${{ matrix.shard }}/${{ inputs.shards }} --budget 18500 --workers 6 --resume out.jsonl.gz
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "f1-${{ matrix.shard }}", path: out.jsonl.gz, retention-days: 30}
+
+  mid:
+    needs: [plan, fetch1]
+    if: ${{ always() && needs.plan.result == 'success' && inputs.phase2 == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: da-pointers, run-id: "${{ inputs.ptr_run }}", github-token: "${{ github.token }}"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "f1-*", path: res1}
+      - run: python3 ccplan.py 2 da-pointers.tsv.gz list2.tsv.gz res1
+      - uses: actions/upload-artifact@v4
+        with: {name: list2, path: list2.tsv.gz, retention-days: 30}
+
+  fetch2:
+    needs: [plan, mid]
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        shard: ${{ fromJson(needs.plan.outputs.shards) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: list2}
+      - uses: actions/download-artifact@v4
+        if: ${{ inputs.resume_run != '' }}
+        continue-on-error: true
+        with: {name: "f2-${{ matrix.shard }}", run-id: "${{ inputs.resume_run }}", github-token: "${{ github.token }}", path: prev}
+      - run: |
+          cp prev/out.jsonl.gz out.jsonl.gz 2>/dev/null || true
+          python3 ccfetch.py list2.tsv.gz out.jsonl.gz --shard ${{ matrix.shard }}/${{ inputs.shards }} --budget 18500 --workers 6 --resume out.jsonl.gz
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "f2-${{ matrix.shard }}", path: out.jsonl.gz, retention-days: 30}
+
+  final:
+    needs: [fetch1, fetch2]
+    if: ${{ always() && needs.fetch1.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: "f[12]-*", path: res}
+      - run: find res -name '*.jsonl.gz' | xargs cat > da-categories.jsonl.gz; ls -la da-categories.jsonl.gz
+      - uses: actions/upload-artifact@v4
+        with: {name: da-categories, path: da-categories.jsonl.gz, retention-days: 30}
