@@ -5,7 +5,7 @@
        kind = browse (old category listing pages under /customization/) or art (every item page;
        slugmatch=1 when the title slug suggests a skin/theme); a summary line goes to stdout.
 """
-import gzip, io, re, sys, urllib.request
+import gzip, io, re, sys, time, urllib.request
 import duckdb
 
 BASE = "https://data.commoncrawl.org/"
@@ -25,11 +25,20 @@ con.sql("INSTALL httpfs; LOAD httpfs; SET http_retries=8; SET http_retry_wait_ms
 out = gzip.open(f"ccda-{crawl}.tsv.gz", "wt")
 art_total = browse = art_kept = 0
 for i, f in enumerate(files):
-    rows = con.execute(
-        """SELECT url_host_name, url_path, url, fetch_status, warc_filename, warc_record_offset, warc_record_length
-           FROM read_parquet(?) WHERE url_surtkey >= 'com,deviantart' AND url_surtkey < 'com,deviantart~'
-             AND url_host_registered_domain = 'deviantart.com'
-             AND (url_path LIKE '/art/%' OR url_path LIKE '%/customization%')""", [f]).fetchall()
+    for attempt in range(6):
+        try:
+            rows = con.execute(
+                """SELECT url_host_name, url_path, url, fetch_status, warc_filename, warc_record_offset, warc_record_length
+                   FROM read_parquet(?) WHERE url_surtkey >= 'com,deviantart' AND url_surtkey < 'com,deviantart~'
+                     AND url_host_registered_domain = 'deviantart.com'
+                     AND (url_path LIKE '/art/%' OR url_path LIKE '%/customization%')""", [f]).fetchall()
+            break
+        except Exception as e:
+            print("retry", attempt, str(e)[:120].replace("\n", " "), flush=True)
+            time.sleep(10 * (attempt + 1))
+    else:
+        print("giving up on", f, flush=True)
+        continue
     for host, path, url, status, wf, off, ln in rows:
         p = path.lower()
         if "/customization" in p and not p.startswith("/art/"):

@@ -9,12 +9,16 @@ on:
       merge:
         description: Merge all crawls into da-pointers (true/false)
         default: "false"
+      prev_run:
+        description: Earlier ccda run whose crawl parts are merged in (this run's parts win)
+        default: ""
       max_files:
         description: Index files per crawl (0 = all)
         default: "0"
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   plan:
@@ -52,6 +56,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        if: ${{ inputs.prev_run != '' }}
+        with:
+          pattern: ccda-CC-MAIN-*
+          path: parts
+          merge-multiple: true
+          run-id: ${{ inputs.prev_run }}
+          github-token: ${{ github.token }}
       - uses: actions/download-artifact@v4
         with:
           pattern: ccda-CC-MAIN-*
