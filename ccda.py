@@ -9,6 +9,7 @@ import gzip, re, sys, urllib.request
 import duckdb
 
 BASE = "https://data.commoncrawl.org/"
+# index files are sorted by SURT key: the range filter lets DuckDB skip row groups outside deviantart.com
 # words that show up in skin/theme item slugs; the category is read later from the stored page itself
 SLUG = r"(skin|theme|visual.?style|msstyle|uxtheme|winamp|wmp|media.?player|messenger|msn|wlm|plus|trillian|miranda|sonique|cursor|iconpackager|objectdock|rocketdock|windowblinds|stardock|xp|vista|luna|aero)"
 
@@ -26,7 +27,8 @@ art_total = browse = art_kept = 0
 for i, f in enumerate(files):
     rows = con.execute(
         """SELECT url_host_name, url_path, url, fetch_status, warc_filename, warc_record_offset, warc_record_length
-           FROM read_parquet(?) WHERE url_host_registered_domain = 'deviantart.com'
+           FROM read_parquet(?) WHERE url_surtkey >= 'com,deviantart' AND url_surtkey < 'com,deviantart~'
+             AND url_host_registered_domain = 'deviantart.com'
              AND (url_path LIKE '/art/%' OR url_path LIKE '%/customization%')""", [f]).fetchall()
     for host, path, url, status, wf, off, ln in rows:
         p = path.lower()
