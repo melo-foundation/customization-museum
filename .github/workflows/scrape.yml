@@ -39,6 +39,12 @@ jobs:
           DA_CLIENT_ID: ${{ secrets.DA_CLIENT_ID }}
           DA_CLIENT_SECRET: ${{ secrets.DA_CLIENT_SECRET }}
       - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: candidates
+          path: candidates/
+          if-no-files-found: ignore
+      - if: always()
         uses: actions/cache/save@v4
         with:
           path: .cache

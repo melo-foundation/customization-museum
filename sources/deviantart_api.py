@@ -80,10 +80,10 @@ BLOCK = re.compile(r"activat|loader|\bkms|crack|keygen|serial|\bpatch|wallpaper|
 VSX = re.compile(r"msstyles|visual ?_?styles?|uxtheme")
 SKINW = r"skins?|themes?|style|icons?"
 APPS = [  # (app, regex that must match the title)
-    ("Winamp 3/5 (Modern Skins)", r"(winamp ?3|winamp ?5 modern|winamp modern|wasabi|\.wal\b)"),
+    ("Winamp 3/5 (Modern Skins)", r"winamp.*(skin|\.wal\b|modern)|(skin|\.wal\b|modern).*winamp"),
     ("Windows Media Player", r"(wmp ?(9|10|11|12)? ?skins?|wmpskin|windows media player (skins?|themes?))"),
-    ("MSN / WLM", r"(messenger ?plus|msg ?plus|msgplus|msn (skin|theme)|wlm (skin|theme)|(live|msn) messenger (skin|theme))"),
-    ("Trillian", r"trillian"), ("Miranda NG", r"miranda"), ("Sonique", r"sonique"),
+    ("MSN / WLM", r"messenger ?plus|msg ?plus|plsk|msn (skin|theme)|wlm (skin|theme)|(live|msn) messenger (skin|theme)"),
+    ("Trillian", r"trillian"), ("Miranda NG", r"miranda ?(im|ng)\b|miranda skin|clist|tabsrmm"), ("Sonique", r"sonique"),
     ("Yahoo! Messenger", r"yahoo ?messenger"), ("Pidgin", r"pidgin"), ("Adium", r"adium"),
     ("Opera", r"opera (skin|theme)"), ("CursorXP", r"cursorxp"),
 ]
@@ -97,11 +97,11 @@ def plain(h):
 
 COMPAT = {
     VS: r"uxtheme|msstyles|visual ?style|resources.themes|ultrauxtheme|uxstyle|secureuxtheme|\bpatch|(windows|win) ?(xp|vista|7|8|10|11)|\bwin ?(xp|7|10|11)\b|\.theme\b|themepack",
-    "Winamp 3/5 (Modern Skins)": r"winamp ?3|winamp ?5|modern skin|\.wal\b|wasabi|freeform",
+    "Winamp 3/5 (Modern Skins)": r"winamp ?[35]|winamp.*modern|modern.*winamp|\.wal\b|wasabi skin",
     "Windows Media Player": r"\.wmz|\.wms|media player|wmp",
-    "MSN / WLM": r"messenger plus|msgplus|\.plsk|\.plsc|\bmsn\b|\bwlm\b|live messenger",
+    "MSN / WLM": r"messenger plus|msgplus|\.plsk|\.plsc|msn (skin|theme)|wlm (skin|theme)",
     "Sonique": r"\.sgf|sonique", "CursorXP": r"cursorxp|\.curxptheme",
-    "Trillian": r"trillian|\.xml|stixe", "Miranda NG": r"miranda", "Yahoo! Messenger": r"yahoo",
+    "Trillian": r"trillian|\.xml|stixe", "Miranda NG": r"miranda ?(im|ng)|clist|tabsrmm", "Yahoo! Messenger": r"yahoo",
     "Pidgin": r"pidgin", "Adium": r"adium", "Opera": r"opera",
 }
 
@@ -162,7 +162,7 @@ def scrape():
     def fetch_tags(ids):
         ids = [i for i in ids if i not in tags]
         for i in range(0, len(ids), 50):
-            j = api("/deviation/metadata", deviationids=ids[i:i + 50], ext_submission="false", ext_camera="false", ext_stats="false", ext_collection="false")
+            j = api("/deviation/metadata", **{"deviationids[]": ids[i:i + 50]}, ext_submission="false", ext_camera="false", ext_stats="false", ext_collection="false")
             for m in j.get("metadata", []):
                 tags[m["deviationid"]] = [t["tag_name"] for t in m.get("tags", []) if t.get("tag_name")]
                 descs[m["deviationid"]] = plain(m.get("description"))
@@ -176,7 +176,13 @@ def scrape():
             return app
         return None
 
-    fetch_tags([i for i, (h, d) in found.items() if d.get("is_downloadable")])
+    dl_ids = [i for i, (h, d) in found.items() if d.get("is_downloadable")]
+    fetch_tags(dl_ids)
+    missing = sum(1 for i in dl_ids if i not in tags)
+    empty = sum(1 for i in dl_ids if i in tags and not descs.get(i))
+    print(f"metadata: {len(dl_ids)} downloadable, {missing} without response, {empty} with empty description", flush=True)
+    if dl_ids and (missing > 0.05 * len(dl_ids) or empty > 0.2 * len(dl_ids)):
+        raise SystemExit("deviantart_api: descriptions missing for too many candidates; refusing to continue")
     # author expansion
     done = set()
     for rnd in range(2):
@@ -225,7 +231,14 @@ def scrape():
         ))
     from collections import Counter
     import random
+    assert all(found[o["id"][3:]][1].get("is_downloadable") for o in out)
     for o in random.sample(out, min(40, len(out))):
         print("SAMPLE", o["app"], "|", o["title"][:60], "|", o["page"], flush=True)
     print("per app:", dict(Counter(o["app"] for o in out)), flush=True)
+    if os.environ.get("DA_PUBLISH") != "1":
+        os.makedirs(os.path.join(ROOT, "candidates"), exist_ok=True)
+        with open(os.path.join(ROOT, "candidates", "deviantart_api.json"), "w", encoding="utf-8") as f:
+            json.dump(out, f, indent=1, ensure_ascii=False, sort_keys=True)
+        print(f"dry run: {len(out)} candidates written to candidates/deviantart_api.json (not published)", flush=True)
+        return []
     return out
