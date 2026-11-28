@@ -19,6 +19,9 @@ TARGET_S = re.compile(r'setTargeting\("SubCat",\s*\[([^\]]*)\]\)')
 OGT = re.compile(r'<meta property="og:title" content="([^"]*)"')
 TITLE = re.compile(r"<title>(.*?)</title>", re.S)
 SUB = re.compile(r'Submitted on</dt><dd><span[^>]*ts="(\d+)"')
+APPURL = re.compile(r'DeviantArt://deviation/([0-9A-Fa-f-]{36})')
+OGI = re.compile(r'<meta property="og:image" content="([^"]*)"')
+OGD = re.compile(r'<meta property="og:description" content="([^"]*)"')
 WDATE = re.compile(r"WARC-Date: (\S+)")
 
 
@@ -65,6 +68,15 @@ def parse(t):
         m = TITLE.search(t)
         if m:
             r["title"] = re.sub(r" (by .+ )?on DeviantArt$", "", html.unescape(m.group(1)), flags=re.I)
+    m = APPURL.search(t)
+    if m:
+        r["uuid"] = m.group(1).upper()
+    m = OGI.search(t)
+    if m:
+        r["img"] = html.unescape(m.group(1))
+    m = OGD.search(t)
+    if m:
+        r["desc"] = html.unescape(m.group(1))
     m = SUB.search(t)
     if m:
         r["sub"] = int(m.group(1))

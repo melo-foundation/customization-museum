@@ -1,0 +1,33 @@
+name: dacat
+
+on:
+  workflow_dispatch:
+    inputs:
+      cat_run:
+        description: ccfetch run id (da-categories artifact)
+        required: true
+      ptr_run:
+        description: ccda run id (da-pointers artifact)
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: da-categories, run-id: "${{ inputs.cat_run }}", github-token: "${{ github.token }}"}
+      - uses: actions/download-artifact@v4
+        with: {name: da-pointers, run-id: "${{ inputs.ptr_run }}", github-token: "${{ github.token }}"}
+      - run: python3 da_categories.py da-categories.jsonl.gz da-pointers.tsv.gz out
+        env:
+          DA_CLIENT_ID: ${{ secrets.DA_CLIENT_ID }}
+          DA_CLIENT_SECRET: ${{ secrets.DA_CLIENT_SECRET }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: da-candidates, path: out, retention-days: 30}
