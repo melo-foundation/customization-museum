@@ -51,7 +51,7 @@ jobs:
           path: .cache
           key: scrape-${{ inputs.sources }}-${{ github.run_id }}
       - run: |
-          mkdir -p /tmp/out && for s in $SOURCES; do [ -f "data/$s.json" ] && cp "data/$s.json" /tmp/out/; done
+          mkdir -p /tmp/out && for s in $SOURCES; do [ -f "data/$s.json" ] && cp "data/$s.json" /tmp/out/; done; true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for attempt in 1 2 3 4 5; do
