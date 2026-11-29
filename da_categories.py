@@ -34,13 +34,39 @@ MAP = [
     (r"^customization/skins/applaunchers/rocketdock$", "RocketDock", True, None),
     (r"^customization/skins/web/googlechrome$", "Google Chrome", True, None),
 ]
+MAP += [
+    (r"^customization/skins/linuxutil/x11cursors$|^customization/icons/cursors$|^customization/skins/windows/cursors$", "Cursors", True, None),
+    (r"^customization/skins/sysmonitor/rainmeter$", "Rainmeter", True, None),
+    (r"^customization/emoticons", "Emoticons", True, None),
+    (r"^customization/icons/avatars/messenger$", "MSN / WLM", False, None),
+    (r"^customization/icons/(avatars|buddy)", "Avatars", True, None),
+    (r"^customization/icons/dock$", "Dock Icons", True, None),
+    (r"^customization/icons/ip$", "IconPackager", True, None),
+    (r"^customization/icons/os/win$", "Windows Icons", True, None),
+    (r"^customization/icons/os/mac$", "Mac Icons", True, None),
+    (r"^customization/icons/os/nix$", "Linux Icons", True, None),
+    (r"^customization/icons/(other|mp3ext|sigbanners)$", "Icons (Other)", True, None),
+    (r"^customization/(skins/cellthemes/iphone|handhelds/iphone)$", "iPhone / iPod Touch Themes", True, None),
+    (r"^customization/skins/cellthemes/sony$", "Sony Ericsson Themes", True, None),
+    (r"^customization/skins/cellthemes/nokia$", "Nokia Themes", True, None),
+    (r"^customization/skins/cellthemes/motorola$", "Motorola Themes", True, None),
+    (r"^customization/handhelds/(todaythemes|wisbar)$", "Windows Mobile Themes", True, None),
+    (r"^customization/(skins/cellthemes(/others)?|cell/.*|handhelds/(samsung|backgrounds))$", "Mobile Phone Themes", True, None),
+    (r"^customization/skins/linuxutil/desktopenv/gnome/", "GNOME / GTK Themes", True, None),
+    (r"^customization/skins/linuxutil/desktopenv/kde/", "KDE Themes", True, None),
+    (r"^customization/skins/linuxutil/desktopenv/xfce$", "Xfce Themes", True, None),
+    (r"^customization/skins/linuxutil/winmanagers/emerald$", "Compiz / Emerald", True, None),
+    (r"^customization/skins/linuxutil/winmanagers/openbox$", "Openbox", True, None),
+    (r"^customization/skins/(linuxutil/winmanagers/box|themes/(blackbox|fluxbox))$", "Blackbox / Fluxbox", True, None),
+    (r"^customization/skins/linuxutil/applications/conky$", "Conky", True, None),
+    (r"^customization/skins/linuxutil/applications/docks$", "AWN / Linux Docks", True, None),
+    (r"^customization/skins/linuxutil/(applications/(covergloobus|other)|loginmanagers)$", "Linux Applications", True, None),
+    (r"^customization/skins/linuxutil/other$", "Linux Themes (Other)", True, None),
+]
 MAP = [(re.compile(p), a, n, t) for p, a, n, t in MAP]
 EXCLUDE = [  # (regex, bucket) for counts of what is left out
     (r"^customization/wallpaper", "wallpaper"), (r"^customization/screenshots", "screenshot"),
-    (r"^customization/skins/sysmonitor/rainmeter", "rainmeter"),
-    (r"^customization/skins/linuxutil", "linuxutil"),
-    (r"^customization/(handhelds|cell)|^customization/skins/cellthemes", "cellthemes/handhelds"),
-    (r"^customization/emoticons", "emoticons"), (r"^customization/icons", "icons"),
+    (r"^customization/(handhelds|cell)", "handhelds unmapped"),
     (r"^customization/skins/media/winamp/classic", "winamp classic"),
 ]
 EXCLUDE = [(re.compile(p), b) for p, b in EXCLUDE]
@@ -105,12 +131,19 @@ def main():
                 meta[m["deviationid"].upper()] = m
             if (i // 50) % 10 == 0:
                 print(f"  metadata {i}/{len(uu)}", flush=True)
-        for k, u in enumerate(uu):
+        core = {"Windows Visual Styles", "Winamp 3/5 (Modern Skins)", "Windows Media Player", "MSN / WLM", "Trillian", "Miranda NG",
+                "Yahoo! Messenger", "Adium", "Firefox", "VLC", "CursorXP", "WindowBlinds", "Windows Logon Screens", "Windows Boot Screens",
+                "Windows 7 Start Orbs", "ObjectDock", "RocketDock", "Google Chrome"}
+        need = sorted({heads[o["id"]]["uuid"] for o, (app, _) in kept if app in core and heads.get(o["id"], {}).get("uuid")})
+        def one_dev(u):
             j = A.api(f"/deviation/{u}", mature_content="true")
-            if "_error" not in j and j.get("deviationid"):
-                dev[u] = j
-            if k % 200 == 0:
-                print(f"  deviation {k}/{len(uu)} ({len(dev)} alive)", flush=True)
+            return u, j
+        with ThreadPoolExecutor(4) as ex2:
+            for k, (u, j) in enumerate(ex2.map(one_dev, need)):
+                if "_error" not in j and j.get("deviationid"):
+                    dev[u] = j
+                if k % 200 == 0:
+                    print(f"  deviation {k}/{len(need)} ({len(dev)} alive)", flush=True)
         print("api: metadata", len(meta), "deviations", len(dev), flush=True)
     items = []
     for o, (app, new) in kept:
@@ -122,6 +155,7 @@ def main():
         page = d.get("url") or (f"https://www.deviantart.com/{a}/art/{slug.group(1)}" if a and slug else o["url"])
         thumbs = sorted(d.get("thumbs") or [], key=lambda x: abs(x.get("width", 0) - 300))
         prev = (thumbs[0]["src"] if thumbs else None) or (d.get("preview") or {}).get("src") if d else None
+        prev = prev or h.get("img")
         ts = d.get("published_time")
         date = time.strftime("%Y-%m-%d", time.gmtime(int(ts))) if ts and str(ts).isdigit() else (time.strftime("%Y-%m-%d", time.gmtime(o["sub"])) if o.get("sub") else o.get("cap", ""))
         tags = [t["tag_name"] for t in m.get("tags", []) if t.get("tag_name")]
@@ -134,12 +168,47 @@ def main():
             app=app, new_app=new, id=f"da-{u}" if u else f"da-n{o['id']}", title=d.get("title") or o.get("title") or "Untitled",
             date=date, page=page, preview=prev, download=None,
             description=ccfetch.html.unescape(__import__("sources.deviantart_api", fromlist=["plain"]).plain(m.get("description")))[:500] if m else "",
-            tags=sorted({"deviantART", "Skins"} | set(tags[:15])), extra=extra, category=o["cat"], alive=bool(d),
+            tags=sorted({"deviantART", "Skins"} | set(tags[:15])), extra=extra, category=o["cat"], alive=bool(d), numid=o["id"],
         ))
+    # dedupe against the API source (same deviation, by uuid or numeric id in the page url)
+    ap = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "deviantart_api.json")
+    dup = 0
+    if os.path.exists(ap):
+        api_items = json.load(open(ap, encoding="utf-8"))
+        byid = {}
+        for a in api_items:
+            byid[a["id"].upper()] = a
+            m = re.search(r"-(\d+)$", a["page"].rstrip("/"))
+            if m:
+                byid["N" + m.group(1)] = a
+        for i in items:
+            a = byid.get(i["id"].upper()) or byid.get("N%d" % i["numid"])
+            if a:
+                dup += 1
+                i["dup_of_api"] = True
+                if len(a.get("description") or "") > len(i["description"]):
+                    i["description"] = a["description"]
+                i["preview"] = i["preview"] or a.get("preview")
+        items = [i for i in items if not i.get("dup_of_api")]
+    print("deduped against data/deviantart_api.json:", dup, flush=True)
+    # preview check on a sample of 30 Common Crawl-sourced previews
+    import urllib.request
+    cc_prev = [i for i in items if i["preview"] and not i["alive"]]
+    ok = tot = 0
+    for i in random.Random(3).sample(cc_prev, min(30, len(cc_prev))):
+        tot += 1
+        try:
+            with urllib.request.urlopen(urllib.request.Request(i["preview"], headers={"User-Agent": ccfetch.UA}), timeout=20) as r:
+                ok += r.status == 200 and "image" in (r.headers.get("content-type") or "")
+        except Exception:
+            pass
+    print(f"cc-preview check: {ok}/{tot} load; items with preview {sum(1 for i in items if i['preview'])}/{len(items)}", flush=True)
+    for i in items:
+        i.pop("numid", None)
     json.dump(items, open(os.path.join(out, "da_categories.json"), "w"), indent=1, ensure_ascii=False, sort_keys=True)
     by_app = Counter(i["app"] for i in items)
     by_path = Counter(i["category"] for i in items)
-    summ = {"fetched": len(rows), "per_app": by_app, "new_apps": sorted({i["app"] for i in items if i["new_app"]}),
+    summ = {"fetched": len(rows), "deduped_vs_api": dup, "preview_sample": f"{ok}/{tot}", "per_app": by_app, "new_apps": sorted({i["app"] for i in items if i["new_app"]}),
             "left_out": left, "customization_paths": {k: v for k, v in sorted(pcat.items()) if k.startswith("customization/")}}
     json.dump(summ, open(os.path.join(out, "da_summary.json"), "w"), indent=1, sort_keys=True)
     random.seed(7)
