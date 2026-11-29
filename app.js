@@ -162,7 +162,7 @@ const SORTS = {
 };
 // random order: sort=r<seed> shuffles by a hash of id + seed, so pages stay consistent and links share the shuffle
 const seeded = seed => {
-  const key = e => { let x = 2166136261 ^ seed; for (const c of e.i) x = Math.imul(x ^ c.charCodeAt(0), 16777619); return x >>> 0; };
+  const key = e => { let x = 2166136261 ^ seed; for (const c of e.i) x = Math.imul(x ^ c.charCodeAt(0), 16777619); x ^= x >>> 16; x = Math.imul(x, 0x85ebca6b); x ^= x >>> 13; x = Math.imul(x, 0xc2b2ae35); return (x ^ x >>> 16) >>> 0; };
   return (a, b) => key(a) - key(b);
 };
 const sortFor = s => /^r\d+$/.test(s || '') ? seeded(+s.slice(1)) : SORTS[s] || SORTS[''];
