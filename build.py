@@ -63,10 +63,7 @@ def windows_versions(e, src):
     if e["app"] not in WINDOWS_APPS:
         return []
     if src == "themeworld":
-        # classic .theme packs ran on 95 through XP and the site states no version: label the Windows current at upload
-        # (titles like "Vista feel" describe a look, not a target)
-        y = (e.get("date") or "")[:4]
-        return ["Windows Vista"] if y >= "2007" else ["Windows XP"] if y >= "2001" else ["Windows 9x"] if y else []
+        return ["Windows 9x"]  # classic Plus!-style .theme packs: 9x generation whatever the upload year
     cat = (e.get("extra") or {}).get("Category", "").replace("/", " ").replace("_", " ")
     tags = " ".join("windows " + t if re.fullmatch(r"\d+(\.1)?", t.strip()) else t for t in e.get("tags") or [])
     text = " ".join([cat, tags, e["title"]])
@@ -214,8 +211,7 @@ if __name__ == "__main__":
     assert windows_versions({"app": "Windows Visual Styles", "title": "Solace for XP, Vista and Win7", "tags": []}, "x") == ["Windows XP", "Windows Vista", "Windows 7"]
     assert windows_versions({"app": "Windows Visual Styles", "title": "Mint", "tags": ["10"]}, "x") == ["Windows 10"]
     assert windows_versions({"app": "Windows Logon Screens", "title": "Blue", "tags": [], "extra": {"Category": "customization/skins/windows/logonxp"}}, "x") == ["Windows XP"]
-    assert windows_versions({"app": "Windows Desktop Themes", "title": "Cars", "tags": [], "date": "1998-02-01"}, "themeworld") == ["Windows 9x"]
-    assert windows_versions({"app": "Windows Desktop Themes", "title": "Vista feel", "tags": [], "date": "2002-05-01"}, "themeworld") == ["Windows XP"]
+    assert windows_versions({"app": "Windows Desktop Themes", "title": "Vista feel", "tags": [], "date": "2007-05-01"}, "themeworld") == ["Windows 9x"]
     assert classify("x", []) == (["Other"], [])
     assert junk("paFileDB") and junk(" Home ") and not junk("Home Sweet Home") and not junk(":)")
     assert archived("20090101000000", None, None) and archived(None, "20100101000000|http://x/y.zip", "http://x/y.zip")
