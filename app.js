@@ -128,7 +128,7 @@ const h = {
   fidelityToggle: () => THEMES[currentTheme]?.modern ? `<select data-fidelity aria-label="Fidelity"><option value="readable"${readable() ? ' selected' : ''}>Readable</option><option value="exact"${readable() ? '' : ' selected'}>1:1</option></select>` : '',
   themePicker: () => `<select data-theme aria-label="Theme">${Object.entries(THEMES).map(([k, t]) => `<option value="${k}"${k === currentTheme ? ' selected' : ''}>${esc(t.label)}</option>`).join('')}</select>`,
   searchForm: (r, placeholder = 'Search') => `<form data-search role="search"><input type="search" name="q" value="${esc(r.q)}" placeholder="${esc(placeholder)}"></form>`,
-  sortSelect: r => `<select data-sort aria-label="Sort">${[['', 'Newest'], ['old', 'Oldest'], ['az', 'A–Z']].map(([v, l]) => `<option value="${v}"${r.sort === v ? ' selected' : ''}>${l}</option>`).join('')}</select>`,
+  sortSelect: r => `<select data-sort aria-label="Sort">${[['', 'Newest'], ['old', 'Oldest'], ['az', 'A–Z'], ['random', 'Random']].map(([v, l]) => `<option value="${v}"${r.sort === v || (v === 'random' && /^r\d+$/.test(r.sort)) ? ' selected' : ''}>${l}</option>`).join('')}</select>`,
   archSelect: r => `<select data-arch aria-label="Archived">${[['', 'All'], ['1', 'Archived'], ['0', 'Not archived']].map(([v, l]) => `<option value="${v}"${r.arch === v ? ' selected' : ''}>${l}</option>`).join('')}</select>`,
   // numbered pager: [{n, url, current}] plus prev/next
   pager: (r, pages) => {
@@ -160,6 +160,12 @@ const SORTS = {
   old: (a, b) => (a.d || '9').localeCompare(b.d || '9'),
   az: (a, b) => a.t.localeCompare(b.t),
 };
+// random order: sort=r<seed> shuffles by a hash of id + seed, so pages stay consistent and links share the shuffle
+const seeded = seed => {
+  const key = e => { let x = 2166136261 ^ seed; for (const c of e.i) x = Math.imul(x ^ c.charCodeAt(0), 16777619); return x >>> 0; };
+  return (a, b) => key(a) - key(b);
+};
+const sortFor = s => /^r\d+$/.test(s || '') ? seeded(+s.slice(1)) : SORTS[s] || SORTS[''];
 
 async function list(r, perPage = PER_PAGE) {
   // one program needs only its own file; anything else filters the compact index
@@ -167,7 +173,7 @@ async function list(r, perPage = PER_PAGE) {
   const typeName = r.type && Object.keys(cache.types).find(t => slug(t) === slug(r.type));
   const base = rows.filter(e => matches(e, { ...r, app: r.app, type: '', tag: '' }));
   const inType = base.filter(e => !r.type || e.y.some(t => slug(t) === slug(r.type)));
-  const hits = inType.filter(e => !r.tag || e.g.includes(r.tag)).sort(SORTS[r.sort] || SORTS['']);
+  const hits = inType.filter(e => !r.tag || e.g.includes(r.tag)).sort(sortFor(r.sort));
   const pages = Math.max(1, Math.ceil(hits.length / perPage));
   const page = Math.min(r.page, pages);
   const slice = hits.slice((page - 1) * perPage, page * perPage);
@@ -305,7 +311,7 @@ document.addEventListener('change', ev => {
   const t = ev.target, r = parseRoute();
   if (t.matches('[data-theme]')) { currentTheme = t.value; localStorage.setItem('theme', t.value); render(); }
   else if (t.matches('[data-fidelity]')) { localStorage.setItem('fidelity', t.value); render(); }
-  else if (t.matches('[data-sort]')) go(withRoute(r, { sort: t.value }));
+  else if (t.matches('[data-sort]')) go(withRoute(r, { sort: t.value === 'random' ? 'r' + Math.floor(Math.random() * 1e6) : t.value }));
   else if (t.matches('[data-arch]')) go(withRoute(r, { arch: t.value }));
 });
 addEventListener('popstate', () => render());

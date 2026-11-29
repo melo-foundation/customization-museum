@@ -179,8 +179,9 @@
           cp.innerHTML = `<a id="catbutton" href="${h.url.home()}">Categories</a> ${crumbs.map(([t, u]) => `<a class="h" href="${h.esc(u)}">${h.esc(t)}</a>`).join(' &gt; ')} `;
           if (pre) cp.append(pre);
         }
-        const opt = (cur, list, key) => list.map(([v, t]) => `<a class="h${cur === v ? ' active' : ''}" href="${h.esc(h.link(r, { [key]: v }))}">${t}</a>`).join(' ');
-        set($(doc, '#browsebar1'), `<span class="r" style="z-index:24"><span>Show</span> ${opt(r.arch, [['', 'All'], ['1', 'Archived'], ['0', 'Not archived']], 'arch')}</span> ${opt(r.sort, [['', 'Newest'], ['az', 'A–Z'], ['old', 'Way back']], 'sort')}`);
+        const isRandom = v => /^r\d+$/.test(v || '');
+        const opt = (cur, list, key) => list.map(([v, t]) => `<a class="h${cur === v || (isRandom(cur) && isRandom(v)) ? ' active' : ''}" href="${h.esc(h.link(r, { [key]: v }))}">${t}</a>`).join(' ');
+        set($(doc, '#browsebar1'), `<span class="r" style="z-index:24"><span>Show</span> ${opt(r.arch, [['', 'All'], ['1', 'Archived'], ['0', 'Not archived']], 'arch')}</span> ${opt(r.sort, [['', 'Newest'], ['az', 'A–Z'], ['old', 'Way back'], ['r' + Math.floor(Math.random() * 1e6), 'Random']], 'sort')}`);
         set($(doc, '#browsebar2'), `<span>Types</span>${f.types.slice(0, 8).map(([t]) => `<a class="h${l.typeName && h.slug(l.typeName) === h.slug(t) ? ' active' : ''}" href="${h.esc(h.link(r, { type: t, tag: '' }))}">${h.esc(t)}</a>`).join('')}`);
         set($(doc, '#browse .stream-ads > .ads'), `<h4>Programs</h4><ul>${f.apps.map(([k, name, n]) => `<li${k === r.app ? ' class="on"' : ''}><a href="${h.esc(h.link(r, { app: k, type: '', tag: '' }))}">${h.esc(name)}</a> <small>${n.toLocaleString()}</small></li>`).join('')}</ul>${f.tags.length ? `<h4>Tags</h4><ul>${f.tags.slice(0, 30).map(([t, n]) => `<li${t === r.tag ? ' class="on"' : ''}><a href="${h.esc(h.link(r, { tag: t === r.tag ? '' : t }))}">${h.esc(t)}</a> <small>${n.toLocaleString()}</small></li>`).join('')}</ul>` : ''}`);
         // original stream item markup, plus our title line above the "in <category>" caption
