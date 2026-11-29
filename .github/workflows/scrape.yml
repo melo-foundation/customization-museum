@@ -50,7 +50,8 @@ jobs:
         with:
           path: .cache
           key: scrape-${{ inputs.sources }}-${{ github.run_id }}
-      - run: |
+      - if: ${{ hashFiles(format('data/{0}.json', inputs.sources)) != '' || contains(inputs.sources, ' ') }}
+        run: |
           mkdir -p /tmp/out && for s in $SOURCES; do [ -f "data/$s.json" ] && cp "data/$s.json" /tmp/out/; done; true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
