@@ -1,10 +1,10 @@
 """Resumable Wayback Machine archiver.
 
-  python3 archive.py check          # record existing snapshots (availability API)
+  python3 archive.py check [SHARDS SHARD BUDGET_S]  # record existing snapshots; parallel jobs each take one shard of the hosts
   python3 archive.py save [N] [W] [S]  # Save Page Now for what is still missing: at most N urls, W parallel, only urls containing S
   python3 archive.py stats
 """
-import glob, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+import glob, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request, zlib
 from lib import ROOT, UA, load, pmap, save
 
 STATE = "archive_state.json"
@@ -116,9 +116,13 @@ HOST_LISTING = 300
 SHARED = re.compile(r"(^|\.)(google|googleusercontent|githubusercontent|github|gstatic|imgur|dropbox|mediafire|sourceforge|deviantart|photobucket|tinypic|imageshack|blogspot|wordpress|wikia|fandom|archive)\.(com|org|net|io|us)$")
 
 
-def check():
+def check(shards=1, shard=0, budget=float("inf")):
+    """Look up urls on the Wayback Machine. shards/shard: only hosts whose crc32 % shards == shard (parallel jobs);
+    budget: seconds after which no new host or 200-url chunk is started."""
+    start = time.time()
     state = load(STATE)
-    urls = all_urls()
+    mine = lambda u: zlib.crc32(host_of(u).encode()) % shards == shard
+    urls = [u for u in all_urls() if mine(u)]
     # urls never looked up come first; then missing urls that saw a failed save (a save that timed out
     # on our side sometimes finished on archive.org's side). Each host is saved as it completes, so a
     # run cut short by the step timeout still keeps what it found.
@@ -130,6 +134,9 @@ def check():
         for u in todo:
             hosts.setdefault(host_of(u), []).append(u)
         for host, us in sorted(hosts.items(), key=lambda kv: len(kv[1])):
+            if time.time() - start > budget:
+                print("time budget reached", flush=True)
+                break
             listing = len(us) >= HOST_LISTING and not SHARED.search(host)
             found = None
             if listing:
@@ -139,6 +146,8 @@ def check():
                     print(host, len(us), "urls, listing failed:", e, "- checking url by url", flush=True)
             # per-url lookups are slow for big hosts: record and save every 200 so a run cut short keeps them
             for i in range(0, len(us), len(us) if found is not None else 200):
+                if found is None and time.time() - start > budget:
+                    break
                 part = us[i : i + 200] if found is None else us
                 got = found if found is not None else cdx_urls(part)
                 for u in part:
@@ -180,8 +189,16 @@ def merge(path):
     """Copy snapshots found in another state file into ours (CI: ours is fresh from origin)."""
     state, theirs = load(STATE), json.load(open(path, encoding="utf-8"))
     for u, s in theirs.items():
-        if not state.get(u, {}).get("ts"):
+        ours = state.get(u)
+        if ours is None or s.get("ts") and not ours.get("ts"):
             state[u] = s
+        elif not ours.get("ts"):
+            # parallel jobs: keep the furthest progress of each field (submit time, failure count, last error)
+            for k, v in s.items():
+                if k in ("sent", "fails"):
+                    ours[k] = max(ours.get(k, 0), v)
+                elif ours.get(k) is None:
+                    ours[k] = v
     save(STATE, state)
 
 
@@ -194,7 +211,8 @@ def save_missing(limit, workers=1, match=""):
     state = load(STATE)
     auth = keys()
     now = time.time()
-    want = [u for u in all_urls() if state.get(u, {}).get("ts") is None and state.get(u, {}).get("fails", 0) < 3 and match in u
+    # only urls a lookup has confirmed missing (in state, no snapshot): unchecked ones may already be archived
+    want = [u for u in all_urls() if u in state and state[u].get("ts") is None and state.get(u, {}).get("fails", 0) < 3 and match in u
             and now - state.get(u, {}).get("sent", 0) > RESUBMIT_AFTER]
     # one host at a time, in turn, untried urls before ones that already failed: a slow or throttled host
     # can't hold the whole queue
@@ -241,4 +259,4 @@ def stats():
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "stats"
-    {"check": check, "save": lambda: save_missing(int(sys.argv[2]) if len(sys.argv) > 2 else 10**9, int(sys.argv[3]) if len(sys.argv) > 3 else 4, sys.argv[4] if len(sys.argv) > 4 else ""), "stats": stats, "merge": lambda: merge(sys.argv[2])}[cmd]()
+    {"check": lambda: check(*(int(a) for a in sys.argv[2:4]), *(float(a) for a in sys.argv[4:5])), "save": lambda: save_missing(int(sys.argv[2]) if len(sys.argv) > 2 else 10**9, int(sys.argv[3]) if len(sys.argv) > 3 else 4, sys.argv[4] if len(sys.argv) > 4 else ""), "stats": stats, "merge": lambda: merge(sys.argv[2])}[cmd]()

@@ -1,0 +1,29 @@
+name: archive-check
+
+# Looks up which linked urls the Wayback Machine already has, in parallel shards of hosts.
+# The archive workflow then only submits urls confirmed missing.
+on:
+  schedule:
+    - cron: "41 */6 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: archive-check
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      # stop starting new hosts after 4.5 h so results still get committed
+      - run: timeout 17000 python3 archive.py check 8 ${{ matrix.shard }} 16200 || true
+      - run: devtools/commit-archive.sh
