@@ -24,7 +24,8 @@ APPS = {
 }
 # winamp (classic skins) is excluded; the listing cannot tell .wal modern skins apart
 # wallpapers/screenshots/premium/game mods aren't program customizations
-CATS = list(APPS)
+# DeskScapes ("dream") is backlogged; WINCUSTOMIZE_DREAM=1 includes it
+CATS = [c for c in APPS if c != "dream" or os.environ.get("WINCUSTOMIZE_DREAM") == "1"]
 
 
 TAGS = {"logonstudio": "LogonStudio", "logonstudio_xp": "LogonStudio", "bootskins": "BootSkin", "bootskins_xp": "BootSkin"}
