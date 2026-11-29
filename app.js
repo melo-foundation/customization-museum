@@ -281,7 +281,8 @@ const go = (url, push = true) => { if (push) history.pushState(null, '', url); r
 document.addEventListener('click', ev => {
   if (ev.target.closest('[data-dismiss-warning]')) { localStorage.setItem('warned', '1'); ev.target.closest('.cm-warning')?.remove(); return; }
   const a = ev.target.closest('a[href]');
-  if (!a || a.target || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) return;
+  // links a theme already handled itself (onclick ... return false), and in-page '#' links, aren't navigation
+  if (!a || ev.defaultPrevented || a.getAttribute('href').startsWith('#') || a.target || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) return;
   const u = new URL(a.href, location.href);
   if (u.origin !== location.origin || !u.href.startsWith(ROOT) || /\.(json|md|png|jpg|zip)$/i.test(u.pathname)) return;
   ev.preventDefault();
