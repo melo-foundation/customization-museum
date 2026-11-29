@@ -1,5 +1,8 @@
 // Customization Museum core: data loading, routing, filtering, paging. Themes (themes/<name>/theme.js) only render.
 const ROOT = new URL('.', document.baseURI).href;
+// pin relative URLs (theme images) to the site root: navigation changes the address without a reload,
+// and without an absolute <base> the home page's images would resolve under /item/, /app/... afterwards
+(document.querySelector('base') || document.head.prepend(document.createElement('base')) || document.querySelector('base')).href = ROOT;
 const REPO = 'melo-foundation/customization-museum';
 const PER_PAGE = 48;
 const THEMES = window.THEMES = {};
