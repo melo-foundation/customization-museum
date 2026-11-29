@@ -164,23 +164,24 @@ ${inner}
 </table>
 </td></tr>
 </table>`;
-    const answers = Object.entries(m.types).slice(0, 4).map(([t, n], i) => `<tr><td valign="top" align="center">
-${box(`${i + 1}- <a class="contents" href="${h.url.type(t)}">${h.esc(t)}</a>`)}
+    // the original poll box, showing real numbers: how much of the museum is backed up
+    const answers = [['Archived', m.archived, h.link({}, { arch: '1' })], ['Not yet archived', m.total - m.archived, h.link({}, { arch: '0' })]].map(([t, n, u], i) => `<tr><td valign="top" align="center">
+${box(`${i + 1}- <a class="contents" href="${h.esc(u)}">${t}</a> [${n.toLocaleString()}]`)}
 </td></tr>
 <tr><td valign="top" align="center">
 ${bar(n)}
 </td></tr>`).join('');
-    return frame('Poll', `<table border="0" width="100%" align="center" cellpadding="0" cellspacing="5">
+    return frame('Archive&nbsp;Status', `<table border="0" width="100%" align="center" cellpadding="0" cellspacing="5">
 <tr>
 <td valign="top" width="100%">
 <table border="0" width="100%" align="center" cellpadding="2" cellspacing="0">
 <tr>
 <td valign="top">
-${box('What is in the museum?', true)}
+${box('How much is backed up?', true)}
 </td>
 </tr>
 <tr>
-<td valign="top" align="center" class="columns">${m.total} items</td>
+<td valign="top" align="center" class="columns">${m.total.toLocaleString()} items</td>
 </tr>
 ${answers}
 </table>
