@@ -75,7 +75,7 @@ def page_url(cat, n):
 def parse(text):
     for cat, iid, img, title, label, author, m, d, y in CARD.findall(text or ""):
         yield dict(
-            app=APPS.get(cat, label.strip()), id=f"wincustomize-{iid}", title=html.unescape(title),
+            app=APPS.get(cat, label.strip()), id=f"wincustomize-{cat}-{iid}", title=html.unescape(title),
             date=f"{y}-{int(m):02d}-{int(d):02d}", page=f"{BASE}/explore/{cat}/{iid}/",
             preview=html.unescape(img).split("?")[0], download=f"{BASE}/explore/{cat}/{iid}/download",
             tags=sorted({html.unescape(label.strip()), TAGS.get(cat, html.unescape(label.strip()))}),
