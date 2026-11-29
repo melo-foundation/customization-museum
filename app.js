@@ -177,10 +177,13 @@ async function list(r, perPage = PER_PAGE) {
     facets: {
       apps: tally(base.map(e => e.k)).map(([k, n]) => [k, h.appName(k), n]),
       types: tally(base.flatMap(e => e.y)),
-      tags: tally(inType.flatMap(e => e.g)).slice(0, 60),
+      // Windows versions lead the tag list, oldest first, so Windows programs can be filtered by OS
+      tags: (t => [...t.filter(([g]) => WINVER.includes(g)).sort((a, b) => WINVER.indexOf(a[0]) - WINVER.indexOf(b[0])), ...t.filter(([g]) => !WINVER.includes(g))])(tally(inType.flatMap(e => e.g))).slice(0, 60),
     },
   };
 }
+
+const WINVER = ['Windows 9x', 'Windows 2000', 'Windows XP', 'Windows Vista', 'Windows 7', 'Windows 8', 'Windows 10', 'Windows 11'];
 
 async function siteAbout(s) {
   const m = await manifest(), info = m.sites[s];
