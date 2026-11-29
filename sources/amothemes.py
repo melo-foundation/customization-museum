@@ -7,7 +7,7 @@ from sources.firefoxthemes import amo_listing, norm_date, update_page
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APPS = {"firefox": "Firefox", "thunderbird": "Thunderbird", "seamonkey": "SeaMonkey", "mozilla": "Mozilla Suite"}
-DEBUG = int(os.environ.get("AMO_DEBUG", "0"))
+DEBUG = int(os.environ.get("AMO_DEBUG", "4"))
 UNLISTED = int(os.environ.get("AMO_UNLISTED", "400"))
 HOSTS = ("addons.mozilla.org", "update.mozilla.org", "addons.mozilla.org")
 DETAIL = re.compile(r"addons?\.mozilla\.org/(?:[\w-]+/)?(?:(firefox|thunderbird|seamonkey|mozilla)/)?addon/([^/?#]+)", re.I)
