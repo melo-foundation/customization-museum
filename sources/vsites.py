@@ -274,9 +274,9 @@ SITES = {
 }
 
 
-def archived_downloads(pattern):
+def archived_downloads(pattern, extra=""):
     """{normalized url: ts} of every capture (any status) under a prefix pattern."""
-    q = "https://web.archive.org/cdx/search/cdx?url=" + urllib.parse.quote(pattern, safe="/*:?&=") + "&filter=statuscode:[23]..&collapse=urlkey&fl=timestamp,original&output=json&limit=300000"
+    q = "https://web.archive.org/cdx/search/cdx?url=" + urllib.parse.quote(pattern, safe="/*:?&=") + "&filter=statuscode:[23]..&collapse=urlkey&fl=timestamp,original&output=json&limit=300000" + extra
     rows = json.loads(fetch(q, timeout=600) or "[]")
     return {norm_url(o): ts for ts, o in rows[1:]}
 
@@ -286,8 +286,8 @@ def resolve_desktopthemes():
     path = os.path.join(ROOT, "candidates", "desktopthemesco.json")
     items = json.load(open(path, encoding="utf-8"))
     caps = {}
-    for pat in ("desktopthemes.co/?attachment_id=*", "desktopthemes.co/download/*", "desktopthemes.co/wp-content/uploads/*"):
-        caps.update(archived_downloads(pat))
+    for pat, extra in (("desktopthemes.co/*", "&filter=original:.*attachment_id.*"), ("desktopthemes.co/download/*", ""), ("desktopthemes.co/wp-content/uploads/*", "&filter=original:.*(rar|zip|7z|exe)$")):
+        caps.update(archived_downloads(pat, extra))
         print("cdx", pat, len(caps), flush=True)
     for e in items:
         e["app"] = VS
