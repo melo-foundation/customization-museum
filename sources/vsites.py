@@ -142,21 +142,58 @@ def parse_desktopthemes(text, url):
     desc = text_of(re.sub(r"<img[^>]*>", "", body))
     ver = {"winxp": "XP", "win7": "7", "vista": "Vista"}.get(next((c for c in cats if c in ("winxp", "win7", "vista")), ""), None) or version(title) or "7"
     tags = [x for x in re.findall(r'rel="tag">([^<]+)', t.split("Ratings")[0].split("Tags")[-1])][:0]
-    e = dict(app=kind(body, title), id="desktopthemes-" + m.group(1), title=clean_title(title), date=ym(img or "")[:4],
+    e = dict(app=VS, id="desktopthemes-" + m.group(1), title=clean_title(title), date=ym(img or "")[:4],
              tags=[ver, "Visual Styles"], page=url, preview=img, download=html.unescape(dl.group(1)) if dl else None)
-    if e["app"] == DT:
-        e["tags"] = [ver]
     if desc and not BOILER.search(desc):
         e["description"] = desc[:300]
     return e
 
 
 # ---------------------------------------------------------------- windowsthemesfree.com
+DEBUG = [0]
+
+
+def parse_wtf_old(t, url):
+    """2012-2014 captures: whatever WordPress theme the site ran then; keyed on rel=category/tag links."""
+    m = re.search(r'id="post-(\d+)"', t)
+    cats = [text_of(c) for c in re.findall(r'rel="category tag"[^>]*>(.*?)</a>', t, re.S)] + [text_of(c) for c in re.findall(r'<a [^>]*rel="[^"]*category[^"]*"[^>]*>(.*?)</a>', t, re.S)]
+    tags = [text_of(c) for c in re.findall(r'rel="tag"[^>]*>(.*?)</a>', t, re.S)]
+    title = (re.search(r'<h[12][^>]*class="[^"]*(?:entry-title|post-title|title)[^"]*"[^>]*>(.*?)</h[12]>', t, re.S) or re.search(r"<title>([^<]*)", t) or [0, ""])[1]
+    title = re.sub(r"\s*[-|–»].*Windows Themes Free.*$", "", text_of(title), flags=re.I)
+    blob = " ".join(cats + tags + [title]).lower()
+    if not re.search(r"visual style|3rd party|msstyles|skin pack", blob) or not title:
+        if DEBUG[0] < 3:
+            DEBUG[0] += 1
+            print("WTF-OLD-SKIP", url, "|", title[:60], "|", cats[:4], tags[:4], "|", len(t), flush=True)
+            print("WTF-OLD-HEAD", text_of(t[:6000])[:700], flush=True)
+        return None
+    d = re.search(r'datetime="(\d{4}-\d\d-\d\d)', t) or re.search(r"/(20\d\d)/(\d\d)/", url)
+    d = d.group(1) if d and d.lastindex == 1 else (f"{d.group(1)}-{d.group(2)}" if d else "")
+    link = None
+    for a in re.finditer(r'<a\s[^>]*href="([^"]+)"[^>]*>(.*?)</a>', t, re.S):
+        h, lab = html.unescape(a.group(1)), text_of(a.group(2))
+        if re.search(r"windowsthemesfree\.com|facebook|twitter|google|pinterest|linkedin|addthis|feedburner|wordpress", h):
+            continue
+        if re.search(r"^download|^click here|^get it|^source", lab, re.I) or 'title="Download' in a.group(0) or FILE.search(h) or HOSTS.search(h):
+            link = h
+            break
+    img = re.search(r'<meta property="og:image" content="([^"]+)"', t)
+    img = html.unescape(img.group(1)) if img else (re.search(r'src="([^"]*wp-content/uploads/[^"]+)"', t) or [0, None])[1]
+    ver = version(title) or version(" ".join(cats)) or "7"
+    if img:
+        img = re.sub(r"\?.*$", "", html.unescape(img).replace("i0.wp.com/", "")).replace("&#038;", "&")
+    e = dict(app=VS, id="wtf-" + (m.group(1) if m else re.sub(r"\W+", "-", urllib.parse.urlparse(url).path.strip("/"))), title=clean_title(title), date=d, tags=[ver, "Visual Styles"], page=url, preview=img, download=link)
+    am = re.search(r"//([\w-]+)\.deviantart\.com", link or "")
+    if am:
+        e["extra"] = {"Author": am.group(1)}
+    return e
+
+
 def parse_wtf(text, url):
     t = strip_noise(text)
     m = re.search(r'<section id="post-(\d+)" class="([^"]*)"', t)
     if not m:
-        return None
+        return parse_wtf_old(t, url)
     cls = m.group(2)
     cats = re.findall(r"category-([\w-]+)", cls)
     tagl = re.findall(r"tag-([\w-]+)", cls)
@@ -237,7 +274,38 @@ SITES = {
 }
 
 
+def archived_downloads(pattern):
+    """{normalized url: ts} of every capture (any status) under a prefix pattern."""
+    q = "https://web.archive.org/cdx/search/cdx?url=" + urllib.parse.quote(pattern, safe="/*:?&=") + "&filter=statuscode:[23]..&collapse=urlkey&fl=timestamp,original&output=json&limit=300000"
+    rows = json.loads(fetch(q, timeout=600) or "[]")
+    return {norm_url(o): ts for ts, o in rows[1:]}
+
+
+def resolve_desktopthemes():
+    """Second pass over candidates/desktopthemesco.json: keep a download link only when the dead site's file URL has a Wayback capture."""
+    path = os.path.join(ROOT, "candidates", "desktopthemesco.json")
+    items = json.load(open(path, encoding="utf-8"))
+    caps = {}
+    for pat in ("desktopthemes.co/?attachment_id=*", "desktopthemes.co/download/*", "desktopthemes.co/wp-content/uploads/*"):
+        caps.update(archived_downloads(pat))
+        print("cdx", pat, len(caps), flush=True)
+    for e in items:
+        e["app"] = VS
+        e["tags"] = [e["tags"][0], "Visual Styles"]
+        dl = e.get("download")
+        ts = caps.get(norm_url(dl)) if dl else None
+        if dl and ts:
+            e.setdefault("extra", {})["Archive"] = f"https://web.archive.org/web/{ts}/{dl}"
+        else:
+            e["download"] = None
+    items = dedupe(items, "desktopthemesco")
+    print("desktopthemesco downloads with a capture:", sum(1 for e in items if e["download"]), "/", len(items), flush=True)
+    return finish("desktopthemesco", items, "desktopthemesco.json")
+
+
 def run(name):
+    if name == "desktopthemesco" and os.environ.get("DT_RESOLVE") == "1":
+        return resolve_desktopthemes()
     pattern, ok, parse = SITES[name]
     pages = posts(pattern, ok)
     out, seen = [], set()
