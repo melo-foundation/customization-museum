@@ -8,7 +8,10 @@ from sources.mswindowsthemes import finish, human, ts_date, unarchive
 TYPES = {"vs": ("Windows Visual Styles", "Windows XP", "Visual Styles"), "boot": ("Windows Boot Screens", "Windows XP", "Boot Screens"),
          "logon": ("Windows Logon Screens", "Windows XP", "Logon Screens"), "themes": ("Windows Desktop Themes", "Windows XP", "Themes"),
          "theme": ("Windows Desktop Themes", "Windows XP", "Themes"), "xp": ("Windows Desktop Themes", "Windows XP", "Themes"),
-         "win7": ("Windows Desktop Themes", "Windows 7", "Themes")}
+         "win7": ("Windows Desktop Themes", "Windows 7", "Themes"), "login": ("Windows Logon Screens", "Windows XP", "Logon Screens"),
+         "icon": ("Windows Icons", "Windows XP", "Icons"), "icons": ("Windows Icons", "Windows XP", "Icons"),
+         "cursor": ("Cursors", "Windows XP", "Cursors"), "cursors": ("Cursors", "Windows XP", "Cursors"),
+         "wb": ("WindowBlinds", "Windows XP", "WindowBlinds"), "vista": ("Windows Desktop Themes", "Windows Vista", "Themes")}
 SKIP = {"wp"}
 SUFFIX = re.compile(r"\s*(?:(?:Visual Styles?|Wallpapers?|Boot Screens?|Logon Screens?|Themes?|Icons?|Cursors?|Screensavers?|Win7|Windows 7)\s+)?Download Page.*$", re.I)
 FS = re.compile(r"""https?://(?:www\.)?filesubmit\.com/dl\.php\?[^"'<>\s]+""", re.I)
@@ -20,13 +23,35 @@ def mid_type(u):
     return (q.get("mid") or [None])[0], (q.get("type") or [""])[0].lower()
 
 
+def clean(t):
+    t = SUFFIX.sub("", re.sub(r"\s*themexp\.org\s*$", "", html.unescape(t), flags=re.I)).strip()
+    t = re.sub(r"\s*\(\d+\)\s*$", "", t)
+    t = re.sub(r"\s*(?:XP\s+)?(?:Themes?|Visual Styles?|Boot Screens?|Logon Screens?|Login Screens?|Icons?|Cursors?|WindowBlinds|Wallpapers?)(?:\s*/\s*(?:Themes?|Visual Styles?|Icons?))*\s*Preview\s*$", "", t, flags=re.I)
+    t = re.sub(r"^ThemeXP\s*-\s*(?:Preview)?\s*$", "", t, flags=re.I)
+    return re.sub(r"\s+XP$", "", t.strip(), flags=re.I).strip()
+
+
+def name_param(u):
+    n = (urllib.parse.parse_qs(urllib.parse.urlsplit(u).query).get("name") or [""])[0]
+    return clean(re.sub(r"\.(zip|rar|exe|msstyles|theme)$", "", n.replace("+", " ").replace("_", " "), flags=re.I))
+
+
+def infer_type(text):
+    m = re.search(r"screenshots/(?:large|small)/(\w+)/", text)
+    return m.group(1).lower() if m else ""
+
+
 def parse(text, orig):
     t = html.unescape((re.search(r"<title>\s*([^<]*)", text) or [0, ""])[1]).strip()
-    title = SUFFIX.sub("", re.sub(r"\s*themexp\.org\s*$", "", t, flags=re.I)).strip()
-    fs = FS.search(text)
+    h = re.search(r"<h[12][^>]*>\s*(?:<[^>]+>\s*)*([^<]{3,100})", text)
+    title = name_param(orig) or clean(t) or (clean(h.group(1)) if h else "")
+    fs = FS.search(text) or re.search(r"""https?://(?:www\.)?themexp\.org/(?:download|dl)[^"'<>\s]*""", text, re.I)
     tx = TXDL.search(text)
     au = re.search(r"(?:Author|Created by|Submitted by)\s*:?\s*(?:<[^>]+>\s*)*([A-Za-z0-9_.\- ]{2,40})<", text, re.I)
-    return dict(title=title, raw=t, fs=html.unescape(fs.group(0)) if fs else None,
+    if not fs:
+        f2 = re.search(r"""href=["']([^"']*(?:download\.php|dl\.php|getfile|\.(?:zip|rar|exe|msstyles))[^"']*)["']""", text, re.I)
+        fs = f2 and re.match("(.*)", urllib.parse.urljoin("http://themexp.org/", html.unescape(f2.group(1))))
+    return dict(title=title, raw=t, typ=infer_type(text), fs=html.unescape(fs.group(0)) if fs else None,
                 tx=urllib.parse.urljoin("http://themexp.org/", html.unescape(tx.group(1))) if tx else None, author=au.group(1).strip() if au else "")
 
 
@@ -42,6 +67,13 @@ def scrape():
             if not cur or (plain and not cur[2]) or (plain == cur[2] and ts < cur[0]):
                 best[mid] = (ts, orig, plain, typ)
     print("themexp mids:", len(best), "by type:", dict(Counter(v[3] for v in best.values())), flush=True)
+    dump = Counter()
+    for mid, v in sorted(best.items()):
+        if dump[v[3]] < 3 and v[3] not in SKIP:
+            dump[v[3]] += 1
+            tx = capture(v[0], v[1]) or ""
+            print("DUMP", repr(v[3]), mid, v[1], "| title:", re.search(r"<title>([^<]*)", tx) and re.search(r"<title>([^<]*)", tx).group(1).strip(), "| links:",
+                  [h for h in re.findall(r"""(?:href|src)=["']([^"']+)["']""", tx) if re.search(r"download|dl\.|filesubmit|\.zip|\.rar|\.exe|screenshots", h, re.I)][:8], flush=True)
     jobs = sorted((m, v) for m, v in best.items() if v[3] not in SKIP)
     done = crawl("themexp", jobs, lambda j: parse(capture(j[1][0], j[1][1]) or "", j[1][1]))
     out, seen, bad = [], set(), Counter()
@@ -49,7 +81,10 @@ def scrape():
         if not r or not r["title"] or re.search(r"listings|search page", r["raw"], re.I):
             bad["not an item"] += 1
             continue
+        typ = typ or r["typ"]
         m = TYPES.get(typ)
+        if typ in SKIP:
+            continue
         if not m:
             bad["unmapped type " + typ] += 1
             continue
