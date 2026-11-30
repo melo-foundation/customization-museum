@@ -1,38 +1,31 @@
-"""Probe: dumps raw AMO theme listing/detail captures to candidates/probe/ for parser development. Not published."""
-import json, os, re
+"""Probe: counts CDX families and dumps old-era AMO pages to candidates/probe2/. Not published."""
+import os, re
 from sources.wayback import capture, fetch
-from sources.amothemes import ROOT, cdx_all, cdx_hit, DETAIL
+from sources.amothemes import ROOT, cdx_all
 
 
 def scrape():
-    out = os.path.join(ROOT, "candidates", "probe")
+    out = os.path.join(ROOT, "candidates", "probe2")
     os.makedirs(out, exist_ok=True)
-    def dump(name, text):
-        open(os.path.join(out, name), "w", encoding="utf-8").write(text or "")
-    pick = []
-    for pat, years in (("addons.mozilla.org/en-US/firefox/complete-themes/*", ("2012", "2014", "2017")), ("addons.mozilla.org/en-US/firefox/browse/type:2*", ("2008", "2009", "2010")),
-                       ("addons.mozilla.org/en-US/thunderbird/themes/*", ("2017",)), ("addons.mozilla.org/en-US/seamonkey/themes/*", ("2017",))):
-        rows = cdx_all(pat, pages=1)
-        print("probe", pat, len(rows), flush=True)
-        for y in years:
-            r = [x for x in rows if x[0].startswith(y)]
-            r.sort(key=lambda x: len(x[1]))
-            for ts, o in r[:1]:
-                pick.append((ts, o))
-    slugs = {}
-    for i, (ts, o) in enumerate(pick):
+    allrows = {}
+    for pat in ("addons.mozilla.org/en-US/thunderbird/browse/*", "addons.mozilla.org/en-US/seamonkey/browse/*", "addons.mozilla.org/en-US/thunderbird/complete-themes/*",
+                "addons.mozilla.org/en-US/seamonkey/complete-themes/*", "addons.mozilla.org/en-US/mozilla/browse/*", "addons.mozilla.org/en-US/firefox/browse/*",
+                "addons.mozilla.org/thunderbird/*", "addons.mozilla.org/seamonkey/*", "addons.mozilla.org/en-US/firefox/addon/1*", "addons.mozilla.org/en-US/firefox/addon/12533*",
+                "addons.mozilla.org/en-US/firefox/addon/6174*", "addons.mozilla.org/en-US/firefox/themes/*", "addons.mozilla.org/themes/*", "addons.mozilla.org/en-US/firefox/extensions/themes*",
+                "addons.mozilla.org/en-US/firefox/personas/*"):
+        try:
+            r = cdx_all(pat, pages=1, size=3000)
+        except Exception as e:
+            r = []
+            print("probe fail", pat, e, flush=True)
+        allrows[pat] = r
+        print("probe", pat, len(r), [o for _, o in r[:6]], flush=True)
+    for i, (ts, o) in enumerate(allrows["addons.mozilla.org/en-US/firefox/addon/12533*"][:2] + allrows["addons.mozilla.org/en-US/firefox/addon/6174*"][:2]):
         t = capture(ts, o)
-        dump(f"list{i}.html", f"<!-- {ts} {o} -->\n" + (t or ""))
-        print("probe listing", i, ts, o, len(t or ""), flush=True)
-        for m in list(DETAIL.finditer((t or "").replace("&amp;", "&")))[:60]:
-            slugs.setdefault(m.group(2), (m.group(0), ts))
-    print("probe slugs", len(slugs), list(slugs)[:40], flush=True)
-    for j, (s, (u, ts)) in enumerate(list(slugs.items())[:14]):
-        url = f"https://addons.mozilla.org/en-US/firefox/addon/{s}/"
-        t = fetch(f"https://web.archive.org/web/{ts}id_/{url}")
-        dump(f"detail{j}_{s[:30]}.html", f"<!-- {ts} {url} -->\n" + (t or ""))
-        print("probe detail", s, len(t or ""), flush=True)
-    for pat in ("releases.mozilla.org/pub/mozilla.org/addons/*", "addons.cdn.mozilla.net/user-media/addons/2*"):
-        r = cdx_all(pat, pages=1, size=20)
-        print("probe files", pat, r[:10], flush=True)
+        open(os.path.join(out, f"old{i}.html"), "w", encoding="utf-8").write(f"<!-- {ts} {o} -->\n" + (t or ""))
+        print("probe old", i, ts, o, len(t or ""), flush=True)
+    for pat in ("addons.mozilla.org/en-US/thunderbird/browse/*", "addons.mozilla.org/en-US/seamonkey/browse/*", "addons.mozilla.org/en-US/thunderbird/complete-themes/*"):
+        for ts, o in allrows[pat][:2]:
+            t = capture(ts, o)
+            open(os.path.join(out, "tb_" + re.sub(r"\W", "_", o)[-40:] + ".html"), "w", encoding="utf-8").write(f"<!-- {ts} {o} -->\n" + (t or ""))
     return []
