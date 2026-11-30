@@ -92,8 +92,7 @@ def scrape():
             "windows.microsoft.com/en-US/windows-10/desktop-themes*", "support.microsoft.com/en-us/windows/desktop-themes*",
             "support.microsoft.com/en-us/help/*themes*", "support.microsoft.com/en-us/windows/themes*",
             "microsoft.com/en-us/windows/themes*", "microsoft.com/en-us/windows/desktop-themes*"]
-    xp = ["microsoft.com/windowsxp/downloads/*", "microsoft.com/windowsxp/using/setup/personalize/*", "microsoft.com/windowsxp/using/*theme*",
-          "microsoft.com/windows/plus/*", "microsoft.com/windowsxp/plus/*", "microsoft.com/windowsxp/downloads/powertoys/*"]
+    xp = ["microsoft.com/windowsxp/downloads/desktop/*", "microsoft.com/windowsxp/evaluation/features/pluspack*"]
     DEBUG = int(os.environ.get("WT_DEBUG", "3"))
     items = {}
 
@@ -105,6 +104,8 @@ def scrape():
     for kind, plist in (("gallery", pats), ("xp", xp)):
         for (orig, ts0), (ts, text) in crawl("mswt " + kind, pages(plist), lambda t: page(t)):
             exts = r"\.(themepack|deskthemepack)" if kind == "gallery" else r"\.(themepack|theme|zip|exe|msi)"
+            if "/wallpaper/" in orig.lower() or orig.lower().endswith("default.mspx") or "sysreqs" in orig.lower():
+                continue
             for dl, title, prev in harvest(text, orig, exts):
                 if kind == "xp" and not re.search(r"theme|plus|wallpaper|desktop|skin|bliss|energy|royale|zune|embedded", dl + " " + title + " " + orig, re.I):
                     continue
@@ -117,6 +118,8 @@ def scrape():
                     e["cat"] = e["cat"] or category(orig, text)
                     e["preview"] = e["preview"] or prev
                 else:
+                    if kind == "xp":
+                        title = (re.search(r"<title>\s*([^<|]{3,100})", text) or [0, title])[1].strip() if len(harvest(text, orig, exts)) == 1 else title
                     items[k] = dict(title=title, dl=dl, preview=prev, page=orig, ts=ts, cat=category(orig, text), kind=kind)
                     if DEBUG and len(items) <= DEBUG:
                         print("DEBUG item", items[k], flush=True)
@@ -128,6 +131,13 @@ def scrape():
                 firsts.setdefault(unarchive(orig).lower(), ts)
         except Exception as e:  # noqa
             print("download cdx failed:", e, flush=True)
+    try:
+        for ts, orig in cdx("download.microsoft.com/download/whistler/*", "&limit=100000"):
+            o = unarchive(orig)
+            if re.search(r"theme|scrnsvr|ssaver|screensav|skin|plus|bliss|zune|embedded", o, re.I) and re.search(r"\.(exe|zip|msi)$", o, re.I) and not any(e["dl"].lower().split(":80")[0] == o.lower().split(":80")[0] for e in items.values()):
+                items[("whistler", o.lower())] = dict(title=human(o), dl=o, preview=None, page=o, ts=ts, cat=[], kind="xp")
+    except Exception as e:  # noqa
+        print("whistler cdx failed:", e, flush=True)
     out = []
     for k, e in sorted(items.items()):
         dl = e["dl"]
@@ -139,7 +149,11 @@ def scrape():
             tags = [ver]
         else:
             tags = ["Windows 7"]
-        out.append(dict(app=APP, id="mstheme-" + re.sub(r"[^a-z0-9]+", "-", os.path.splitext(os.path.basename(dl.split("?")[0]))[0].lower()).strip("-"),
+        app = APP
+        if e["kind"] == "xp":
+            lo = (dl + " " + e["page"]).lower()
+            app = "Screensavers" if re.search(r"scrnsvr|ssaver|screensav", lo) else "Windows Media Player" if re.search(r"skin", lo) else APP
+        out.append(dict(app=app, id="mstheme-" + re.sub(r"[^a-z0-9]+", "-", os.path.splitext(os.path.basename(dl.split("?")[0]))[0].lower()).strip("-"),
                         title=e["title"], date=dt, tags=tags + e["cat"], page=e["page"], preview=e["preview"], download=dl,
                         extra=dict(Author="Microsoft", **({"Archive": f"https://web.archive.org/web/{firsts[dl.lower()]}/{dl}"} if dl.lower() in firsts else {}))))
     if os.environ.get("GITHUB_ACTIONS"):
