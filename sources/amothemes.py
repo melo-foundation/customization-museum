@@ -85,11 +85,10 @@ def cdx_prefix(pattern):
 
 
 def find_file(aid, t):
-    cands = []
+    cands = [(f"addons.cdn.mozilla.net/user-media/addons/{aid}/*", "200"), (f"releases.mozilla.org/pub/mozilla.org/addons/{aid}/*", "200")]
     for f in t["files"]:
         fid = re.search(r"file/(\d+)/", f).group(1)
         cands += [(f"addons.mozilla.org/firefox/downloads/file/{fid}/*", "200"), (f"addons.mozilla.org/en-US/firefox/downloads/file/{fid}/*", "200")]
-    cands += [(f"addons.cdn.mozilla.net/user-media/addons/{aid}/*", "200"), (f"releases.mozilla.org/pub/mozilla.org/addons/{aid}/*", "200")]
     app = t["app"]
     cands += [(f"addons.mozilla.org/{a}/downloads/latest/{aid}/*", c) for a in ("en-US/" + {"Firefox": "firefox", "Thunderbird": "thunderbird", "SeaMonkey": "seamonkey"}.get(app, "firefox"), {"Firefox": "firefox", "Thunderbird": "thunderbird", "SeaMonkey": "seamonkey"}.get(app, "firefox")) for c in ("200", "302")]
     for pat, code in cands:
