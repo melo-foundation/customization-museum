@@ -47,6 +47,24 @@ def version(title):
     return "7"
 
 
+NOT_STYLE = re.compile(r"patcher|icon[_ ]?(set|pack)|\.(rmskin|html|exe|msi)(\?|$)|wallpaper|screensaver|cursor|\bboot|rainmeter|gadget|logon", re.I)
+
+
+def refine(item):
+    """Tidy title and author; None when the download is not a visual style (patcher, icon set, Rainmeter skin)."""
+    from sources.vsites import clean_title
+    dl = item.get("download") or ""
+    if NOT_STYLE.search(urllib.parse.unquote(dl.rsplit("/", 1)[-1])):
+        return None
+    item["title"] = clean_title(re.sub(r"\s+(visual\s*styles?\s*)?theme\b.*$", "", item["title"], flags=re.I)) if re.search(r"visual\s*styles?\s*theme", item["title"], re.I) else clean_title(item["title"])
+    m = re.search(r"_by_([A-Za-z0-9-]+?)(?:-d[0-9a-z]{6,7})?\.\w+$", dl, re.I) or re.search(r"by_([A-Za-z0-9]+)(?:-d[0-9a-z]{6,7})?\.\w+$", dl, re.I)
+    item["title"] = re.sub(r"\s+(for\s+)?(windows|win)\s*\d+$", "", item["title"], flags=re.I) or item["title"]
+    item.pop("extra", None)
+    if m:
+        item["extra"] = {"Author": m.group(1)}
+    return item
+
+
 def scrape():
     posts, p = {}, 1
     while True:
@@ -76,17 +94,12 @@ def scrape():
             hop = location(dl.group(1))
             link = location(hop) if hop else None
             link = link or hop
-        author = None
-        m = re.search(r"_by_([A-Za-z0-9_-]+?)(?:-d[0-9a-z]{6,7})?\.\w+$", link or "")
-        if m:
-            author = m.group(1)
-        clean = re.sub(r"\s*(for\s+)?(windows\s*7|win\s*7)?\s*visual\s*styles?\s*(for\s+windows\s*7)?\s*$", "", title, flags=re.I).strip() or title
         item = dict(app=APP, id="w7themer-" + re.sub(r"\W+", "-", urllib.parse.urlparse(url).path.strip("/")).lower(),
-                    title=clean, date=d, tags=[version(title), "Visual Styles"], page=url, preview=im.group(1) if im else None,
+                    title=title, date=d, tags=[version(title), "Visual Styles"], page=url, preview=im.group(1) if im else None,
                     download=link)
-        if author:
-            item["extra"] = {"Author": author}
-        out.append(item)
+        item = refine(item)
+        if item:
+            out.append(item)
     return out
 
 
