@@ -151,6 +151,28 @@ def parse_desktopthemes(text, url):
 
 # ---------------------------------------------------------------- windowsthemesfree.com
 DEBUG = [0]
+SKINPACK = re.compile(r"how to|tutorial|\bsetup\b|skin\s*pack|skinpack|transformation|wallpaper|cursor|icon\s*pack|start\s*orb", re.I)
+
+
+def refine_wtf(e):
+    """Drop transformation/skin packs; keep only download links that point at a file or an art page."""
+    if not e or SKINPACK.search(e["title"] + " " + e["page"]):
+        return None
+    t = re.sub(r"\s+(for\s+)?(windows\s*\d(\.\d)?\s+)?(theme\s+)?3rd\s*party(\s+theme)?$", "", e["title"], flags=re.I).strip()
+    e["title"] = clean_title(t) if t else e["title"]
+    dl = e.get("download") or ""
+    bad = ("#" in dl or "windowsthemesfree.com" in dl or ("deviantart.com" in dl and not re.search(r"/(art|download)/", dl))
+           or re.search(r"skinpacks\.com|/favourites", dl) is not None)
+    if bad:
+        e["download"] = None
+    if len(e.get("date", "")) < 10:
+        e["date"] = (e.get("date") or "")[:4]
+    if not e.get("date"):
+        m = re.search(r"/(20\d\d)/", e["page"])
+        e["date"] = m.group(1) if m else ""
+    if e["download"] is None and e.get("extra", {}).get("Author") and not re.search(r"/art/", dl):
+        pass
+    return e
 
 
 def parse_wtf_old(t, url):
@@ -186,7 +208,7 @@ def parse_wtf_old(t, url):
     am = re.search(r"//([\w-]+)\.deviantart\.com", link or "")
     if am:
         e["extra"] = {"Author": am.group(1)}
-    return e
+    return refine_wtf(e)
 
 
 def parse_wtf(text, url):
@@ -228,12 +250,37 @@ def parse_wtf(text, url):
         e["extra"] = {"Author": am.group(1)}
     if desc:
         e["description"] = desc[:300]
-    return e
+    return refine_wtf(e)
 
 
 # ---------------------------------------------------------------- 7temas.com
 T7_SKIP = re.compile(r"^/(categoria|tag|autor|author|page|wp-[a-z]+|feed|comments|contato|sobre|sitemap|busca|\d{4}/\d\d/?$|\d{4}/?$)", re.I)
 T7_NOT = re.compile(r"tutorial|patcher|uxtheme|uxtender|como instalar|como mudar|como criar|dica|download[ -]universal|windowblinds? [\d.]+|programa|software", re.I)
+
+
+T7_DROP = re.compile(r"tuto|tutorial|\bcomo\b|pol[ií]tica|colocando|n[aã]o-oficiais|irados|mozilla|firefox|melhores|wallpapers?|boot screen|shell32|aquasnap|full hd|costumizando|papel|papéis|contato|sobre|patcher|uxtheme|windowblinds?\s+\d|salvar", re.I)
+
+
+def refine_t7(e):
+    """Only real theme posts: no tutorials, wallpaper dumps or site pages; DT only for .theme/.themepack downloads."""
+    if not e or T7_DROP.search(e["title"] + " " + e["page"]):
+        return None
+    dl = e.get("download") or ""
+    if re.search(r"7temas\.com", dl):
+        e["download"] = dl = None
+    if dl and dl.startswith("/"):
+        e["download"] = dl = None
+    tl = e["title"].lower()
+    ver = "XP" if re.search(r"\bxp\b", tl) else "Vista" if "vista" in tl else None
+    if ver:
+        e["tags"] = [ver] + e["tags"][1:]
+    pack = bool(re.search(r"\.(themepack|deskthemepack|theme)(\?|$)", dl or "", re.I))
+    e["app"] = DT if pack else VS
+    e["tags"] = [e["tags"][0]] if pack else [e["tags"][0], "Visual Styles"]
+    if not e.get("date"):
+        m = re.search(r"/(20\d\d)/", e["page"])
+        e["date"] = m.group(1) if m else ""
+    return e
 
 
 def parse_temas7(text, url):
@@ -257,14 +304,14 @@ def parse_temas7(text, url):
         dl = next((h for h, l in links if FILE.search(h) or HOSTS.search(h)), None)
     paras = [text_of(re.sub(r"<img[^>]*>", "", p)) for p in re.findall(r"<p>(.*?)</p>", entry, re.S)]
     desc = next((p for p in paras if len(p) > 25 and p.lower() != title.lower() and not re.search(r"^(download|baixar)|instru", p, re.I)), "")
-    ver = version(catpath.replace("-", " "), title) or "XP"
+    ver = version(catpath.replace("-", " ")) or version(title) or "XP"
     if "vista" in catpath:
         ver = "Vista"
     app = kind(text_of(entry), title)
     e = dict(app=app, id="7temas-" + pid, title=clean_title(title), date=d, tags=[ver] + (["Visual Styles"] if app == VS else []), page=url, preview=first_img(entry, url), download=dl)
     if desc:
         e["description"] = desc[:300]
-    return e
+    return refine_t7(e)
 
 
 SITES = {
