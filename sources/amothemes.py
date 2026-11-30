@@ -148,15 +148,15 @@ def scrape():
             if d:
                 return d
         return ""
+    files = {}
+    for kv, f in crawl("amothemes files", sorted(todo.items(), key=lambda kv: (kv[0][1], kv[0][0])), lambda kv: find_file(kv[0][1], kv[1])):
+        files[kv[0]] = f
+
     # dated pages first for the newer era (listing has slugs), old-era ids best effort
     order = sorted(todo.items(), key=lambda kv: (not kv[1]["slug"], kv[0][1]))
     dates = {}
     for kv, d in crawl("amothemes dates", order, dated):
         dates[kv[0]] = d
-    files = {}
-    for kv, f in crawl("amothemes files", sorted(todo.items(), key=lambda kv: (kv[0][1], kv[0][0])), lambda kv: find_file(kv[0][1], kv[1])):
-        files[kv[0]] = f
-
     out = []
     inv = {v: k for k, v in APPS.items()}
     for (app, aid), t in sorted(todo.items(), key=lambda kv: (kv[0][0], kv[0][1])):
