@@ -337,7 +337,7 @@
  },
  "http://7temas.com:80/2010/04/download/xp/Futura_by_windowsxp.rar": {
   "err": "refused error:invalid-host-resolution",
-  "fails": 1,
+  "fails": 2,
   "ts": null
  },
  "http://7temas.com:80/2010/04/tema-alfa-w7-para-windows-xp/": {
@@ -6173,6 +6173,7 @@
   "ts": null
  },
  "http://desktopthemes.co/wp-content/uploads/2011/05/Lucid-Visual-Style-for-Windows-7-630x400.jpg?9d7bd4": {
+  "err": "URLError [Errno 111] Connection refused",
   "ts": null
  },
  "http://desktopthemes.co/wp-content/uploads/2011/05/Luder_for_XP-630x400.jpg?9d7bd4": {
@@ -11882,7 +11883,7 @@
  },
  "http://fc00.deviantart.net/fs45/i/2009/069/3/b/RED_ICE_VS_by_DjabyTown.jpg": {
   "job": "spn2-1d9aa4c81179d18ebbe473633ea278b53b14d64e",
-  "sent": 1796218107,
+  "sent": 1796320955,
   "ts": null
  },
  "http://fc00.deviantart.net/fs45/i/2009/071/d/f/StormTrooper_by_mrrste.png": {
@@ -12110,6 +12111,7 @@
   "ts": "20130603042504"
  },
  "http://fc00.deviantart.net/fs71/f/2013/061/6/9/monitoring_system_no_348_rainmeter_skin_by_blackeye_beast-d5wpr2d.jpg": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-3b198af9a48e69e7bb87c4b54015be080053ab43",
   "sent": 1796310069,
   "ts": null
@@ -12234,7 +12236,7 @@
  },
  "http://fc00.deviantart.net/fs71/i/2012/083/8/6/placebo_hdd_swap_by_wiedzmawiedzma-d4sqo69.png": {
   "job": "spn2-885a4efd1d99328f1c549b3a4656e45088939e83",
-  "sent": 1796223374,
+  "sent": 1796326833,
   "ts": null
  },
  "http://fc00.deviantart.net/fs71/i/2012/115/7/4/luxury_black__rocketdock__by_twipply-d4xkukx.png": {
@@ -12526,7 +12528,7 @@
  },
  "http://fc01.deviantart.net/fs70/f/2013/062/8/3/wimpy_kid_pack_1_0_by_tibinthomas22-d5wubud.jpg": {
   "job": "spn2-96fdc770b552307fc742cb201898e4930ada3518",
-  "sent": 1796208126,
+  "sent": 1796322208,
   "ts": null
  },
  "http://fc01.deviantart.net/fs70/f/2013/062/e/9/tron_rainmeter_theme_by_teime-d5wua3v.png": {
@@ -12879,7 +12881,7 @@
  },
  "http://fc01.deviantart.net/fs71/i/2012/107/1/5/cursor_moustache_by_barbieeditionsyt-d4wjulb.jpg": {
   "job": "spn2-4c07edf59a0d6d69e5bf1e22854ef91299029c98",
-  "sent": 1796199923,
+  "sent": 1796328096,
   "ts": null
  },
  "http://fc01.deviantart.net/fs71/i/2012/134/6/2/gourry_cursor_and_icon_by_mikaristar-d4zrlcd.gif": {
@@ -12894,6 +12896,7 @@
   "ts": null
  },
  "http://fc01.deviantart.net/fs71/i/2012/150/c/7/doa5_rainmeter_clocks_by_seraphimax-d51mcpj.jpg": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-86752234dda99f5c71d0ab6f70248dc08648a52f",
   "sent": 1796311820,
   "ts": null
@@ -13232,7 +13235,7 @@
  },
  "http://fc02.deviantart.net/fs70/i/2010/194/c/e/Skins_by_thiago_silva.png": {
   "job": "spn2-91ca91f33adb8c757b5d4b7cab3670cb72a436ea",
-  "sent": 1796310955,
+  "sent": 1796315696,
   "ts": null
  },
  "http://fc02.deviantart.net/fs70/i/2010/227/8/5/eXtrude_Classic_by_theRealPadster.png": {
@@ -13285,6 +13288,7 @@
   "ts": null
  },
  "http://fc02.deviantart.net/fs70/i/2012/063/1/9/explorer_by_tchiro-d4rqyfm.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-0e062eb414322faa27e42359cf1acdb3d2812127",
   "sent": 1796224011,
   "ts": null
@@ -13352,7 +13356,7 @@
  },
  "http://fc02.deviantart.net/fs71/f/2013/024/0/8/neon_skin_for_coverz_by_alezzacreative-d5sjibm.png": {
   "job": "spn2-6d5c79bfdb4d3d7cef8b023bd35c08138e3b9a76",
-  "sent": 1796218731,
+  "sent": 1796321877,
   "ts": null
  },
  "http://fc02.deviantart.net/fs71/f/2013/035/1/4/edge7_next_generation_beta_3_by_xxinightxx-d5tvrh4.png": {
@@ -13762,6 +13766,8 @@
   "ts": "20130520221350"
  },
  "http://fc03.deviantart.net/fs48/i/2009/233/5/4/Win7_logo_490x490_by_fediaFedia.png": {
+  "err": "refused error:too-many-daily-captures",
+  "fails": 1,
   "job": "spn2-19fe4452e086de5885d677fdaf8dbf32903cfae5",
   "sent": 1796303894,
   "ts": null
@@ -13840,6 +13846,7 @@
   "ts": null
  },
  "http://fc03.deviantart.net/fs70/f/2012/051/4/e/steampunk_chrome_chromium_dock_icon_by_yereverluvinuncleber-d4qcitw.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-d9f22ea111c1e5686d842a99c1ade5fa8f29df61",
   "sent": 1796309564,
   "ts": null
@@ -14102,7 +14109,7 @@
  },
  "http://fc03.deviantart.net/fs71/i/2010/065/7/a/Thumby_Weather_Rainmeter_by_murasaki55.png": {
   "job": "spn2-e85e068a3bef3ed573381d2c6054fc9eafc68f83",
-  "sent": 1796218100,
+  "sent": 1796326200,
   "ts": null
  },
  "http://fc03.deviantart.net/fs71/i/2010/161/3/5/Oh_Hell_No_MSPA_Logon___BETA_by_elrunethe2nd.png": {
@@ -14375,6 +14382,7 @@
   "ts": "20141207092153"
  },
  "http://fc04.deviantart.net/fs30/i/2008/067/4/2/Techno_Apple_by_klen70.jpg": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-3d54f9035c3f29bbec146cd328e963b8dd44c5f4",
   "sent": 1796218094,
   "ts": null
@@ -14509,7 +14517,7 @@
  },
  "http://fc04.deviantart.net/fs70/f/2011/360/0/6/sports_icons_in_16px_by_yingjunjiu-d4k9gph.png": {
   "job": "spn2-7ed38e10b3388143e1c3ceaf66a7bf605f1bb242",
-  "sent": 1796200553,
+  "sent": 1796321420,
   "ts": null
  },
  "http://fc04.deviantart.net/fs70/f/2012/047/6/4/steampunk_vb6_programming_icon_by_yereverluvinuncleber-d4pxg3r.png": {
@@ -14528,7 +14536,7 @@
  },
  "http://fc04.deviantart.net/fs70/f/2012/211/5/1/steampunk_console_icon_mkiv_by_yereverluvinuncleber-d596uv4.png": {
   "job": "spn2-0b8f13e7c7d7af120f7a4d352381510b705075c1",
-  "sent": 1796207183,
+  "sent": 1796327310,
   "ts": null
  },
  "http://fc04.deviantart.net/fs70/f/2013/001/d/e/001___black_and_white_theme_for_skype__by_lovelydreeams-d5q3sp4.png": {
@@ -14956,7 +14964,7 @@
  "http://fc05.deviantart.com/fs51/f/2009/262/2/4/Seven_Aero_3_Ultimate_by_Gutuu.rar": {
   "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-d65c627c6cad37cf6e0151fc32888b680ea89023",
-  "sent": 1796303023,
+  "sent": 1796319383,
   "ts": null
  },
  "http://fc05.deviantart.net/fs10/i/2006/106/6/6/Direction_CXP_by_tommy999999.jpg": {
@@ -15371,7 +15379,7 @@
  },
  "http://fc05.deviantart.net/fs70/i/2012/219/3/2/mnml_by_minteastwood-d5a6c50.png": {
   "job": "spn2-ebdbe3a568150500e1bd72979cb23d3b9afd10cd",
-  "sent": 1796303915,
+  "sent": 1796313983,
   "ts": null
  },
  "http://fc05.deviantart.net/fs70/i/2012/232/8/0/new_minecraft_metro_dock_icons__updated_style__by_dakirby309-d5btsps.png": {
@@ -15516,7 +15524,7 @@
  },
  "http://fc05.deviantart.net/fs71/i/2011/010/a/e/magazinelikesuite_2_0beta_by_hpluslabels-d36sir0.png": {
   "job": "spn2-69a1491232fb9c23a7f06365b6369d53cee2c925",
-  "sent": 1796201747,
+  "sent": 1796325885,
   "ts": null
  },
  "http://fc05.deviantart.net/fs71/i/2011/044/3/7/token_luna_by_hoss007-d38v7e2.png": {
@@ -15665,6 +15673,8 @@
   "ts": null
  },
  "http://fc06.deviantart.net/fs15/i/2007/115/9/4/WLM_Bluesky_v_1_1_Final_by_lordtinuviel.png": {
+  "err": "refused error:too-many-daily-captures",
+  "fails": 1,
   "job": "spn2-954cc5f6316b10b949dea9120971f29aae2d053e",
   "sent": 1796311145,
   "ts": null
@@ -16123,7 +16133,7 @@
  },
  "http://fc06.deviantart.net/fs70/i/2013/022/5/d/slide_rainbow_skin_for_xwidget_by_sonorixtutorials-d5sdxb7.png": {
   "job": "spn2-fac03a37928334259af4173fbf9fcb2eb7189464",
-  "sent": 1796208435,
+  "sent": 1796325875,
   "ts": null
  },
  "http://fc06.deviantart.net/fs70/i/2013/074/f/d/princess_luna_calendar_v1_1_by_snx11-d4ut6xt.png": {
@@ -16323,6 +16333,7 @@
   "ts": null
  },
  "http://fc06.deviantart.net/fs71/i/2012/158/f/4/cloudystyle_for_bespin_by_lagadesk-d52kw85.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-4e5f33fee7a766e40e52df3968c30368b5f840ed",
   "sent": 1796217621,
   "ts": null
@@ -16663,6 +16674,7 @@
   "ts": null
  },
  "http://fc07.deviantart.net/fs70/f/2012/129/7/0/steampunk_editor_icon_for_rocketdock_by_yereverluvinuncleber-d4z1c7t.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-0ab844119efaf69f684dda278b46f78e1584e7e5",
   "sent": 1796206879,
   "ts": null
@@ -16685,7 +16697,7 @@
  "http://fc07.deviantart.net/fs70/f/2013/008/0/c/iphone_4_magi_kougyoku_ren_by_akw_art_design-d5qulwo.png": {
   "err": "URLError timed out",
   "job": "spn2-28b1a0b91f9848932d8201fb2d0d184507e49f51",
-  "sent": 1796201579,
+  "sent": 1796320005,
   "ts": null
  },
  "http://fc07.deviantart.net/fs70/f/2013/040/0/8/relax_1_0_by_milano88-d5udzr4.png": {
@@ -16859,6 +16871,8 @@
   "ts": null
  },
  "http://fc07.deviantart.net/fs71/f/2012/366/4/6/heart_pixel_battery_by_hammer_and_nail86-d5pzra2.jpg": {
+  "err": "refused error:too-many-daily-captures",
+  "fails": 1,
   "job": "spn2-f92ba0e21d3c6cb2536467c21314084df05ce61e",
   "sent": 1796303715,
   "ts": null
@@ -17220,6 +17234,8 @@
   "ts": null
  },
  "http://fc08.deviantart.net/fs29/i/2008/045/3/e/Smoky_by_Islingt0ner.png": {
+  "err": "refused error:too-many-daily-captures",
+  "fails": 1,
   "job": "spn2-b732c6d18797f1cec82649b00cc270ff810f6b1c",
   "sent": 1796309573,
   "ts": null
@@ -17439,7 +17455,7 @@
  },
  "http://fc08.deviantart.net/fs70/f/2013/254/7/7/moka_gtk_theme_by_hewittsamuel-d6lb8cl.png": {
   "job": "spn2-1ed2eac10fa85b14373db908ac06ed611e100b60",
-  "sent": 1796195677,
+  "sent": 1796327319,
   "ts": null
  },
  "http://fc08.deviantart.net/fs70/f/2013/290/1/6/_c__staring_cursor_by_igneous_dragon-d6qtw6u.gif": {
@@ -17721,6 +17737,7 @@
   "ts": null
  },
  "http://fc08.deviantart.net/fs71/i/2012/214/8/c/silver_hdd___led_read_write_move_the_needle_a_read_by_wiedzmawiedzma-d59f0ru.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-3ed9a2360368651e2a4760c729880278859e9739",
   "sent": 1796207976,
   "ts": null
@@ -18230,7 +18247,7 @@
  },
  "http://fc09.deviantart.net/fs71/i/2009/343/c/a/Media_Player_Icon_by_sa_cool.jpg": {
   "job": "spn2-b277860a85d6be06f5088338754274f809fc0538",
-  "sent": 1796218718,
+  "sent": 1796321566,
   "ts": null
  },
  "http://fc09.deviantart.net/fs71/i/2009/359/6/2/aero_x_Gadgets_v1_0_by_yacine29.png": {
@@ -18333,6 +18350,7 @@
   "ts": null
  },
  "http://fc09.deviantart.net/fs71/i/2012/004/8/d/pink_wind_theme_for_google_chrome_by_roaringwindd-d4l9js1.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-87064fdd364c804d22be0279307b0a208961c722",
   "sent": 1796223996,
   "ts": null
@@ -18375,6 +18393,8 @@
   "ts": null
  },
  "http://fc09.deviantart.net/fs71/i/2012/148/c/6/malys___glassy_1_0_by_malysss-d51fbb5.png": {
+  "err": "refused error:too-many-daily-captures",
+  "fails": 1,
   "job": "spn2-b5928263b5c1f6b1757220f553242a8b54be6504",
   "sent": 1796305440,
   "ts": null
@@ -19922,7 +19942,7 @@
  },
  "http://i1.wp.com/windowsthemesfree.com/wp-content/uploads/2014/07/DownloadFreeRC1MetroWindows7VisualStyle.png": {
   "job": "spn2-41087abbfaa7a1c80200965768a38e1ed50d3022",
-  "sent": 1796211385,
+  "sent": 1796319063,
   "ts": null
  },
  "http://i1.wp.com/windowsthemesfree.com/wp-content/uploads/2014/07/DownloadFreeRC1MetroWindows8.1VisualStyle.png": {
@@ -19950,7 +19970,7 @@
  },
  "http://i1.wp.com/windowsthemesfree.com/wp-content/uploads/2014/08/DownloadFreeMSONERedMaximumSecurityOneWindows7VisualStyle.jpg": {
   "job": "spn2-f4572d01c0391f22daffc76cd0eedb97c9625959",
-  "sent": 1796216038,
+  "sent": 1796325081,
   "ts": null
  },
  "http://i2.wp.com/windowsthemesfree.com/wp-content/uploads/2013/01/Download-Free-My-Little-Pony-Windows-7-Visual-Style.png": {
@@ -19976,7 +19996,7 @@
  },
  "http://i2.wp.com/windowsthemesfree.com/wp-content/uploads/2014/07/DownloadFreeBouarkWindows8.1VisualStyle.png": {
   "job": "spn2-2dd03870e6fe75d7a027c1fdc019b1bc41d8a686",
-  "sent": 1796199308,
+  "sent": 1796319052,
   "ts": null
  },
  "http://i2.wp.com/windowsthemesfree.com/wp-content/uploads/2014/07/DownloadFreeGreenDangerWindows8.1VisualStyle.png": {
@@ -19987,7 +20007,7 @@
  },
  "http://i2.wp.com/windowsthemesfree.com/wp-content/uploads/2014/08/DownloadFreeCharlotteBetaWindows7VisualStyle.png": {
   "job": "spn2-1fe2ffe705b6358f9e082d046c84216e7931c055",
-  "sent": 1796205953,
+  "sent": 1796325060,
   "ts": null
  },
  "http://i2.wp.com/windowsthemesfree.com/wp-content/uploads/2014/08/DownloadFreeSimpleGetukPackWindows8.1VisualStyle.jpg": {
@@ -21003,6 +21023,8 @@
   "u": "http://images.sonique.com:80/skinarchive/Lumique/mid.jpg"
  },
  "http://images.sonique.com/skinarchive/Lycos_Music/mid.jpg": {
+  "err": "refused error:invalid-host-resolution",
+  "fails": 1,
   "ts": null
  },
  "http://images.sonique.com/skinarchive/MI2/mid.jpg": {
@@ -21451,6 +21473,7 @@
   "ts": null
  },
  "http://images.sonique.com/skinarchive/Sweet_Diamond/mid.jpg": {
+  "err": "URLError [Errno 111] Connection refused",
   "ts": null
  },
  "http://images.sonique.com/skinarchive/Talon/mid.jpg": {
@@ -22865,6 +22888,8 @@
   "ts": "20160218144725"
  },
  "http://img01.deviantart.net/45e1/i/2009/202/7/8/icon_winamp_by_ncrow.png": {
+  "err": "refused error:too-many-daily-captures",
+  "fails": 1,
   "job": "spn2-beafa7c96b8bfc2e18d682d292df3ba7c98f94d4",
   "sent": 1796299231,
   "ts": null
@@ -23080,7 +23105,7 @@
  },
  "http://img01.deviantart.net/c12b/i/2011/357/d/b/miniplay_by_lordalpha1-d4jwwdz.png": {
   "job": "spn2-f4fbffcfb2b55b3cb839affc04053b6c2329f30e",
-  "sent": 1796212788,
+  "sent": 1796327000,
   "ts": null
  },
  "http://img01.deviantart.net/c2ad/i/2012/127/f/d/whatsapp_for_jaku_ios_theme_by_pedrocastro-d4ysqxg.png": {
@@ -23195,6 +23220,7 @@
   "ts": null
  },
  "http://img01.deviantart.net/f012/i/2006/114/6/b/trash_bin_icons_by_seifito.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-b7a20cba8a1ec026cd62938409add4b2e97a9c1c",
   "sent": 1796218560,
   "ts": null
@@ -23250,6 +23276,8 @@
   "ts": null
  },
  "http://img02.deviantart.net/1478/i/2012/160/6/d/milgazia_icon_and_cursors_by_mikaristar-d52wt1x.png": {
+  "err": "refused error:too-many-daily-captures",
+  "fails": 1,
   "job": "spn2-04947ecfbd3b921b58f039f18e5f1e6d4696191a",
   "sent": 1796304763,
   "ts": null
@@ -23272,7 +23300,7 @@
  },
  "http://img02.deviantart.net/1e8a/i/2011/186/5/9/kurdele_google_plus_by_h2okerim-d3l2iat.png": {
   "job": "spn2-45f69d81f23988168e66349fb337cc0e6db164ae",
-  "sent": 1796223682,
+  "sent": 1796327166,
   "ts": null
  },
  "http://img02.deviantart.net/1f38/i/2010/187/d/4/gaiafcukswithvinyl_theme_by_leonardomdq.png": {
@@ -23525,6 +23553,7 @@
   "ts": null
  },
  "http://img02.deviantart.net/8b91/i/2011/224/8/3/adwaminta_by_malvescardoso-d423lih.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-e132f195b3fd42796e87f14cfd03932b283be76f",
   "sent": 1796218399,
   "ts": null
@@ -24074,7 +24103,7 @@
  },
  "http://img03.deviantart.net/794a/i/2010/156/7/8/some_winemb_7_compact_icons_by_angelwzr.png": {
   "job": "spn2-cf50a91a8fe778f40659a09d9d8845099f2d7e03",
-  "sent": 1796217785,
+  "sent": 1796314768,
   "ts": null
  },
  "http://img03.deviantart.net/7da5/i/2007/148/1/e/nx06_for_iconpackager_by_ipholio.png": {
@@ -24109,7 +24138,7 @@
  },
  "http://img03.deviantart.net/9585/i/2005/294/8/3/aol_messenger_icon_by_akkasone.jpg": {
   "job": "spn2-8639312245144c852130af8186e1b1b9c809a628",
-  "sent": 1796222889,
+  "sent": 1796320946,
   "ts": null
  },
  "http://img03.deviantart.net/958c/i/2009/225/b/0/fella_colorflow_icon_set_by_gerguter.jpg": {
@@ -24480,6 +24509,8 @@
   "ts": null
  },
  "http://img04.deviantart.net/5ae6/i/2010/307/2/8/tray_icons_for_gnome_v0_7_dark_by_rafeviper-d323ip4.png": {
+  "err": "refused error:too-many-daily-captures",
+  "fails": 1,
   "job": "spn2-69df4b5af754d512d426db90c11ffd6198585e81",
   "sent": 1796311304,
   "ts": null
@@ -24560,7 +24591,7 @@
  },
  "http://img04.deviantart.net/7bb1/i/2011/155/e/d/win_7_dock_for_objectdock_2_by_schnuffelkuschel-d3i1hfw.jpg": {
   "job": "spn2-5fd5525ee5ddcbcdf7e595fbcc046f76da4a4dc1",
-  "sent": 1796213551,
+  "sent": 1796327632,
   "ts": null
  },
  "http://img04.deviantart.net/7d13/i/2012/176/2/c/conky_du_hublot_ii__sample_7__by_lagadesk-d54rrri.png": {
@@ -24584,6 +24615,7 @@
   "ts": "20170413005558"
  },
  "http://img04.deviantart.net/8392/i/2010/154/0/8/cigarette_cursor_by_madomega.jpg": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-d9faebb7fd184b069db1427daa4008ebc0a73aea",
   "sent": 1796203133,
   "ts": null
@@ -24936,6 +24968,7 @@
   "ts": null
  },
  "http://img05.deviantart.net/2af6/i/2012/157/1/3/cursor_loop_by_ooilovesongoo-d52jvs5.jpg": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-0e884118add299b00b69b07db98db59f3a8da4e6",
   "sent": 1796219205,
   "ts": null
@@ -25020,6 +25053,8 @@
   "ts": null
  },
  "http://img05.deviantart.net/558b/i/2012/091/f/9/aqua_pastel_grey_by_dafmat71-d4ulcor.jpg": {
+  "err": "refused error:too-many-daily-captures",
+  "fails": 1,
   "job": "spn2-be6c7ca8e81576e1f0e979dfafa61295edddbf5d",
   "sent": 1796304751,
   "ts": null
@@ -25177,6 +25212,8 @@
   "ts": null
  },
  "http://img05.deviantart.net/bcd5/i/2007/063/3/e/inferno_visual_style_by_tahiti_bob.jpg": {
+  "err": "refused error:too-many-daily-captures",
+  "fails": 1,
   "job": "spn2-2b3e7ed203cfb26ba90c7bbd6378eca603238cb4",
   "sent": 1796310446,
   "ts": null
@@ -25437,7 +25474,7 @@
  },
  "http://img06.deviantart.net/4b91/i/2007/026/5/b/vista_ultimate_logonxp_by_digitalphenom.jpg": {
   "job": "spn2-1eb93880e23da7b650cfc670b8510c80912f5550",
-  "sent": 1796196785,
+  "sent": 1796327156,
   "ts": null
  },
  "http://img06.deviantart.net/4bd0/i/2006/248/2/4/nx06_windows__ico__s_by_ipholio.png": {
@@ -25565,7 +25602,7 @@
  },
  "http://img06.deviantart.net/898e/i/2007/209/7/8/ebonite_by_skin_consortium.jpg": {
   "job": "spn2-c72a543c9a30c897aaf5f9c76fd2dab4716ab94e",
-  "sent": 1796223212,
+  "sent": 1796321266,
   "ts": null
  },
  "http://img06.deviantart.net/8f1f/i/2011/043/f/e/gnome_panel_theme_pack_by_half_left-d39amkq.png": {
@@ -25653,6 +25690,7 @@
   "ts": "20170204095007"
  },
  "http://img06.deviantart.net/bb5c/i/2008/359/2/9/ismuth_for_miranda_im_by_serlinkzero.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-c702fbd7111138ce025e0f23042089267c396e91",
   "sent": 1796305101,
   "ts": null
@@ -25915,7 +25953,7 @@
  },
  "http://img07.deviantart.net/2b90/i/2012/177/7/4/musique_du_hublot_ii__smaller_version__v1_1_by_lagadesk-d54rs30.png": {
   "job": "spn2-d3af3e7ece2944f0897c5b6532695a678c4ba345",
-  "sent": 1796206892,
+  "sent": 1796320169,
   "ts": null
  },
  "http://img07.deviantart.net/2d0f/i/2007/204/c/8/aire_for_iconpackager_by_ipholio.png": {
@@ -26141,7 +26179,7 @@
  },
  "http://img07.deviantart.net/8c80/i/2007/155/d/f/murrinalily_by_thrynk.png": {
   "job": "spn2-2cd8a5998ce01bb93d74a6d6f25c319c08425d01",
-  "sent": 1796218247,
+  "sent": 1796326031,
   "ts": null
  },
  "http://img07.deviantart.net/8e2a/i/2011/158/a/b/pops_2___ui_popup_theme_by_mraronsson-d3ia4ni.png": {
@@ -26421,6 +26459,7 @@
   "ts": null
  },
  "http://img07.deviantart.net/f310/i/2009/355/d/1/gotmilk_windowblinds_by_nardoxic.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-79c9373eb6cd5dc980da8c7765498d28428f4e74",
   "sent": 1796309733,
   "ts": null
@@ -26546,7 +26585,7 @@
  },
  "http://img08.deviantart.net/4404/i/2007/026/c/3/iphone_by_jaziel.jpg": {
   "job": "spn2-74c259009f22791afc9215f532dcb41f367f7b7d",
-  "sent": 1796218567,
+  "sent": 1796326523,
   "ts": null
  },
  "http://img08.deviantart.net/4697/i/2009/245/b/0/new_illustrator_colorflow_icon_by_gerguter.jpg": {
@@ -26633,6 +26672,8 @@
   "ts": null
  },
  "http://img08.deviantart.net/74cd/i/2010/166/f/4/arbeit_soft_grey_gtk_by_dolsilwa.png": {
+  "err": "refused error:too-many-daily-captures",
+  "fails": 1,
   "job": "spn2-cf4c9a88686f3402751a9ae28fec57c1fddac5b3",
   "sent": 1796310426,
   "ts": null
@@ -26711,6 +26752,7 @@
   "ts": null
  },
  "http://img08.deviantart.net/9618/i/2002/26/7/d/game_and_watch.gif": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-fdda7568e893aa9fbadbc9dec4233896defebf7a",
   "sent": 1796207657,
   "ts": null
@@ -27040,7 +27082,7 @@
  "http://img09.deviantart.net/2155/i/2010/302/6/a/facetime_icons_by_gianluca75-d319hwc.png": {
   "err": "URLError timed out",
   "job": "spn2-2184284818927a75b3f730f1210063cc91498ef2",
-  "sent": 1796207190,
+  "sent": 1796320480,
   "ts": null
  },
  "http://img09.deviantart.net/215e/i/2007/288/e/2/slantrast___gtk2_and_metacity_by_ebupof.png": {
@@ -27187,7 +27229,7 @@
  },
  "http://img09.deviantart.net/7324/i/2008/104/0/c/schedule__file___icon_by_ssx.jpg": {
   "job": "spn2-1fcbec1a526455bee4b2f83fed8c4cb2c82adddd",
-  "sent": 1796212322,
+  "sent": 1796326346,
   "ts": null
  },
  "http://img09.deviantart.net/74b8/i/2007/262/1/3/winamp_dock_icons_by_nori_asam.jpg": {
@@ -27363,6 +27405,7 @@
   "ts": null
  },
  "http://img09.deviantart.net/ca72/i/2011/129/c/5/inspired_lockscreen_by_nrossow-d32e1fs.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-311ade588a348b05fa755b91dd24a11b405dd5d7",
   "sent": 1796304580,
   "ts": null
@@ -27559,7 +27602,7 @@
  },
  "http://img10.deviantart.net/1b0d/i/2012/157/f/8/cursor_cupcake_blue_by_ooilovesongoo-d52jv7n.jpg": {
   "job": "spn2-8adff78f453eb3f6443da7fd97a96ea5bf527a29",
-  "sent": 1796217793,
+  "sent": 1796326041,
   "ts": null
  },
  "http://img10.deviantart.net/1c5a/i/2007/180/0/7/crystal_project_for_rocketdock_by_mastercorp.png": {
@@ -27741,6 +27784,7 @@
   "ts": null
  },
  "http://img10.deviantart.net/6cd3/i/2008/230/0/7/shiftie_july_redmod_by_ebupof.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-4e99a181c3afc654d9355de5e877bcbafd7b98ac",
   "sent": 1796202196,
   "ts": null
@@ -27974,6 +28018,8 @@
   "ts": null
  },
  "http://img10.deviantart.net/d4f3/i/2010/173/b/5/battery_by_dreamxis.png": {
+  "err": "refused error:too-many-daily-captures",
+  "fails": 1,
   "job": "spn2-760328a46b4d9288a2d280f28bd33e8abc6aeee2",
   "sent": 1796309395,
   "ts": null
@@ -28073,6 +28119,7 @@
   "ts": null
  },
  "http://img11.deviantart.net/027d/i/2011/183/8/6/wii_ios_icons_by_codenameplayer-d3kt5qt.jpg": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-12cdc4acb89587214f8ccedd01db1293a102c98a",
   "sent": 1796222713,
   "ts": null
@@ -28144,7 +28191,7 @@
  },
  "http://img11.deviantart.net/2166/i/2010/360/5/9/elementary_dark_gtk_by_aaron_a_arts-d35lzvd.jpg": {
   "job": "spn2-ec68f96efe04f5ddc41513234f735b0a6a1ec7f4",
-  "sent": 1796217627,
+  "sent": 1796320160,
   "ts": null
  },
  "http://img11.deviantart.net/22be/i/2012/191/2/6/cursor_cloud_by_ooilovesongoo-d56r3at.jpg": {
@@ -28289,6 +28336,8 @@
   "ts": null
  },
  "http://img11.deviantart.net/5838/i/2009/363/e/3/muku_for_google_chrome_by_serlinkzero.png": {
+  "err": "refused error:too-many-daily-captures",
+  "fails": 1,
   "job": "spn2-32a87333b93eb2fa41b09ab32b66ae3fb0ab84b1",
   "sent": 1796304074,
   "ts": null
@@ -28697,7 +28746,7 @@
  },
  "http://img12.deviantart.net/2142/i/2010/217/f/4/nuala_black_by_nardoxic.png": {
   "job": "spn2-2a74163aceaaa499478f7bc66ce812022ee4f71f",
-  "sent": 1796212640,
+  "sent": 1796326989,
   "ts": null
  },
  "http://img12.deviantart.net/2194/i/2008/272/7/b/05_communication_by_mannmitdertarnjacke.jpg": {
@@ -28771,7 +28820,7 @@
  },
  "http://img12.deviantart.net/2d1c/i/2010/173/e/0/irise_ip_by_evthan.jpg": {
   "job": "spn2-b1abb43b484281b298dfa5d70cfffad3326f1e32",
-  "sent": 1796223036,
+  "sent": 1796321111,
   "ts": null
  },
  "http://img12.deviantart.net/2def/i/2011/025/3/3/banner_for_covergloobus_by_sir_nimaj-d37t5pr.png": {
@@ -29017,6 +29066,7 @@
   "ts": null
  },
  "http://img12.deviantart.net/9d6d/i/2012/164/2/5/my_windows_7_homestuck_theme_by_kwiatkowski1994-d53f0n5.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-87885c97fea675cdee2616771d499ea4a2b3d087",
   "sent": 1796304270,
   "ts": null
@@ -29573,13 +29623,15 @@
   "ts": "20170114014728"
  },
  "http://img13.deviantart.net/aea8/i/2011/335/5/2/hdd_girly_by_aquatutorials-d4hvbde.png": {
+  "err": "refused error:too-many-daily-captures",
+  "fails": 1,
   "job": "spn2-09da6a5c6927319995ac046165f46be3fc2dc9b2",
   "sent": 1796309910,
   "ts": null
  },
  "http://img13.deviantart.net/aec6/i/2009/266/a/d/fintan_icon_pack_by_burnsplayguitar.png": {
   "job": "spn2-de22eeb60ebd654cbde83bce1063fe2e1a3bca0f",
-  "sent": 1796195992,
+  "sent": 1796320626,
   "ts": null
  },
  "http://img13.deviantart.net/afa7/i/2008/063/d/6/chibintu_by_lassekongo83.png": {
@@ -29609,6 +29661,7 @@
   "ts": null
  },
  "http://img13.deviantart.net/b45b/i/2008/289/1/c/msn___messenger_2009_by_belez.jpg": {
+  "err": "URLError [Errno 111] Connection refused",
   "ts": null
  },
  "http://img13.deviantart.net/b60c/i/2003/12/b/1/aikon2_blue_pro.jpg": {
@@ -29997,6 +30050,8 @@
   "ts": null
  },
  "http://img14.deviantart.net/5c28/i/2012/228/3/e/simple_dark___white_version___by_milano88-d5ba43d.png": {
+  "err": "refused error:too-many-daily-captures",
+  "fails": 1,
   "job": "spn2-0584bc6ab95ae46f2f1e941a0db77c50c5d970ed",
   "sent": 1796304402,
   "ts": null
@@ -30084,7 +30139,7 @@
  },
  "http://img14.deviantart.net/84fa/i/2010/080/e/4/lunatic_for_covergloobus_by_gabriela2400.png": {
   "job": "spn2-4ddf9187fc34911c400746d6fa046839a45cd4ae",
-  "sent": 1796217944,
+  "sent": 1796326357,
   "ts": null
  },
  "http://img14.deviantart.net/88b2/i/2006/247/a/6/vista_player_by_callmewhatever.jpg": {
@@ -30727,6 +30782,7 @@
   "ts": "20240320152606"
  },
  "http://img15.deviantart.net/be40/i/2011/057/5/a/w595_felicia_theme_by_shadowskilz-d3afztp.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-d57db8ff5595ea482a8c568dfce22a802de5c13d",
   "sent": 1796202364,
   "ts": null
@@ -30768,6 +30824,8 @@
   "ts": null
  },
  "http://img15.deviantart.net/d5ce/i/2009/289/a/0/calendar_icon_by_jaaffo.jpg": {
+  "err": "refused error:too-many-daily-captures",
+  "fails": 1,
   "job": "spn2-da8ca51f69c7c6cdd75357ebaabbbf8da6748f1b",
   "sent": 1796310614,
   "ts": null
@@ -30809,7 +30867,7 @@
  },
  "http://img15.deviantart.net/e7ec/i/2010/248/0/b/blue_line_theme_for_awn__by_rafeviper-d2y29f2.png": {
   "job": "spn2-97f5b57c9949dc78df34dbbcbf356cab72e95450",
-  "sent": 1796217951,
+  "sent": 1796326687,
   "ts": null
  },
  "http://img15.deviantart.net/e8b3/i/2005/131/a/7/nyanko_burger_theme_for_t610_by_cafe_cartel.jpg": {
@@ -44516,7 +44574,7 @@
  "http://my.opera.com/community/customize/skins/skin.pl?id=44": {
   "err": "URLError timed out",
   "job": "spn2-e03444bcd378b7c646608bf3a97073696cafca13",
-  "sent": 1796204864,
+  "sent": 1796317759,
   "ts": null
  },
  "http://my.opera.com/community/customize/skins/skin.pl?id=440": {
@@ -45015,6 +45073,7 @@
   "u": "http://my.opera.com:80/community/customize/skins/skin.pl?id=608"
  },
  "http://my.opera.com/community/customize/skins/skin.pl?id=61": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-e94528aa86a439ea574b938c4dd984f5081f89da",
   "sent": 1796220647,
   "ts": null
@@ -46303,10 +46362,11 @@
  },
  "http://orig00.deviantart.net/4553/f/2013/155/0/e/steampunk_weather_icon_and_widget_mkii_by_yereverluvinuncleber-d67s99o.jpg": {
   "job": "spn2-dedc2e6b412d6c9ffc2968dc2ac093d7fa9c6265",
-  "sent": 1796299412,
+  "sent": 1796315532,
   "ts": null
  },
  "http://orig00.deviantart.net/477a/f/2013/082/c/6/liestenchtein_cursor_bynekomimiarthur_by_nekomimiarthur-d5yxmph.jpg": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-e174bc21bdf308d3f01cbfab0e674cd34571585f",
   "sent": 1796218875,
   "ts": null
@@ -46414,7 +46474,7 @@
  },
  "http://orig01.deviantart.net/0d1c/f/2014/212/d/7/merry_cursor_set__thefelidays__by_hyperhippy92-d7t3es8.png": {
   "job": "spn2-3181a1d0701584b2c67a35546b264adcbdd54368",
-  "sent": 1796209203,
+  "sent": 1796328574,
   "ts": null
  },
  "http://orig01.deviantart.net/0ed6/f/2014/100/a/3/rome_total_war_icon_by_yereverluvinuncleber-d7dxjdx.png": {
@@ -46465,6 +46525,7 @@
   "ts": null
  },
  "http://orig01.deviantart.net/3863/f/2013/032/4/2/hetalia_itacest_cursor_bynekomimiarthur_by_nekomimiarthur-d5t6s9j.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-e4fea4bc0c48de06d47ddb1e90f18949e121598e",
   "sent": 1796312187,
   "ts": null
@@ -46552,7 +46613,7 @@
  "http://orig01.deviantart.net/bd40/f/2013/168/3/0/gtcc___cursor_for_windows_by_tchiro-d69e4qi.png": {
   "err": "URLError timed out",
   "job": "spn2-d2e66eb00300de37f11e232db337d0eba3b0fab9",
-  "sent": 1796203757,
+  "sent": 1796316629,
   "ts": null
  },
  "http://orig01.deviantart.net/c188/f/2013/103/9/a/england_cat_cursor_bynekomimiarthur_by_nekomimiarthur-d61lpzp.jpg": {
@@ -46611,6 +46672,7 @@
   "ts": "20240305203317"
  },
  "http://orig02.deviantart.net/13ba/f/2013/004/1/c/1c8b41a7844390d16465d451edd85fac-d5qa3xr.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-52e53e563e639c2ee3bf10c1ec457bfef6d60222",
   "sent": 1796219524,
   "ts": null
@@ -46663,7 +46725,7 @@
  },
  "http://orig02.deviantart.net/3404/f/2013/057/d/d/white_system_tray_icons_for_windows_7_by_liuxiaofei-d5vkllf.png": {
   "job": "spn2-357a90a6e14ebac236a9a900b72517a3c616694e",
-  "sent": 1796306110,
+  "sent": 1796316319,
   "ts": null
  },
  "http://orig02.deviantart.net/3ba2/f/2012/346/f/6/pettson_och_findus___tomtemaskinen_by_movie_folder_maker-d5nvtcs.png": {
@@ -46763,7 +46825,7 @@
  },
  "http://orig02.deviantart.net/cbea/f/2012/336/5/9/pngs_de_navidad_by_chokolathosza-d5mv9g1.jpg": {
   "job": "spn2-1c242bc326050631665ba5553f49395ff8965ffb",
-  "sent": 1796224790,
+  "sent": 1796328262,
   "ts": null
  },
  "http://orig02.deviantart.net/dd90/f/2008/043/f/a/web_application_icons_set_by_yingjunjiu.jpg": {
@@ -46816,7 +46878,7 @@
  },
  "http://orig03.deviantart.net/2219/f/2013/041/8/1/supernatural_cursor_4_by_kakavegegurl-d5uh2s8.png": {
   "job": "spn2-592a8760ff8d7e899c460f5086abcc4e74891e46",
-  "sent": 1796209511,
+  "sent": 1796323158,
   "ts": null
  },
  "http://orig03.deviantart.net/2445/f/2013/067/5/c/slenderman_cursor_bynekomimiarthur_by_nekomimiarthur-d5xdgon.jpg": {
@@ -46934,7 +46996,7 @@
  },
  "http://orig03.deviantart.net/b70b/f/2013/058/2/9/holy_roman_empire_cursor_bynekomimiarthur_by_nekomimiarthur-d5wg0yq.jpg": {
   "job": "spn2-398c32fee6b7bbf966899db0a3e48ad959299f54",
-  "sent": 1796214330,
+  "sent": 1796329039,
   "ts": null
  },
  "http://orig03.deviantart.net/b8bf/f/2012/252/6/8/velvet_fo3_by_daring_dash_hoof-d5e6zm8.png": {
@@ -46951,7 +47013,7 @@
  },
  "http://orig03.deviantart.net/d9b5/f/2013/235/f/b/krystal_deluxe_2_1_by_sa3er-d6hd081.jpg": {
   "job": "spn2-77e2ff0fa947bc7df53003215da9cb80bb58a368",
-  "sent": 1796225273,
+  "sent": 1796317092,
   "ts": null
  },
  "http://orig03.deviantart.net/dc5a/f/2013/184/2/c/windows_start_orb_by_neiio-d69t7ph.png": {
@@ -46995,7 +47057,7 @@
  },
  "http://orig04.deviantart.net/0e40/f/2013/236/a/a/minion_sensual_____by_yahimoustache-d6jk6ls.png": {
   "job": "spn2-166d71351395217fdbe46568466e32662b3be472",
-  "sent": 1796306985,
+  "sent": 1796317260,
   "ts": null
  },
  "http://orig04.deviantart.net/1a7d/f/2013/060/e/e/chibiromano_cursor_bynekomimiarthur_by_nekomimiarthur-d5wl4dy.jpg": {
@@ -47066,6 +47128,7 @@
   "ts": "20160704013837"
  },
  "http://orig04.deviantart.net/b48f/f/2013/057/8/5/surr3a1_uiswitch_theme_by_surr3a1-d5w9lfb.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-83f3339f1fdfabb7eb66d96c8abdd1c6ded00292",
   "sent": 1796220176,
   "ts": null
@@ -47146,7 +47209,7 @@
  },
  "http://orig05.deviantart.net/1099/f/2013/184/e/d/minium2mix_by_neiio-d69sb7r.png": {
   "job": "spn2-774636280977c249f631c3fb3be5f66e706e2118",
-  "sent": 1796306635,
+  "sent": 1796316938,
   "ts": null
  },
  "http://orig05.deviantart.net/17e1/f/2013/245/4/4/egtk_milk_theme_for_chrome_by_bokehlicia-d6kqlzq.png": {
@@ -47193,7 +47256,7 @@
  },
  "http://orig05.deviantart.net/4f4d/f/2014/045/6/e/ekko_by_neiio-d76ftyi.png": {
   "job": "spn2-1b0c5ee6d52e7d7cd45ff2d215f8dfb2f87b3211",
-  "sent": 1796225436,
+  "sent": 1796328885,
   "ts": null
  },
  "http://orig05.deviantart.net/4fe9/f/2012/234/5/f/devil__s_trap_cursor_by_kakavegegurl-d5c206v.png": {
@@ -47268,6 +47331,7 @@
   "ts": "20151011211434"
  },
  "http://orig05.deviantart.net/e659/f/2012/359/2/c/iphone_4_shakugan_no_shana_christmas_shana_by_akw_art_design-d5p5qeu.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-6874215b3186faaba31cc61387dc25c1ec668462",
   "sent": 1796220163,
   "ts": null
@@ -47360,7 +47424,7 @@
  },
  "http://orig06.deviantart.net/4fc6/f/2013/041/7/b/china_cursor___bynekomimiarthur_by_nekomimiarthur-d5ujfsw.jpg": {
   "job": "spn2-944ba79bebb2e014a136e542e842e78cff35ec61",
-  "sent": 1796209038,
+  "sent": 1796322529,
   "ts": null
  },
  "http://orig06.deviantart.net/54c4/f/2012/244/8/b/shvag__simple__static_cursors__by_tchiro-d5d55la.png": {
@@ -47449,7 +47513,7 @@
  },
  "http://orig06.deviantart.net/e0f2/f/2013/184/c/6/prime___task_bar_icons_by_neiio-d6bd2m6.png": {
   "job": "spn2-392c9027a26322823ff4ff528484740d88318be2",
-  "sent": 1796219679,
+  "sent": 1796328407,
   "ts": null
  },
  "http://orig06.deviantart.net/e3a0/f/2013/055/7/8/aqua_itunes_11_by_lukeedee-d5w59if.png": {
@@ -47463,6 +47527,8 @@
   "ts": null
  },
  "http://orig07.deviantart.net/0be9/f/2007/154/2/2/_poptard__by_miamoto.gif": {
+  "err": "refused error:too-many-daily-captures",
+  "fails": 1,
   "job": "spn2-a238ba04d45c1448d2d8f25074d1b8320b401ac3",
   "sent": 1796312009,
   "ts": null
@@ -47556,7 +47622,7 @@
  },
  "http://orig07.deviantart.net/801a/f/2010/191/b/5/psp_customized_theme_by_etalosi.jpg": {
   "job": "spn2-ad2505d9b9ae5264ae6e82331b8ecf2edadb2307",
-  "sent": 1796219517,
+  "sent": 1796328252,
   "ts": null
  },
  "http://orig07.deviantart.net/9102/f/2012/136/8/4/steampunk_word_processor_icon_by_yereverluvinuncleber-d500zif.png": {
@@ -47732,6 +47798,8 @@
   "ts": "20160129110805"
  },
  "http://orig08.deviantart.net/94a7/f/2010/228/0/e/0e1d426336583efed66bb67fb6535f40.png": {
+  "err": "refused error:too-many-daily-captures",
+  "fails": 1,
   "job": "spn2-0e8d4e910c58dc34274f8d0e6951e589567d50b8",
   "sent": 1796299750,
   "ts": null
@@ -47820,6 +47888,7 @@
   "ts": null
  },
  "http://orig08.deviantart.net/cabe/f/2012/131/e/3/steampunk_firefox_icon_by_yereverluvinuncleber-d4zbv06.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-9a50f8ab32431bb7e3138142eb8f2b68d19ed9c5",
   "sent": 1796219361,
   "ts": null
@@ -47836,7 +47905,7 @@
  },
  "http://orig08.deviantart.net/d5ed/f/2013/135/1/0/109769ad37ddc206da342a57d00cae2f-d65eoqp.png": {
   "job": "spn2-4afa5f32d0394335759052d583f5f437806322c7",
-  "sent": 1796224626,
+  "sent": 1796327788,
   "ts": null
  },
  "http://orig08.deviantart.net/dbf7/f/2009/310/c/3/thank_you_for_faving_by_gerguter.png": {
@@ -48001,6 +48070,8 @@
   "ts": "20160129120334"
  },
  "http://orig09.deviantart.net/d9f2/f/2013/133/6/1/iphone_date_a_live_kurumi_tokisaki_by_akw_art_design-d654znt.png": {
+  "err": "refused error:too-many-daily-captures",
+  "fails": 1,
   "job": "spn2-cab4fdd105728b818f8a54a237001e4aa3e6a13b",
   "sent": 1796306656,
   "ts": null
@@ -48021,7 +48092,7 @@
  },
  "http://orig09.deviantart.net/e5dd/f/2017/029/3/a/3a569893eb2e7a7fbf8cb2da7dd4ff4d-dax66fu.png": {
   "job": "spn2-f946a85f8edefd6bf0edc1ef89f8112e2710ad76",
-  "sent": 1796225107,
+  "sent": 1796322985,
   "ts": null
  },
  "http://orig09.deviantart.net/e9c4/f/2012/344/f/9/cursor_jonas_brothers_road_dogs_by_martha_jb-d5nou2p.png": {
@@ -48031,6 +48102,7 @@
   "ts": "20160805234028"
  },
  "http://orig09.deviantart.net/f651/f/2013/069/7/f/finland_cursor_bynekomimiarthur_by_nekomimiarthur-d5xkz64.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-8711c3be4ee546440c4acfe276c817304601fd25",
   "sent": 1796197881,
   "ts": null
@@ -48097,18 +48169,19 @@
   "ts": null
  },
  "http://orig10.deviantart.net/37e8/f/2016/094/9/7/conky_wena_by_etlesteam-d9k43km.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-2e4bdc16e40901f90417b5bbc67953ed784d195d",
   "sent": 1796219530,
   "ts": null
  },
  "http://orig10.deviantart.net/3981/f/2015/086/6/9/caledonia_color_scheme_by_malcer-d4ds8bf.png": {
   "job": "spn2-0d5e1d754db59a5fd672fddd1325cead2223f2e2",
-  "sent": 1796305784,
+  "sent": 1796316154,
   "ts": null
  },
  "http://orig10.deviantart.net/3b37/f/2008/270/0/8/081d96c482c9a556afda4b6969ebad20.png": {
   "job": "spn2-effab9995f0252a1bacf2f46302b23439fa05426",
-  "sent": 1796213719,
+  "sent": 1796328106,
   "ts": null
  },
  "http://orig10.deviantart.net/3c49/f/2015/326/7/5/how_to_install_custom_themes_by_neiio-d4chfla.png": {
@@ -48307,7 +48380,7 @@
  },
  "http://orig11.deviantart.net/358d/f/2013/187/3/5/zukitwo_old_style_xfwm_theme_by_kexolino-d6c8sa6.png": {
   "job": "spn2-7dd911b462d8adf39cd7a494fc4ad0d065361ca0",
-  "sent": 1796225122,
+  "sent": 1796328875,
   "ts": null
  },
  "http://orig11.deviantart.net/424d/f/2012/080/1/e/vintage_by_giancarlo64-d4tgnlk.png": {
@@ -48363,6 +48436,7 @@
   "ts": null
  },
  "http://orig11.deviantart.net/9753/f/2013/188/a/8/beautyfolds_by_metalbone1988-d6cf14k.jpg": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-57cecfe742ef88382f845a054722454fd5f58085",
   "sent": 1796214175,
   "ts": null
@@ -48431,7 +48505,7 @@
  },
  "http://orig11.deviantart.net/f6be/f/2014/097/0/2/axonkolor_7_by_neiio-d7dkkfs.png": {
   "job": "spn2-a9a279561143de597c6be52bf781575fabb6be89",
-  "sent": 1796219838,
+  "sent": 1796322994,
   "ts": null
  },
  "http://orig11.deviantart.net/fd24/f/2015/247/9/c/jadaero_1_1_by_flahorn-dmm4cq.jpg": {
@@ -48502,10 +48576,11 @@
  },
  "http://orig12.deviantart.net/7cf2/f/2013/356/d/7/brain_interactive_construct___blue___by_ionstorm_by_ionstorm01-d6yvkz7.jpg": {
   "job": "spn2-57e7556c1b4fb3b7105c67e752e126fb9583599d",
-  "sent": 1796219672,
+  "sent": 1796322830,
   "ts": null
  },
  "http://orig12.deviantart.net/7e9e/f/2013/207/1/c/pixel_hand_cursors_by_prettyladyswag-d6fc590.jpg": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-e4a3601df851cc7d63f212ce8f903103c41be206",
   "sent": 1796197560,
   "ts": null
@@ -48573,6 +48648,8 @@
   "ts": null
  },
  "http://orig12.deviantart.net/d83e/f/2013/021/7/6/cursor_tipik_black_by_tutospixi-d5saj5l.png": {
+  "err": "refused error:too-many-daily-captures",
+  "fails": 1,
   "job": "spn2-fa9fa466c827135e1bf9b1c9de5cd6f6e578af2d",
   "sent": 1796311989,
   "ts": null
@@ -48713,7 +48790,7 @@
  "http://orig13.deviantart.net/7cc0/f/2008/169/6/4/kidaubis_high_tec_by_kidaubis.jpg": {
   "err": "URLError timed out",
   "job": "spn2-14a5cf360386b316c37215b3dd66c7ec04d4682b",
-  "sent": 1796209359,
+  "sent": 1796322840,
   "ts": null
  },
  "http://orig13.deviantart.net/88f2/f/2016/021/f/2/novella_1_1_music_player___rainmeter_skin__by_jlynnxx-d5rg9im.png": {
@@ -48757,7 +48834,7 @@
  },
  "http://orig13.deviantart.net/b60d/f/2013/227/9/a/black_3_0_by_liuxiaofei-d6i8x1q.png": {
   "job": "spn2-920c8ab722a6f50334e636a5c15e727a3eee90df",
-  "sent": 1796219831,
+  "sent": 1796328720,
   "ts": null
  },
  "http://orig13.deviantart.net/b636/f/2010/073/8/e/tweepanda_icon_by_toffeenut.png": {
@@ -48838,7 +48915,7 @@
  "http://orig14.deviantart.net/1f0f/f/2013/086/1/3/pink_creative_by_chokolathosza-d5zhkp6.jpg": {
   "err": "URLError timed out",
   "job": "spn2-07880d5796ad430ae5fb0992fc302d0032801a11",
-  "sent": 1796209660,
+  "sent": 1796329030,
   "ts": null
  },
  "http://orig14.deviantart.net/23da/f/2013/068/2/1/japan_cursor_bynekomimiarthur_by_nekomimiarthur-d5xhu50.jpg": {
@@ -48909,6 +48986,7 @@
  },
  "http://orig14.deviantart.net/8cd4/f/2008/149/1/a/ballooon_dock_icons_by_grevenlx.png": {
   "err": "http 429",
+  "fails": 1,
   "job": "spn2-05e8ecd82f5caab486ebe6ef44b4f7def79e5067",
   "sent": 1796312533,
   "ts": null
@@ -48940,6 +49018,7 @@
   "ts": "20220617232928"
  },
  "http://orig14.deviantart.net/d704/f/2008/165/4/9/kidaubis_simple_life_by_kidaubis.jpg": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-71f96b5c490eb1a8921a784341caf2923fa441cf",
   "sent": 1796219845,
   "ts": null
@@ -49010,6 +49089,7 @@
   "ts": null
  },
  "http://orig15.deviantart.net/1848/f/2012/334/3/3/angelok_cursors_by_tchiro-d5mou0i.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-1d1a19a5a107516696301bcd81ee2dc79084701d",
   "sent": 1796219368,
   "ts": null
@@ -49168,6 +49248,8 @@
   "ts": null
  },
  "http://orig15.deviantart.net/e3ba/f/2013/307/2/1/pokemon_xy_trainer_pss_icons_by_codenameplayer-d6sx128.png": {
+  "err": "refused error:too-many-daily-captures",
+  "fails": 1,
   "job": "spn2-cb6404bddf52b686c85c5c0ecb01373784a41305",
   "sent": 1796300086,
   "ts": null
@@ -49184,6 +49266,8 @@
   "ts": "20170719204618"
  },
  "http://orig15.deviantart.net/f8ea/f/2013/299/9/c/fedora_gooey_karma_application_icon_by_pookstar-d6rwb5c.png": {
+  "err": "refused error:too-many-daily-captures",
+  "fails": 1,
   "job": "spn2-d63b4978fe16e4cc00ae5640912c1ec9dbd23b30",
   "sent": 1796306130,
   "ts": null
@@ -49657,6 +49741,7 @@
   "ts": "20160731070208"
  },
  "http://pre01.deviantart.net/5827/th/pre/i/2010/138/7/7/love_by_lassekongo83.jpg": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-97319a7ba3fe86dde63a260ffc5bb96dc1c5febe",
   "sent": 1796309901,
   "ts": null
@@ -49700,6 +49785,8 @@
   "ts": null
  },
  "http://pre01.deviantart.net/6748/th/pre/i/2009/118/b/8/darkside_of_windowblinds_by_weirdoo.jpg": {
+  "err": "refused error:too-many-daily-captures",
+  "fails": 1,
   "job": "spn2-733b81ccba488d303a7be3e5a24ceaf2470817cd",
   "sent": 1796304093,
   "ts": null
@@ -49971,7 +50058,7 @@
  },
  "http://pre01.deviantart.net/e9a2/th/pre/i/2012/004/b/e/black_and_white_delight_by_craazyt-d4jewkh.png": {
   "job": "spn2-21a3e7d0a9de31d1ae2d26be781552bfad3685b0",
-  "sent": 1796200411,
+  "sent": 1796326843,
   "ts": null
  },
  "http://pre01.deviantart.net/ecaf/th/pre/f/2014/222/0/0/gnomnit_vs_for_windows_8_1_by_neiio-d696jq8.png": {
@@ -50047,7 +50134,7 @@
  },
  "http://pre02.deviantart.net/11f4/th/pre/i/2011/321/7/c/masseffect_rainmeter_skin_by_urulokiburning-d4d3wtm.png": {
   "job": "spn2-17690d66c473da6ed3db6070ff5a0ba440d505e7",
-  "sent": 1796218883,
+  "sent": 1796327466,
   "ts": null
  },
  "http://pre02.deviantart.net/126c/th/pre/i/2012/195/5/f/darksilver_by_therealpadster-d4hi45l.png": {
@@ -50206,7 +50293,7 @@
  },
  "http://pre02.deviantart.net/64a0/th/pre/i/2010/168/2/f/code_lyoko_super_computer_skin_by_lyoko32.jpg": {
   "job": "spn2-a2e6a0be2db00f752b2c8bce5fb025890df5681d",
-  "sent": 1796208118,
+  "sent": 1796321576,
   "ts": null
  },
  "http://pre02.deviantart.net/65a0/th/pre/i/2010/325/e/d/obsidian_for_rainmeter_by_macro_love-d337mnn.jpg": {
@@ -50649,6 +50736,8 @@
   "ts": null
  },
  "http://pre03.deviantart.net/5716/th/pre/i/2008/214/a/2/zune_theme_for_vista_by_chronomatel.jpg": {
+  "err": "refused error:too-many-daily-captures",
+  "fails": 1,
   "job": "spn2-f882ae42bd037ef8c562aed31528ba399ad947cd",
   "sent": 1796304420,
   "ts": null
@@ -50698,7 +50787,7 @@
  },
  "http://pre03.deviantart.net/6d84/th/pre/i/2013/020/e/d/gaian_qtcurve_by_lgsalvati-d5s31ms.png": {
   "job": "spn2-2b684a26cea9c18ba99689442aa7c4b878ca1e5e",
-  "sent": 1796218408,
+  "sent": 1796321411,
   "ts": null
  },
  "http://pre03.deviantart.net/6e8e/th/pre/i/2012/324/e/d/evangelion_theme_hd__android__preview_by_thenbt-d5lkriq.jpg": {
@@ -50830,6 +50919,7 @@
   "ts": null
  },
  "http://pre03.deviantart.net/ad82/th/pre/i/2007/123/1/1/aero_x3remes_rc1_by_x3remes.jpg": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-5c690a0644b6ae4bb1363c1311eab7da3261fb0b",
   "sent": 1796223699,
   "ts": null
@@ -51123,7 +51213,7 @@
  },
  "http://pre04.deviantart.net/57d6/th/pre/f/2016/111/7/f/iris_light_gtk_theme__v1_7_5_by_thevirtualdragon-d73dv3h.png": {
   "job": "spn2-d16807d77696f8a7608424d06b7a2e38549fd883",
-  "sent": 1796224328,
+  "sent": 1796327778,
   "ts": null
  },
  "http://pre04.deviantart.net/5888/th/pre/i/2006/338/6/8/neogenix_by_dobee.jpg": {
@@ -51147,6 +51237,7 @@
   "ts": "20160826054952"
  },
  "http://pre04.deviantart.net/616b/th/pre/i/2008/025/c/6/aero_red_updated_by_pankaj981.jpg": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-62f76153f10fc30b47f1ea9b076b58c0b11eddce",
   "sent": 1796305271,
   "ts": null
@@ -51163,7 +51254,7 @@
  },
  "http://pre04.deviantart.net/69ef/th/pre/i/2012/300/c/6/palladium_chrome_theme__win_lin__by_thorzilla-d5j451v.png": {
   "job": "spn2-598fd26b3c5c9766b85b700bd7bef219405c7c0c",
-  "sent": 1796219063,
+  "sent": 1796321888,
   "ts": null
  },
  "http://pre04.deviantart.net/6ab4/th/pre/i/2013/019/1/6/chromium_vs_update1_by_raymonvisual-d5ruusg.png": {
@@ -51581,6 +51672,7 @@
   "ts": null
  },
  "http://pre05.deviantart.net/35e1/th/pre/f/2015/060/6/7/elementary_os_original_theme_with_yosemite_buttons_by_bluesnow11-d8jyun6.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-f98a9058963ce6a7b39b347f80ff32da0c4d3ef7",
   "sent": 1796219042,
   "ts": null
@@ -51645,7 +51737,7 @@
  "http://pre05.deviantart.net/62ed/th/pre/f/2014/259/6/1/defcon_1_rainmeter_skin_by_clipsy_moon-d7zf7su.png": {
   "err": "URLError timed out",
   "job": "spn2-dd3e97e2eea91b619b184b06aaba1c969e765325",
-  "sent": 1796196300,
+  "sent": 1796322052,
   "ts": null
  },
  "http://pre05.deviantart.net/6447/th/pre/f/2012/054/3/5/hybrid_daw_d23h_all_in_one_final_by_draco23hack-d4psuxx.png": {
@@ -51769,6 +51861,8 @@
   "ts": "20160123142941"
  },
  "http://pre05.deviantart.net/b092/th/pre/i/2006/172/3/5/ms_wmp_11_ultimate_edition_by_theheadmaster.jpg": {
+  "err": "refused error:too-many-daily-captures",
+  "fails": 1,
   "job": "spn2-980c4c482087466676041202ec516050b5485c43",
   "sent": 1796310267,
   "ts": null
@@ -52294,7 +52388,7 @@
  },
  "http://pre06.deviantart.net/ef8b/th/pre/i/2012/197/d/a/dark_shine_bespin_style_and_color_scheme_by_mmesantos1-d57i7px.png": {
   "job": "spn2-0624e053634d8027e07d9acb9e6c3d253be207e1",
-  "sent": 1796222877,
+  "sent": 1796326512,
   "ts": null
  },
  "http://pre06.deviantart.net/efe5/th/pre/i/2010/215/3/e/senary_ip_by_arrioch.jpg": {
@@ -52312,7 +52406,7 @@
  },
  "http://pre06.deviantart.net/f2ef/th/pre/i/2012/086/d/7/delorean_noir_1_5_7_by_killhellokitty-d4kltn2.png": {
   "job": "spn2-48c7ab913ba785745b54b7b44a286d9ae6a1eaf1",
-  "sent": 1796217777,
+  "sent": 1796320636,
   "ts": null
  },
  "http://pre06.deviantart.net/f43b/th/pre/i/2012/195/7/9/bespin_dark_grey_concrete_theme_by_craazyt-d579n29.png": {
@@ -52435,7 +52529,7 @@
  },
  "http://pre07.deviantart.net/438b/th/pre/i/2012/106/6/1/metrostart_by_ntim007-d4pa2q3.png": {
   "job": "spn2-7bae846bf27a9fa61a123d5e75acc54bae9d1030",
-  "sent": 1796218391,
+  "sent": 1796321102,
   "ts": null
  },
  "http://pre07.deviantart.net/43f2/th/pre/i/2009/159/f/7/isotop_vs_by_lassekongo83.jpg": {
@@ -52646,6 +52740,7 @@
   "ts": null
  },
  "http://pre07.deviantart.net/c1f0/th/pre/i/2011/356/5/7/glassybum_emerald_theme_by_iacoporosso-d4juo92.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-753ebffe9e679e4dc1646363c0c4e7fd81927e61",
   "sent": 1796223675,
   "ts": null
@@ -52727,7 +52822,7 @@
  },
  "http://pre07.deviantart.net/e760/th/pre/f/2014/167/2/d/watch_dogs_future_ctos___theme__android__by_thenbt-d7mdsa2.png": {
   "job": "spn2-2f2b838dd8cfe803a06cc432303587db9199c0e8",
-  "sent": 1796310605,
+  "sent": 1796314924,
   "ts": null
  },
  "http://pre07.deviantart.net/e781/th/pre/i/2010/062/a/3/moonlight2_by_nale12.png": {
@@ -52787,7 +52882,7 @@
  },
  "http://pre08.deviantart.net/0516/th/pre/i/2011/065/0/9/nfs_world_windows_7_theme_by_marijo_4ever-d3b1uam.png": {
   "job": "spn2-4460aede3bc906e267dc0cb0d2338843b9798fef",
-  "sent": 1796207665,
+  "sent": 1796326677,
   "ts": null
  },
  "http://pre08.deviantart.net/0672/th/pre/i/2009/144/7/8/malice_v4_by_amaeli.png": {
@@ -52820,6 +52915,7 @@
   "ts": null
  },
  "http://pre08.deviantart.net/1f57/th/pre/i/2005/363/e/b/releaved_by_boss019.jpg": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-8a46970f792aaed957b6f4b8190bba74fecce2f4",
   "sent": 1796304931,
   "ts": null
@@ -53039,7 +53135,7 @@
  "http://pre08.deviantart.net/9d41/th/pre/f/2013/083/e/9/mass_effect_3_rainmeter_skin_v__3_3_by_melllin-d5ixsej.png": {
   "err": "URLError timed out",
   "job": "spn2-8f154658d5adf91f1f58440e2a2b399c240c7955",
-  "sent": 1796202351,
+  "sent": 1796320792,
   "ts": null
  },
  "http://pre08.deviantart.net/9db8/th/pre/i/2008/094/5/7/leopard_xp_visual_style_by_nobodyuse.jpg": {
@@ -53239,6 +53335,7 @@
   "ts": null
  },
  "http://pre09.deviantart.net/323a/th/pre/i/2012/197/d/0/spearmint_by_therealpadster-d410rpk.jpg": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-5b058947a221d31b1d68846afebed21287bb9161",
   "sent": 1796207352,
   "ts": null
@@ -53319,7 +53416,7 @@
  },
  "http://pre09.deviantart.net/588b/th/pre/f/2014/104/b/e/fcoar_7_by_neiio-d7eegfk.png": {
   "job": "spn2-86e475817c34cbc4299484c758619bdd3dd2f3b4",
-  "sent": 1796310088,
+  "sent": 1796320471,
   "ts": null
  },
  "http://pre09.deviantart.net/59e1/th/pre/f/2014/037/0/8/tyr__gnome_shell_3_10_theme__by_bimsebasse-d5qplmu.png": {
@@ -53424,7 +53521,7 @@
  "http://pre09.deviantart.net/8a53/th/pre/i/2003/9/b/f/misc_computer_icons_part_1.jpg": {
   "err": "http 429",
   "job": "spn2-9f742688ccc65839e4f3fa7a8fc04fe56141195b",
-  "sent": 1796196142,
+  "sent": 1796314303,
   "ts": null
  },
  "http://pre09.deviantart.net/8cff/th/pre/i/2010/043/a/6/glowz_v2___6_color_pack_by_stamga.png": {
@@ -53714,7 +53811,7 @@
  },
  "http://pre10.deviantart.net/4f7c/th/pre/i/2011/015/b/9/neon___gtk_theme_by_marko23-d153e77.jpg": {
   "job": "spn2-20230c6a13f725f4355342d7c78abdba1df41ff9",
-  "sent": 1796219219,
+  "sent": 1796316007,
   "ts": null
  },
  "http://pre10.deviantart.net/5091/th/pre/i/2009/228/e/f/deep_gnome_theme_by_hcalves.png": {
@@ -53785,6 +53882,7 @@
   "ts": "20160828031733"
  },
  "http://pre10.deviantart.net/7965/th/pre/f/2016/334/6/5/god_of_war_theme_for_rainmeter__update__by_orthodoxx67-daq66id.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-22a40e9156dd9d40467d0635c6a46baae381ef04",
   "sent": 1796310775,
   "ts": null
@@ -53913,7 +54011,7 @@
  },
  "http://pre10.deviantart.net/c96c/th/pre/f/2010/138/3/f/albedo_0_9_by_adni18.jpg": {
   "job": "spn2-bd419ee1605e9c4a7d9d64a0051c3171a65b7192",
-  "sent": 1796224483,
+  "sent": 1796322198,
   "ts": null
  },
  "http://pre10.deviantart.net/ce2e/th/pre/f/2013/098/5/6/dark_matter___assimilation____for_rainmeter_by_ionstorm01-d60nww7.jpg": {
@@ -54168,6 +54266,7 @@
   "ts": null
  },
  "http://pre11.deviantart.net/7bce/th/pre/i/2011/357/3/3/mini_rbn_theme_by_iacoporosso-d48i6z3.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-f64f98591153604df55e08d3af518b1271f09db1",
   "sent": 1796217938,
   "ts": null
@@ -54340,6 +54439,8 @@
   "ts": null
  },
  "http://pre11.deviantart.net/daa6/th/pre/i/2010/062/4/b/turquoise_nights_ii_by_nale12.png": {
+  "err": "refused error:too-many-daily-captures",
+  "fails": 1,
   "job": "spn2-1c367416d07d57715a534b21a597bc3826f8b1b2",
   "sent": 1796310248,
   "ts": null
@@ -54383,7 +54484,7 @@
  },
  "http://pre11.deviantart.net/f009/th/pre/i/2007/355/d/9/christmas_dock_icons_by_petercui.jpg": {
   "job": "spn2-e1de9112f4aeef74192ad0e158a7058043acb014",
-  "sent": 1796207345,
+  "sent": 1796320781,
   "ts": null
  },
  "http://pre11.deviantart.net/f219/th/pre/f/2014/212/b/5/gnome_shell_kde_1_3___kde_plasma_theme_by_darkbeastofprey-d6zveqc.png": {
@@ -54502,6 +54603,8 @@
   "ts": null
  },
  "http://pre12.deviantart.net/3e36/th/pre/i/2012/082/2/c/cursor_pink_bow_by_stilojuliii_by_stilojuliii-d4tot4r.jpg": {
+  "err": "refused error:too-many-daily-captures",
+  "fails": 1,
   "job": "spn2-c5cb1080b0f448e3b274d2587d580dd84ad3e871",
   "sent": 1796299760,
   "ts": null
@@ -54633,6 +54736,7 @@
   "ts": null
  },
  "http://pre12.deviantart.net/9cf0/th/pre/i/2011/363/a/0/metroconky_by_iacoporosso-d4knc7r.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "ts": null
  },
  "http://pre12.deviantart.net/9d6a/th/pre/i/2003/9/8/7/vintage.jpg": {
@@ -54726,6 +54830,8 @@
   "ts": null
  },
  "http://pre12.deviantart.net/c75e/th/pre/i/2013/003/e/2/doyoulikeit2_by_nale12-d2jldba.png": {
+  "job": "spn2-7d409f8eb2db03009d00ab65cf835a0bd624439c",
+  "sent": 1796322042,
   "ts": null
  },
  "http://pre12.deviantart.net/c782/th/pre/i/2012/019/3/5/brown_n_grey_gtk_by_craazyt-d4mjy66.png": {
@@ -54852,6 +54958,8 @@
   "ts": "20160811055042"
  },
  "http://pre13.deviantart.net/0b94/th/pre/f/2007/082/c/3/gl_series_skin_pac_od__by_pariah07.jpg": {
+  "err": "refused error:too-many-daily-captures",
+  "fails": 1,
   "job": "spn2-9afe555fc3f6f1f3be95f354862d7479fed36ebd",
   "sent": 1796305776,
   "ts": null
@@ -54945,6 +55053,7 @@
   "ts": null
  },
  "http://pre13.deviantart.net/52c4/th/pre/i/2009/339/b/8/vini_aero_icon_games_v2_by_vinis13.jpg": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-cf04e4ac77d1c4c8553ab59362115f51502dc6ab",
   "sent": 1796197245,
   "ts": null
@@ -54998,7 +55107,7 @@
  },
  "http://pre13.deviantart.net/707a/th/pre/i/2011/292/4/d/imessage_for_whatsapp_by_nachomaster-d4dbf3l.png": {
   "job": "spn2-824f1419966ed314375475c00af859b7260ec357",
-  "sent": 1796208728,
+  "sent": 1796327950,
   "ts": null
  },
  "http://pre13.deviantart.net/7358/th/pre/i/2010/303/3/2/win_7_theme_installer_beta_2_by_maksl5-d2zsask.jpg": {
@@ -55324,7 +55433,7 @@
  },
  "http://pre14.deviantart.net/3917/th/pre/i/2012/219/e/f/metro_tiles_for_android_by_metroui-d5a5ip8.jpg": {
   "job": "spn2-0c9fd7cefc387a8db53b9103cac1b15f5965f2e4",
-  "sent": 1796202976,
+  "sent": 1796321731,
   "ts": null
  },
  "http://pre14.deviantart.net/3ff6/th/pre/i/2007/307/b/4/log_on_by_novoo.jpg": {
@@ -55364,6 +55473,7 @@
   "ts": null
  },
  "http://pre14.deviantart.net/5320/th/pre/f/2015/209/c/a/conkybar___conky_config__conky_1_10__by_n00by4ever-d6mw9x3.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-7771a1e55e203210cf43bccf192f262b2f0e485d",
   "sent": 1796310785,
   "ts": null
@@ -55593,7 +55703,7 @@
  },
  "http://pre14.deviantart.net/f3c0/th/pre/i/2012/158/a/a/delorean_varnam_theme_vs_0_06_06_12_by_killhellokitty-d4y93w9.png": {
   "job": "spn2-855a5a8653d2a9ba9b9a5c7f0289dc746d527b42",
-  "sent": 1796218891,
+  "sent": 1796327622,
   "ts": null
  },
  "http://pre14.deviantart.net/f515/th/pre/f/2014/090/a/7/appows_by_neiio-d2lhrrb.png": {
@@ -55803,7 +55913,7 @@
  },
  "http://pre15.deviantart.net/7361/th/pre/f/2007/110/e/4/wb__s_skinstudio_vid_tutorial_by_mrrste.png": {
   "job": "spn2-e15acdb659272c49ddce212b4e188f69ac5d66f8",
-  "sent": 1796299241,
+  "sent": 1796315078,
   "ts": null
  },
  "http://pre15.deviantart.net/7433/th/pre/i/2008/097/e/3/diamond_for_vista_ii_by_miretank.jpg": {
@@ -55898,6 +56008,7 @@
   "ts": "20150805200011"
  },
  "http://pre15.deviantart.net/a774/th/pre/i/2011/291/b/5/oxide___a_theme_for_gamers_by_virgiles-d4csf9m.jpg": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-467c63a5040de98c632c1b12128bc632bb07f214",
   "sent": 1796196936,
   "ts": null
@@ -56006,7 +56117,7 @@
  "http://pre15.deviantart.net/e513/th/pre/i/2009/216/7/1/best_windows_7_theme_for_psp_by_feellike.jpg": {
   "err": "URLError timed out",
   "job": "spn2-8ceeb2e6fbbb10c42662ea566a3e9b824a62def4",
-  "sent": 1796207819,
+  "sent": 1796321256,
   "ts": null
  },
  "http://pre15.deviantart.net/e5c9/th/pre/i/2008/328/9/f/symbianplanet_theme_by_flahorn.jpg": {
@@ -59985,6 +60096,7 @@
   "ts": null
  },
  "http://sonique.lycos.com/customize/archive.php?type=skin&view=detail&record=20000814195624": {
+  "err": "URLError [Errno 111] Connection refused",
   "ts": null
  },
  "http://sonique.lycos.com/customize/archive.php?type=skin&view=detail&record=20000814195754": {
@@ -60008,6 +60120,8 @@
   "u": "http://sonique.lycos.com:80/customize/archive.php?type=skin&view=detail&record=20000905232240"
  },
  "http://sonique.lycos.com/customize/archive.php?type=skin&view=detail&record=20000905232440": {
+  "err": "refused error:invalid-host-resolution",
+  "fails": 1,
   "ts": null
  },
  "http://sonique.lycos.com/customize/archive.php?type=skin&view=detail&record=20000905232701": {
@@ -60786,6 +60900,7 @@
   "ts": null
  },
  "http://th00.deviantart.net/fs6/PRE/i/2005/058/2/2/Longhorn_PCX_Black_v2_7_Aero_by_PabloPCX.jpg": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-eace03e3cbeaa822581815bac002ea148f82a6e8",
   "sent": 1796219375,
   "ts": null
@@ -60805,7 +60920,7 @@
  },
  "http://th00.deviantart.net/fs70/PRE/f/2012/046/8/0/green_alienware_skin_pack_3_0_x64_by_hameddanger-d4ptcwa.jpg": {
   "job": "spn2-d5e467fb38186672b471cb546fcad1951d175b50",
-  "sent": 1796224639,
+  "sent": 1796328417,
   "ts": null
  },
  "http://th00.deviantart.net/fs70/PRE/f/2013/058/f/5/theme_for_google_chrome_by_sweettutoriales-d5we1u7.jpg": {
@@ -60878,7 +60993,7 @@
  "http://th00.deviantart.net/fs71/PRE/f/2013/336/8/5/windows_8_1_rtm_dark_aero_by_nighthawk_f22-d6rmq2n.jpg": {
   "err": "URLError timed out",
   "job": "spn2-1cf67d50d231c7cd22396b1f3d27a56835fadc21",
-  "sent": 1796203607,
+  "sent": 1796316474,
   "ts": null
  },
  "http://th00.deviantart.net/fs71/PRE/f/2013/355/3/1/dorian_theme_3_10_by_killhellokitty-d6vvwot.png": {
@@ -60964,6 +61079,7 @@
   "ts": null
  },
  "http://th01.deviantart.net/fs41/PRE/i/2009/012/5/4/Silica_Vista_by_mrrste.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-fdeef9385c7b71098b76467fed3977678683466f",
   "sent": 1796312168,
   "ts": null
@@ -60982,7 +61098,7 @@
  },
  "http://th01.deviantart.net/fs70/PRE/f/2013/061/c/9/gear_clock_concept_2_by_tobaal-d5wovd8.jpg": {
   "job": "spn2-d903de2939069015fc38eb50cf7714200462f1b7",
-  "sent": 1796219995,
+  "sent": 1796322685,
   "ts": null
  },
  "http://th01.deviantart.net/fs70/PRE/f/2013/086/2/5/_1_awn_theme_by_nale12-d5zfka8.png": {
@@ -61078,7 +61194,7 @@
  "http://th01.deviantart.net/fs71/PRE/f/2013/242/a/b/cowon_slider_for_miui_by_xiaomi_miui-d6kbdw3.png": {
   "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-b40f766a747bdd1852d5027eb4a73346ac66121c",
-  "sent": 1796197718,
+  "sent": 1796328564,
   "ts": null
  },
  "http://th01.deviantart.net/fs71/PRE/f/2013/361/5/f/longhorn_evolution_remix___uniq_black_icon_pack___by_fiazi-d6zkvhz.png": {
@@ -61141,6 +61257,8 @@
   "ts": null
  },
  "http://th02.deviantart.net/fs44/PRE/f/2009/065/e/c/KING_OSX_VISTA_LEOPARD_SKIN_by_gekos.png": {
+  "err": "refused error:too-many-daily-captures",
+  "fails": 1,
   "job": "spn2-d0e0c878ab87eca9873f2edf93c6c7431a0d7e58",
   "sent": 1796306299,
   "ts": null
@@ -61188,6 +61306,7 @@
   "ts": null
  },
  "http://th02.deviantart.net/fs70/PRE/i/2012/117/4/3/malys___universal_3_20_by_malysss-d4xq20n.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-6e3d56467517a10af024353077a20da08c8e99de",
   "sent": 1796214324,
   "ts": null
@@ -61217,6 +61336,8 @@
   "ts": null
  },
  "http://th02.deviantart.net/fs71/PRE/f/2013/297/f/7/dazzling_suite_for_openbox_gtk2_by_lovelybacon-d6rmxj3.png": {
+  "err": "refused error:too-many-daily-captures",
+  "fails": 1,
   "job": "spn2-83db03ffea6823721fd302b400a30c719ea0cb68",
   "sent": 1796311999,
   "ts": null
@@ -61270,7 +61391,7 @@
  "http://th03.deviantart.net/fs19/PRE/i/2007/240/2/0/pulse_pack_ico_by_chromatix.png": {
   "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-700110c3892a8f490d127cd9f2bc98ad1aa96a0b",
-  "sent": 1796206111,
+  "sent": 1796325237,
   "ts": null
  },
  "http://th03.deviantart.net/fs21/PRE/i/2007/268/a/8/Neutronium_by_nordlicht.jpg": {
@@ -61291,7 +61412,7 @@
  "http://th03.deviantart.net/fs70/PRE/f/2013/112/c/d/soiree_theme_by_sizakor-d62lcfr.png": {
   "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-4db270015bcbcc5575222ca594b0ba0533be40f2",
-  "sent": 1796221896,
+  "sent": 1796319227,
   "ts": null
  },
  "http://th03.deviantart.net/fs70/PRE/f/2013/361/f/4/exszontik_by_tchiro-d6zkvxs.png": {
@@ -61442,6 +61563,7 @@
   "ts": null
  },
  "http://th04.deviantart.net/fs70/PRE/f/2013/207/d/4/radiance_tweaked_13_04_by_dolsilwa-d6f89p9.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-e051c5a13b292339f17b387f0b4f78378f2c45f6",
   "sent": 1796209667,
   "ts": null
@@ -61462,6 +61584,8 @@
   "ts": "20130617180426"
  },
  "http://th04.deviantart.net/fs70/PRE/i/2012/063/8/a/aero_grey_night_by_bigcyco1-d4rqmw5.jpg": {
+  "err": "refused error:too-many-daily-captures",
+  "fails": 1,
   "job": "spn2-43e9767741fb571a6a83674c5e04e10b1841202d",
   "sent": 1796312515,
   "ts": null
@@ -61529,7 +61653,7 @@
  },
  "http://th04.deviantart.net/fs71/PRE/i/2012/289/e/f/doc_minimal_taskbar_by_docberlin77-d5hz17k.png": {
   "job": "spn2-bf0ce18f1d8993b0b93deb78d662b8f5f196c1f3",
-  "sent": 1796204229,
+  "sent": 1796323140,
   "ts": null
  },
  "http://th04.deviantart.net/fs71/PRE/i/2012/349/4/3/the_bubble_head_lounge_rainmeter_desktop_by_omegamanlegend-d5o2y2t.png": {
@@ -61551,7 +61675,7 @@
  "http://th05.deviantart.net/fs13/PRE/i/2007/076/2/2/Hello_Kitty_Skin__by_adamvester87.jpg": {
   "err": "URLError timed out",
   "job": "spn2-ddb6c968cef7a7b682e8a00cb793535d3222dd74",
-  "sent": 1796209196,
+  "sent": 1796316783,
   "ts": null
  },
  "http://th05.deviantart.net/fs21/PRE/i/2007/239/5/4/Indigo_for_Windows_Vista_by_ShamusHand.png": {
@@ -61709,13 +61833,14 @@
   "ts": null
  },
  "http://th05.deviantart.net/fs71/PRE/i/2012/177/1/6/bespin___colorscheme___xbar_config_by_hombremaledicto-d54tjqa.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-a9c6e5d66821e3cf95b34b0156af79fdd047e3e2",
   "sent": 1796214026,
   "ts": null
  },
  "http://th05.deviantart.net/fs71/PRE/i/2012/223/0/7/dragon_hunt_rainmeter_desktop_by_ionstorm01-d5ap9zi.jpg": {
   "job": "spn2-89602f0aff3b4412a11ccf0d93ac4c3e21d18e36",
-  "sent": 1796219686,
+  "sent": 1796328730,
   "ts": null
  },
  "http://th05.deviantart.net/fs71/PRE/i/2012/350/6/c/mountain_lion_skin_pack_by_spdownload-d5o9qbd.jpg": {
@@ -61770,7 +61895,7 @@
  },
  "http://th06.deviantart.net/fs70/PRE/f/2013/192/e/7/spirit_by_uriy1966-d6d2mhy.jpg": {
   "job": "spn2-83693b53069ec83919ce573a1ff7ac86ba5947e2",
-  "sent": 1796213869,
+  "sent": 1796323305,
   "ts": null
  },
  "http://th06.deviantart.net/fs70/PRE/f/2013/226/8/b/zamiere_elementary_themes_by_zamiere-d6hnhtb.png": {
@@ -61835,6 +61960,7 @@
   "ts": null
  },
  "http://th06.deviantart.net/fs70/PRE/i/2012/071/c/1/ponydock_for_rainmeter_by_sonicpants-d4sj0pk.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-4234f0401200f1c9a8157b12a0db65dacfb0b69f",
   "sent": 1796305617,
   "ts": null
@@ -61955,7 +62081,7 @@
  },
  "http://th07.deviantart.net/fs70/PRE/i/2011/196/7/c/equinox_evolution_emerald_pack_by_minteastwood-d3hx0om.png": {
   "job": "spn2-7542f37ed6ab004d6ebd56c58ca9f4bb0283f700",
-  "sent": 1796312178,
+  "sent": 1796322675,
   "ts": null
  },
  "http://th07.deviantart.net/fs70/PRE/i/2011/312/a/6/resonance_gtk__theme_by_simplygreat-d48s694.png": {
@@ -61990,6 +62116,7 @@
   "ts": null
  },
  "http://th07.deviantart.net/fs70/PRE/i/2013/007/6/4/retro_skin_pack_by_spdownload-d5qrccx.jpg": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-1e4f11676e62290c36013cb5422132093eed4988",
   "sent": 1796209352,
   "ts": null
@@ -62007,7 +62134,7 @@
  },
  "http://th07.deviantart.net/fs71/PRE/f/2013/190/5/a/portal_theme_by_arseniic-d6co4ow.png": {
   "job": "spn2-11d2fb0910fee77bccb780a69d9138f929cc3728",
-  "sent": 1796306475,
+  "sent": 1796316483,
   "ts": null
  },
  "http://th07.deviantart.net/fs71/PRE/f/2013/217/4/0/fim__sunbutt_chrome_theme_and_wallpaper_pack_by_m24designs-d6gty0z.png": {
@@ -62145,7 +62272,7 @@
  },
  "http://th08.deviantart.net/fs70/PRE/i/2012/080/4/5/cinema_skin_by_janiel1984-d4tjdq1.png": {
   "job": "spn2-c131c0ccb3bda357ff55b7ddde5b24bf8bc36a21",
-  "sent": 1796220169,
+  "sent": 1796323315,
   "ts": null
  },
  "http://th08.deviantart.net/fs70/PRE/i/2012/117/9/d/malys____gs__3_5_by_malysss-d4xqlsh.png": {
@@ -62160,6 +62287,8 @@
   "ts": null
  },
  "http://th08.deviantart.net/fs70/PRE/i/2012/259/a/d/ventzer0_12_beta2_0_by_grindkerensky-d5evdz9.jpg": {
+  "err": "refused error:too-many-daily-captures",
+  "fails": 1,
   "job": "spn2-ccc46f07335ca7a7ae727d46dc6be51b4e5ba93c",
   "sent": 1796312524,
   "ts": null
@@ -62228,6 +62357,7 @@
   "ts": null
  },
  "http://th09.deviantart.net/fs26/PRE/i/2008/178/6/3/DeviantArt_Skin_For_Miranda_IM_by_vad3x.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-a4eebcd52cc84d09b022daa3eedf70608eb20d68",
   "sent": 1796209674,
   "ts": null
@@ -62283,7 +62413,7 @@
  },
  "http://th09.deviantart.net/fs70/PRE/i/2011/220/9/3/unity_light_gtk2_by_simplygreat-d42edqi.png": {
   "job": "spn2-1977f3dd6e2a7a01152448af2e4d01bfda88dd9f",
-  "sent": 1796312346,
+  "sent": 1796317101,
   "ts": null
  },
  "http://th09.deviantart.net/fs70/PRE/i/2011/230/3/1/silver_mac_theme_by_liuxiaofei-d41sus2.jpg": {
@@ -62327,7 +62457,7 @@
  },
  "http://th09.deviantart.net/fs71/PRE/f/2013/273/c/9/gnome_shell_3_10_theme_viva_by_vivaeltopo-d6om33g.png": {
   "job": "spn2-d84f83e27ed33a38861246f0df8b3d09c258cb92",
-  "sent": 1796214492,
+  "sent": 1796329048,
   "ts": null
  },
  "http://th09.deviantart.net/fs71/PRE/f/2013/299/9/4/batman_cursors_by_cursorsandmore-d6rxcmi.jpg": {
@@ -62828,6 +62958,7 @@
   "ts": "20130501135001"
  },
  "http://windowsthemesfree.com/wp-content/uploads/2012/09/Download-Free-Chameleon-2-Windows-7-Visual-Style.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-0a42a0818b05138b4a4da282ac8d0bec239cae2f",
   "sent": 1796216031,
   "ts": null
@@ -62862,6 +62993,7 @@
   "ts": "20130501221214"
  },
  "http://windowsthemesfree.com/wp-content/uploads/2012/10/Download-Free-PRE-BLACK-PINK-modified-Windows-7-Visual-Style.jpg": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-c60165759159e47bdde4de0c184cc503b42d84e8",
   "sent": 1796221590,
   "ts": null
@@ -64579,7 +64711,7 @@
  },
  "http://www.ceruleanstudios.com/downloads/getimage.php?id=6&size=detail": {
   "job": "spn2-add2f7611dbe5a2a25910859e8dafd6323e04988",
-  "sent": 1796307707,
+  "sent": 1796318229,
   "ts": null
  },
  "http://www.ceruleanstudios.com/downloads/getimage.php?id=60&size=detail": {
@@ -65138,7 +65270,7 @@
  },
  "http://www.ceruleanstudios.com/downloads/item_download.php?id=7": {
   "job": "spn2-a378398c6fb0677f22d8e7365e9c99d8483f2181",
-  "sent": 1796221111,
+  "sent": 1796324252,
   "ts": null
  },
  "http://www.ceruleanstudios.com/downloads/item_download.php?id=70": {
@@ -89334,7 +89466,7 @@
  },
  "http://www.gadudodatki.pl/dodatki/pobierzDodatek/id/36297/kategoria/awatary": {
   "job": "spn2-910a5440e573c28ea6274a68eead043c79169f33",
-  "sent": 1796220319,
+  "sent": 1796323460,
   "ts": null
  },
  "http://www.gadudodatki.pl/dodatki/pobierzDodatek/id/36299/kategoria/awatary": {
@@ -124377,6 +124509,7 @@
   "ts": null
  },
  "http://www.gadudodatki.pl/uploads/produkty/galerie/5b/5b2dfdda0e5e4dfe6af624fe978b937dc946882f.jpg": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-4133d37fe28e4f3a4c70a24906993cb91529fd12",
   "sent": 1796312693,
   "ts": null
@@ -138202,12 +138335,12 @@
  },
  "http://www.mediafire.com/?vr5ph8hxlyao5oc": {
   "job": "spn2-1be53b32d7b1665db1c6ff368fce8d2518878650",
-  "sent": 1796308398,
+  "sent": 1796318897,
   "ts": null
  },
  "http://www.mediafire.com/?xgjzdgexhe3g3hm": {
   "job": "spn2-a3eca80b06c0ee070f94d9b86731fe8d05feaa3a",
-  "sent": 1796211242,
+  "sent": 1796324904,
   "ts": null
  },
  "http://www.mediafire.com/download/3tojjwh2q43cj3p/required_files_for_Night_Lion.rar": {
@@ -152580,6 +152713,8 @@
   "u": "http://www.msgplus.net:80/skins/download/57/"
  },
  "http://www.msgplus.net/skins/download/573/": {
+  "err": "refused error:invalid-host-resolution",
+  "fails": 1,
   "ts": null
  },
  "http://www.msgplus.net/skins/download/576/": {
@@ -152591,6 +152726,7 @@
   "u": "http://www.msgplus.net:80/skins/download/58/"
  },
  "http://www.msgplus.net/skins/download/583/": {
+  "err": "URLError [Errno 111] Connection refused",
   "ts": null
  },
  "http://www.msgplus.net/skins/download/587/": {
@@ -155059,7 +155195,7 @@
  },
  "http://www.msgpluslive.net/skins/uploads/Duck-Live!-1.07.plsk": {
   "err": "refused error:invalid-host-resolution",
-  "fails": 1,
+  "fails": 2,
   "ts": null
  },
  "http://www.msgpluslive.net/skins/uploads/Duck-Live!.jpg": {
@@ -156180,7 +156316,7 @@
  },
  "http://www.msgpluslive.net/skins/view/14-Duck-Live/": {
   "err": "URLError [Errno 111] Connection refused",
-  "fails": 1,
+  "fails": 2,
   "ts": null
  },
  "http://www.msgpluslive.net/skins/view/141-WoF---English-Premier-League/": {
@@ -199222,9 +199358,13 @@
   "ts": "20130726040925"
  },
  "https://addons.cdn.mozilla.net/img/uploads/previews/full/8/8941.png?modified=1331247702": {
+  "err": "refused error:invalid-host-resolution",
+  "fails": 1,
   "ts": null
  },
  "https://addons.cdn.mozilla.net/img/uploads/previews/full/8/8982.png?modified=1331247702": {
+  "err": "refused error:invalid-host-resolution",
+  "fails": 1,
   "ts": null
  },
  "https://addons.cdn.mozilla.net/img/uploads/previews/full/80/80785.png?modified=1351140254": {
@@ -199885,6 +200025,7 @@
   "ts": "20151114204054"
  },
  "https://addons.cdn.mozilla.net/user-media/addons/372905/docs_online_viewer-5.5.5-fx.xpi?filehash=sha256%3A845345c4227303b8dc92a3eaa0b4b09ef17b35915ec1aac5f9d0f923f3f31d77": {
+  "err": "URLError [Errno 111] Connection refused",
   "ts": null
  },
  "https://addons.cdn.mozilla.net/user-media/addons/3754/qute_classic-4.0.1-fx-windows.jar?filehash=sha256%3Adaeba80e6bdce64fdbd01ebd10f9fb8158cc2822e56f7d779792c128e3f78e34": {
@@ -202828,7 +202969,7 @@
  },
  "https://addons.mozilla.org/en-US/firefox/images/t/33948/1253622103": {
   "job": "spn2-7b31e46cfd023c2ad8032e12d75df7732a5de2d5",
-  "sent": 1796206581,
+  "sent": 1796319705,
   "ts": null
  },
  "https://addons.mozilla.org/en-US/firefox/images/t/33975/1246619410": {
@@ -202842,7 +202983,7 @@
  },
  "https://addons.mozilla.org/en-US/firefox/images/t/34820/1254043353": {
   "job": "spn2-5088001ce70a9a2b9797a82d6b5d38171b160d81",
-  "sent": 1796216351,
+  "sent": 1796325547,
   "ts": null
  },
  "https://addons.mozilla.org/en-US/firefox/images/t/35125/1248915688": {
@@ -203045,7 +203186,7 @@
  "https://addons.palemoon.org/?component=download&id={6e1d3ac8-6069-4b8a-b98e-98e62085837f}&version=2.9.1": {
   "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-44783fd80f7181c6900d2ee765befc670f9656b7",
-  "sent": 1796226075,
+  "sent": 1796319372,
   "ts": null
  },
  "https://addons.palemoon.org/?component=download&id={77d97525-e813-48d0-9bba-9c43df19baf9}&version=1.1": {
@@ -203921,7 +204062,7 @@
  },
  "https://addons.thunderbird.net/thunderbird/downloads/file/1016641/metal_lion_sea_monkey-2.0.5.3-sm+tb.xpi": {
   "job": "spn2-e951ef0d02736602c39494e9104772e37d067356",
-  "sent": 1796222380,
+  "sent": 1796313671,
   "ts": null
  },
  "https://addons.thunderbird.net/thunderbird/downloads/file/1016642/metal_lion_silver_sea_monkey-2.0.6.1-sm+tb.xpi": {
@@ -204028,7 +204169,7 @@
  },
  "https://addons.thunderbird.net/thunderbird/downloads/file/165219/pitchdark_for_tb-4.0.4-tb.jar": {
   "job": "spn2-c2c2ceb95fdecb838ffc7500313f9bc1596a128c",
-  "sent": 1796211847,
+  "sent": 1796325558,
   "ts": null
  },
  "https://addons.thunderbird.net/thunderbird/downloads/file/166556/oxygenate-2.4-tb.xpi": {
@@ -204829,6 +204970,8 @@
   "ts": "20261128162323"
  },
  "https://cdn.skinbase.org/artworks/md/25/37/2537311c8cf2a7d3aa10fb8096614c088d55f8b3.webp": {
+  "job": "spn2-ffdbfbccb783dbe77ad00e36836c9aa9a5869499",
+  "sent": 1796323936,
   "ts": null
  },
  "https://cdn.skinbase.org/artworks/md/2e/3e/2e3ea3fa94f75efda4b65dc9d7e9f22263267d29.webp": {
@@ -204936,7 +205079,7 @@
  },
  "https://cdn.skinbase.org/artworks/md/5b/75/5b75c5f0b1f5b13e874b185addd327166d7bd9c5.webp": {
   "job": "spn2-c0db4542d57eb9b65bece6bbd08e5f92fb25d1c1",
-  "sent": 1796220805,
+  "sent": 1796317904,
   "ts": null
  },
  "https://cdn.skinbase.org/artworks/md/5b/f7/5bf7236779ee6f4613d016170e7aadbec46df0b4.webp": {
@@ -205596,7 +205739,7 @@
  },
  "https://desktopthemes.co/wp-content/uploads/2012/06/Crescendo-Theme-for-Win7-630x400.jpg": {
   "job": "spn2-6fd8ad06f6815e9daa69a6f396afe346b085d3ed",
-  "sent": 1796222394,
+  "sent": 1796319851,
   "ts": null
  },
  "https://desktopthemes.co/wp-content/uploads/2012/06/Elemental-Snow-Updated-7-Theme-630x400.jpg": {
@@ -205650,7 +205793,7 @@
  },
  "https://desktopthemes.co/wp-content/uploads/2012/06/nautiKK-Windows-7-Theme-555x400.jpg": {
   "job": "spn2-983a72cc44ba8b9f32c8dd3b6bea2308bbb562ea",
-  "sent": 1796217465,
+  "sent": 1796313681,
   "ts": null
  },
  "https://desktopthemes.co/wp-content/uploads/2012/06/next-level-Windows-7-Theme-473x400.jpg": {
@@ -207633,7 +207776,7 @@
  },
  "https://drive.google.com/open?id=1cKtnMvhMv7L6bHWt5WhZz3NJ6hA5mAEh": {
   "job": "spn2-5aded689b04bcf779b3de51240981cfd199cae0d",
-  "sent": 1796211399,
+  "sent": 1796319217,
   "ts": null
  },
  "https://drive.google.com/open?id=1cjXFNMznkspmv3o6DfA8FV3lsG3czthx": {
@@ -207786,7 +207929,7 @@
  },
  "https://drive.google.com/open?id=1uYQbou_j7_calXy47R7uEOR-vKX29ygM": {
   "job": "spn2-ff2dbe78b9b6997294127c531de2a2ed7d46f9e6",
-  "sent": 1796221745,
+  "sent": 1796325228,
   "ts": null
  },
  "https://drive.google.com/open?id=1vPKQokS029JvO3hQR6s90Gc1u-5FBwTt": {
@@ -207892,6 +208035,8 @@
   "ts": null
  },
  "https://github.com/OrthodoxWindows/ThemeSwitcherScripts/releases/download/Prerelease-1.1/ThemeSwitcherScripts.1.1.-.EN.zip": {
+  "err": "refused error:too-many-daily-captures",
+  "fails": 1,
   "job": "spn2-d6e578c86177862082fad06171a10206d9ae10f1",
   "sent": 1796300957,
   "ts": null
@@ -207915,6 +208060,8 @@
   "ts": "20171226110956"
  },
  "https://github.com/SKANDALlST/VibeShift": {
+  "err": "refused error:too-many-daily-captures-host",
+  "fails": 1,
   "job": "spn2-3829eeb46adf039f507e9678e50753e19fe9d693",
   "sent": 1796220326,
   "ts": null
@@ -208921,7 +209068,7 @@
  },
  "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/0b7fabdd-49ed-4347-a898-8c5a85e52568/ddzr59e-efaf9be2-5810-48ed-8244-ab82e486b1d8.jpg/v1/fit/w_300,h_900,q_70,strp/hud_apocalypse_windows_10_theme_for_w10_2004_20h1_by_moonnique_ddzr59e-300w.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTgwMCIsInBhdGgiOiIvZi8wYjdmYWJkZC00OWVkLTQzNDctYTg5OC04YzVhODVlNTI1NjgvZGR6cjU5ZS1lZmFmOWJlMi01ODEwLTQ4ZWQtODI0NC1hYjgyZTQ4NmIxZDguanBnIiwid2lkdGgiOiI8PTEyMDAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.ebfkYY0yl9L0AzFVD9v67lNRl9JpYHND2zlqTWK2AdU": {
   "job": "spn2-b6695e7bdf95135ccd3f90e424f7e322795e5ff1",
-  "sent": 1796201430,
+  "sent": 1796319861,
   "ts": null
  },
  "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/0b7fabdd-49ed-4347-a898-8c5a85e52568/de5vdzx-d9b8f01c-8ef7-4819-9d68-ab6c5508fab6.png/v1/fill/w_300,h_126,q_70,strp/scorpion_theme_windows_10_20h2_2009_19042_by_moonnique_de5vdzx-200h.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTQ0MCIsInBhdGgiOiIvZi8wYjdmYWJkZC00OWVkLTQzNDctYTg5OC04YzVhODVlNTI1NjgvZGU1dmR6eC1kOWI4ZjAxYy04ZWY3LTQ4MTktOWQ2OC1hYjZjNTUwOGZhYjYucG5nIiwid2lkdGgiOiI8PTM0NDAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.V2wWShz09YYR5P_PK0CExENDQShUUHEjFq9kGHKA56g": {
@@ -212506,7 +212653,7 @@
  },
  "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/i/b66e01b4-cb65-4684-bc9d-b9e3b78eb1de/ddqfd5u-9f2646f5-d77b-412a-8389-b9da78d82006.png/v1/fit/w_300,h_900,q_70,strp/oxford_night_windows_10_visual_style_by_participant_ddqfd5u-300w.jpg": {
   "job": "spn2-cf46da51e90b28b36df481735f5eec300a52373e",
-  "sent": 1796217472,
+  "sent": 1796325718,
   "ts": null
  },
  "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/i/b776cba8-4ea2-4dce-ad83-c9c2c56eb621/d1ctxio-2b7db374-44f0-4e2b-a7c4-cc8a533c6d1e.png/v1/fit/w_300,h_868,q_70,strp/leopard_inspired_xp_wb_plus_by_eamon63_d1ctxio-300w.jpg": {
@@ -213345,6 +213492,7 @@
   "ts": null
  },
  "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/i/ee555b57-f01b-467a-b39a-5786da7305f6/de3sxy5-6deb403e-6d97-4cbd-90db-17ce54f276fd.jpg/v1/fill/w_300,h_169,q_70,strp/windows_10_default_theme_thick_borders_mod_by_inthehappyroom_de3sxy5-200h.jpg": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-d9f996650817decd503bddf6f2d717e72a9ef635",
   "sent": 1796309225,
   "ts": null
@@ -213733,7 +213881,7 @@
  },
  "https://images.pling.com/cache/770x540-4/img/00/00/03/17/16/1123247/87775-11.png": {
   "job": "spn2-f5213074c7bb49dc2aa4560c96ed17670fb4d617",
-  "sent": 1796220640,
+  "sent": 1796317749,
   "ts": null
  },
  "https://images.pling.com/cache/770x540-4/img/00/00/03/17/35/1002187/24081-11.png": {
@@ -214220,7 +214368,7 @@
  },
  "https://images.pling.com/cache/770x540-4/img/00/00/10/53/33/1123235/87567-11.jpeg": {
   "job": "spn2-453988a0b21b65fedd02d6933294e9309f601f69",
-  "sent": 1796225923,
+  "sent": 1796323778,
   "ts": null
  },
  "https://images.pling.com/cache/770x540-4/img/00/00/10/60/90/1219631/142565-11.png": {
@@ -215003,7 +215151,7 @@
  "https://img00.deviantart.net/5855/i/2011/008/8/4/wooden_trash_by_otherplanet-d36owu5.png": {
   "err": "URLError timed out",
   "job": "spn2-e7bd3820baea9b2776166efea3f62cbb3e79ae75",
-  "sent": 1796200396,
+  "sent": 1796314149,
   "ts": null
  },
  "https://img00.deviantart.net/589e/i/2009/126/c/1/10_foot_hud_yboris_edit_by_yboris.jpg": {
@@ -215255,6 +215403,7 @@
   "ts": "20171023125552"
  },
  "https://img00.deviantart.net/834b/i/2010/192/a/f/pf3___categories_filetype_set_by_zealkane.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-fcd29385e7b63c07470b1c6ffe5ea569036d6d02",
   "sent": 1796207034,
   "ts": null
@@ -215768,7 +215917,7 @@
  },
  "https://img00.deviantart.net/cdba/i/2008/207/5/7/transformer_icons_by_yingjunjiu.jpg": {
   "job": "spn2-2110f4e71da784c2480235ad91737cbd35296ffa",
-  "sent": 1796201734,
+  "sent": 1796320315,
   "ts": null
  },
  "https://img00.deviantart.net/ce3f/i/2008/225/6/2/impulse_blogger_for_od_by_posmedley.jpg": {
@@ -238316,7 +238465,7 @@
  },
  "https://orig00.deviantart.net/dc91/f/2008/103/e/8/butterfly_xp_by_cassie93.png": {
   "job": "spn2-426f09ad92e9926ec1f615979934aca53d74ffb3",
-  "sent": 1796224162,
+  "sent": 1796327476,
   "ts": null
  },
  "https://orig00.deviantart.net/e2b5/f/2015/240/6/7/nera_skin_for_winyl_by_pep0-d7g2v8k.png": {
@@ -238594,7 +238743,7 @@
  },
  "https://pre00.deviantart.net/258b/th/pre/i/2011/012/3/5/legacy_minimalism_evil_by_scrollsofaryavart-d36zu7c.jpg": {
   "job": "spn2-0a23eff752ad4a58893eb89957a753682f57fc21",
-  "sent": 1796222724,
+  "sent": 1796320325,
   "ts": null
  },
  "https://pre00.deviantart.net/2679/th/pre/i/2008/270/9/f/murrinecleanglass_by_lassekongo83.jpg": {
@@ -239350,6 +239499,7 @@
   "ts": "20171201140633"
  },
  "https://pre00.deviantart.net/a6fd/th/pre/i/2008/341/0/8/albook_extended_blue_710_png_by_stopdreaming.jpg": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-7fe03f0e3c960c42a558c573c570c525aa0c369a",
   "sent": 1796217634,
   "ts": null
@@ -239850,7 +240000,7 @@
  },
  "https://pre00.deviantart.net/f8c4/th/pre/i/2010/022/1/f/led_for_7_by_krissirk.png": {
   "job": "spn2-8c7f16c0927e192b9dab0d699b22d781e2350e47",
-  "sent": 1796212002,
+  "sent": 1796326189,
   "ts": null
  },
  "https://pre00.deviantart.net/f8c6/th/pre/f/2012/296/9/8/windows_8_aero_metro_vs_by_swapnil36fg-d5ipwz9.png": {
@@ -240134,7 +240284,7 @@
  },
  "https://raw.githubusercontent.com/PSPmodx/psp-theme-archive/HEAD/official-theme/DanganronpaHagakure.ptf": {
   "job": "spn2-f548d3d8cb3422777fae75f3fb81c1d95a0f9597",
-  "sent": 1796225741,
+  "sent": 1796317428,
   "ts": null
  },
  "https://raw.githubusercontent.com/PSPmodx/psp-theme-archive/HEAD/official-theme/DanganronpaKirigiri.ptf": {
@@ -240205,6 +240355,7 @@
   "ts": null
  },
  "https://raw.githubusercontent.com/PSPmodx/psp-theme-archive/HEAD/official-theme/DiabolikLoversKanatoSakamaki.ptf": {
+  "err": "URLError [Errno 111] Connection refused",
   "ts": null
  },
  "https://raw.githubusercontent.com/PSPmodx/psp-theme-archive/HEAD/official-theme/DiabolikLoversLaitoSakamaki.ptf": {
@@ -242401,6 +242552,7 @@
   "ts": null
  },
  "https://sites.google.com/sitesv-images-rt/APXyLQcBdDVyhWNt9In_C2aAJUT0CofLSIGLuI9LTDBXw-rLomIPi_Dt6d6Zge2eZF0YnBugRd3MvYPdt6z5w5rg8Uqt3ANu8GJExcL5bG7ghezIMI-m_L1wO3NmIEQMiRupp3ETIAqLGQ1QDuxWWKLqteshoPg247xo_VyPu3WWI_BV6JhkApiBUSgdKqyp3KBRQjoStegUw2tC37MdLEg5EzOzmO7F70iYILiUjkNe=w1280": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-cad3327e96ffeaa794cf7cb1af155ec65682bc37",
   "sent": 1796199452,
   "ts": null
@@ -242494,6 +242646,7 @@
   "ts": null
  },
  "https://sites.google.com/sitesv-images-rt/APXyLQcXXkqGmDR0idzcE79LyFyhuSA2BJRVAhybhhs86ySJ1OEwzukGVvB3vt6JfKMm4E708QKJrNzg4g8ey2KqIRCea8t0SjH-X79Bqei24VdRVYqa2seVKn_L3z1toCvKZOK2vwsCiMH5bI5d2JFVB8viVgRGXOdNjz6SISDPrIjRWeLmGCasUKFweY1G42vzFU4M21ua9e5xMjxMBsqTUhC9kupxsNbd0G7eZv1D=w1280": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-e23ee53042cbf7c9f44462d0c050ace311d21942",
   "sent": 1796206104,
   "ts": null
@@ -244268,7 +244421,7 @@
  "https://skinbase.org/download/artwork/26543": {
   "err": "URLError timed out",
   "job": "spn2-9f5fa605bf80373ba16181ad6ad0a772670f3677",
-  "sent": 1796198513,
+  "sent": 1796323923,
   "ts": null
  },
  "https://skinbase.org/download/artwork/26671": {
@@ -244398,6 +244551,7 @@
   "ts": null
  },
  "https://skinbase.org/download/artwork/44608": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-bee8918a943ccd137ef4ceeffacc1bdd54f04453",
   "sent": 1796301463,
   "ts": null
@@ -245594,7 +245748,7 @@
  },
  "https://skins11.wincustomize.com/d/0/0/51/2/2251/preview-2-2251-280.png": {
   "job": "spn2-1811050db454ad457840f62ac55da06ca7fdc42d",
-  "sent": 1796221275,
+  "sent": 1796318405,
   "ts": null
  },
  "https://skins11.wincustomize.com/d/0/0/51/25/3411/preview-25-3411-280.png": {
@@ -259525,7 +259679,7 @@
  },
  "https://skins11.wincustomize.com/d/52/67/5267400/105/21/preview-105-21-280.png": {
   "job": "spn2-88b0ff9a611448c6b9f01e776dde2bdb2d3ed2e0",
-  "sent": 1796226574,
+  "sent": 1796324417,
   "ts": null
  },
  "https://skins11.wincustomize.com/d/53/13/5313686/65/11301/preview-65-11301-280.jpg": {
@@ -278389,7 +278543,7 @@
  },
  "https://skins12.wincustomize.com/d/67/30/6730107/7/982/preview-7-982-280.jpg": {
   "job": "spn2-e1825862eed8b8e1f8f52ac4f87f4024ca3e1498",
-  "sent": 1796302151,
+  "sent": 1796318719,
   "ts": null
  },
  "https://skins12.wincustomize.com/d/67/78/6778921/25/3202/preview-25-3202-280.png": {
@@ -279538,7 +279692,7 @@
  },
  "https://skins12.wincustomize.com/d/77/4/7704734/86/802/preview-86-802-280.png": {
   "job": "spn2-272ae1412c08e9ffbea91a1ac0a41440f151c8b4",
-  "sent": 1796221427,
+  "sent": 1796324730,
   "ts": null
  },
  "https://skins12.wincustomize.com/d/77/4/7704734/86/812/preview-86-812-280.png": {
@@ -296388,7 +296542,7 @@
  },
  "https://skins13.wincustomize.com/d/67/30/6730107/7/973/preview-7-973-280.jpg": {
   "job": "spn2-4337645bbb765013a543eb2c7a0a83d32b1e36e6",
-  "sent": 1796221434,
+  "sent": 1796324575,
   "ts": null
  },
  "https://skins13.wincustomize.com/d/67/42/6742034/86/463/preview-86-463-280.jpg": {
@@ -296437,7 +296591,7 @@
  },
  "https://skins13.wincustomize.com/d/69/28/6928565/86/813/preview-86-813-280.jpg": {
   "job": "spn2-a99736d982fc951eece080afcf42af52833e8537",
-  "sent": 1796307890,
+  "sent": 1796318563,
   "ts": null
  },
  "https://skins13.wincustomize.com/d/69/4/6904044/103/23/preview-103-23-280.png": {
@@ -311498,6 +311652,7 @@
   "ts": null
  },
  "https://skins14.wincustomize.com/d/39/20/3920650/39/4844/preview-39-4844-280.jpg": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-62338977e5464fb096eeb83c4a5b266cd3692e8a",
   "sent": 1796215872,
   "ts": null
@@ -315376,6 +315531,7 @@
   "ts": "20251122133830"
  },
  "https://skins14.wincustomize.com/d/77/4/7704734/86/744/preview-86-744-280.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-3797b2e5b6596f134c7299b9217dd289c64b801f",
   "sent": 1796211229,
   "ts": null
@@ -329401,6 +329557,8 @@
   "ts": null
  },
  "https://skins15.wincustomize.com/d/36/56/3656279/7/965/preview-7-965-280.png": {
+  "job": "spn2-e0c674e2f215ec93ab3586d70b6e684a3dfa2831",
+  "sent": 1796324747,
   "ts": null
  },
  "https://skins15.wincustomize.com/d/36/63/3663537/29/15715/preview-29-15715-280.jpg": {
@@ -333318,6 +333476,8 @@
   "ts": "20260215081629"
  },
  "https://skins15.wincustomize.com/d/77/4/7704734/86/745/preview-86-745-280.png": {
+  "job": "spn2-a25b08e4fb7fc39da1272ceabe5231013b0f4fa9",
+  "sent": 1796318731,
   "ts": null
  },
  "https://skins15.wincustomize.com/d/77/4/7704734/86/755/preview-86-755-280.png": {
@@ -335092,6 +335252,7 @@
   "ts": null
  },
  "https://skins16.wincustomize.com/d/0/0/51/2/2246/preview-2-2246-280.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-f8d9c20ea1a3a13749a50423400f06f55ebcd77d",
   "sent": 1796226567,
   "ts": null
@@ -351376,6 +351537,7 @@
   "ts": null
  },
  "https://skins16.wincustomize.com/d/77/4/7704734/86/756/preview-86-756-280.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-aea4a207ace1be5f770bf91ede5b751a89cbc8ea",
   "sent": 1796205648,
   "ts": null
@@ -369320,6 +369482,7 @@
   "ts": null
  },
  "https://skins17.wincustomize.com/d/77/4/7704734/86/807/preview-86-807-280.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-c8ec08e31ed3c4e1d700c2cb253d0351f0da66e4",
   "sent": 1796307881,
   "ts": null
@@ -369357,6 +369520,7 @@
   "ts": null
  },
  "https://skins17.wincustomize.com/d/77/8/7708403/86/777/preview-86-777-280.png": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-7d16ab335aebc86b07383267d1140566180f339a",
   "sent": 1796210911,
   "ts": null
@@ -383489,7 +383653,7 @@
  },
  "https://skins18.wincustomize.com/d/36/56/3656279/7/958/preview-7-958-280.png": {
   "job": "spn2-f3eb99ff783bc934b1f1a927d402db7f552b0585",
-  "sent": 1796210758,
+  "sent": 1796318395,
   "ts": null
  },
  "https://skins18.wincustomize.com/d/36/75/3675621/65/6478/preview-65-6478-280.jpg": {
@@ -387432,7 +387596,7 @@
  },
  "https://skins18.wincustomize.com/d/77/4/7704734/86/818/preview-86-818-280.png": {
   "job": "spn2-3c467ee8dd84a9d908e34b957001c80737f1b0e4",
-  "sent": 1796215426,
+  "sent": 1796324407,
   "ts": null
  },
  "https://skins18.wincustomize.com/d/77/4/7704734/86/828/preview-86-828-280.png": {
@@ -404291,6 +404455,7 @@
   "ts": null
  },
  "https://skins19.wincustomize.com/d/67/30/6730107/7/979/preview-7-979-280.jpg": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-0d2d368ac7350b95104d9c1565c6dd5067fd3320",
   "sent": 1796199137,
   "ts": null
@@ -404326,6 +404491,7 @@
   "ts": null
  },
  "https://skins19.wincustomize.com/d/69/28/6928565/39/4879/preview-39-4879-280.jpg": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-86677552f0014947ca44622f97c333941321aa1a",
   "sent": 1796221125,
   "ts": null
@@ -407104,7 +407270,7 @@
  },
  "https://skins20.wincustomize.com/d/0/0/51/2/2250/preview-2-2250-280.png": {
   "job": "spn2-2fecc8fc61989f5c9a00fa94a85157d878af2588",
-  "sent": 1796221284,
+  "sent": 1796318552,
   "ts": null
  },
  "https://skins20.wincustomize.com/d/0/0/51/25/3410/preview-25-3410-280.png": {
@@ -422072,7 +422238,7 @@
  },
  "https://skins20.wincustomize.com/d/67/30/6730107/7/980/preview-7-980-280.jpg": {
   "job": "spn2-5a06de8bd861dfb45aa959401a731bde1a8d9fbf",
-  "sent": 1796199144,
+  "sent": 1796324564,
   "ts": null
  },
  "https://skins20.wincustomize.com/d/67/96/6796277/39/4720/preview-39-4720-280.jpg": {
@@ -426106,7 +426272,7 @@
  },
  "https://storage.levelleap.com/nina/clients/msnp/msgplus/skins/Aurora-Live-Messenger.jpg": {
   "job": "spn2-a8c765c073bed918e1d5ea8570f4c2b5b77e25cb",
-  "sent": 1796204552,
+  "sent": 1796323614,
   "ts": null
  },
  "https://storage.levelleap.com/nina/clients/msnp/msgplus/skins/Batman---The-Dark-Knight-2.0.0.plsk": {
@@ -431166,6 +431332,8 @@
   "ts": "20210624123510"
  },
  "https://themes10.win/files/Porsche 911.deskthemepack": {
+  "job": "spn2-863584823214eb88e3cb81949f1ccb3432e6117c",
+  "sent": 1796324097,
   "ts": null
  },
  "https://themes10.win/files/PorscheCayman.themepack": {
@@ -438898,7 +439066,7 @@
  },
  "https://themes10.win/wp-content/uploads/2022/02/Jinx-VI-Silco-and-Mel-Medarda-Desktop-Wallpaper.jpg": {
   "job": "spn2-f640e5d16418184fda89b0343792ccbd6b64603e",
-  "sent": 1796220961,
+  "sent": 1796318063,
   "ts": null
  },
  "https://themes10.win/wp-content/uploads/2022/03/Airplane-Track-Minimalism-4K-Dark-Wallpaper-1024x576.jpg": {
@@ -439190,6 +439358,7 @@
   "ts": null
  },
  "https://totalcmd.net/download/ImgToolbar2/main": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-0d8384d07e7cf1d73ec1de23ad59eac5c231b644",
   "sent": 1796307698,
   "ts": null
@@ -439323,6 +439492,7 @@
   "ts": null
  },
  "https://totalcmd.net/download/tcmd.fullpack/main": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-801e8af1c3745ea2e824a3902a6c2edcd5733525",
   "sent": 1796210605,
   "ts": null
@@ -442055,12 +442225,12 @@
  },
  "https://windows7themer.com/wp-content/uploads/2013/01/Leopard-Dark-Visual-Style-Theme-for-Windows7.png": {
   "job": "spn2-5e44b78682728314be1b630e5b92b02c6a5f33d4",
-  "sent": 1796221582,
+  "sent": 1796318886,
   "ts": null
  },
  "https://windows7themer.com/wp-content/uploads/2013/01/LessDistract-Visual-Style-for-Windows7.jpg": {
   "job": "spn2-4cecc85d5904affe01adced13409a78f9854fbff",
-  "sent": 1796226879,
+  "sent": 1796324893,
   "ts": null
  },
  "https://windows7themer.com/wp-content/uploads/2013/01/Lion-Pink-Visual-Style-Theme-for-Windows7.jpg": {
@@ -452051,6 +452221,7 @@
   "ts": null
  },
  "https://www.adiumxtras.com/download/6002": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-bcd817578fa1b19fede75e31bca9fb63a0af1f71",
   "sent": 1796308895,
   "ts": null
@@ -454757,7 +454928,7 @@
  },
  "https://www.adiumxtras.com/download/7500": {
   "job": "spn2-91c1326b5a9ccd76a01ac26b1fb8a7b6db7545e0",
-  "sent": 1796303372,
+  "sent": 1796313517,
   "ts": null
  },
  "https://www.adiumxtras.com/download/7507": {
@@ -455621,7 +455792,7 @@
  },
  "https://www.adiumxtras.com/download/7982": {
   "job": "spn2-098dbec403bc56aa84b27975f18ca2755ecbcc53",
-  "sent": 1796201269,
+  "sent": 1796325398,
   "ts": null
  },
  "https://www.adiumxtras.com/download/7983": {
@@ -487972,7 +488143,7 @@
  },
  "https://www.deviantart.com/burnsplayguitar/art/Artico-Win7-484601523": {
   "job": "spn2-cabd0720251c980cfbfb8fd8c9278502440ed2f6",
-  "sent": 1796222554,
+  "sent": 1796325729,
   "ts": null
  },
  "https://www.deviantart.com/burnsplayguitar/art/Ellegance-Icons-115824808": {
@@ -489268,7 +489439,7 @@
  },
  "https://www.deviantart.com/drsamuelhaydenufpw/art/Fluent-WinRAR-Dark-Theme-%28READ-DESCRIPTION%29-919853970": {
   "job": "spn2-ef2765ef2c0a34ea3472b60261794c0398bfb99b",
-  "sent": 1796297666,
+  "sent": 1796313827,
   "ts": null
  },
  "https://www.deviantart.com/dubaku/art/WinRAR-Metro-UI-Theme-by-Dubaku-313192927": {
@@ -495546,6 +495717,7 @@
   "ts": "20181122023723"
  },
  "https://www.deviantart.com/simplexdesignss/art/Adobe-CC-for-Windows-8.1.1-913104286": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-b5b52fad5c206e65413452c4bf37b8845a8efdc8",
   "sent": 1796217478,
   "ts": null
@@ -497759,7 +497931,7 @@
  },
  "https://www.messentools.com/en/msn-avatares-details-and-download/id/1006/": {
   "job": "spn2-e1351fa7ed09ca8be4ecb72368318789a6e9d40e",
-  "sent": 1796214802,
+  "sent": 1796323623,
   "ts": null
  },
  "https://www.messentools.com/en/msn-avatares-details-and-download/id/1007/": {
@@ -497902,6 +498074,8 @@
   "ts": null
  },
  "https://www.messentools.com/images/avatars/futbol/www.MessenTools.com-futbol-soccer-22000001.jpg": {
+  "err": "refused error:too-many-daily-captures",
+  "fails": 1,
   "job": "spn2-dfa746dccf370a8cd6961f3110ae4cf4f93b5bed",
   "sent": 1796312871,
   "ts": null
@@ -498724,7 +498898,7 @@
  },
  "https://www.pling.com/p/1123207": {
   "job": "spn2-b520d222950c16a1e0d73fde0a33901d5feccb85",
-  "sent": 1796307332,
+  "sent": 1796323769,
   "ts": null
  },
  "https://www.pling.com/p/1123208": {
@@ -498811,6 +498985,7 @@
   "ts": null
  },
  "https://www.pling.com/p/1123231": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-e6f220f553307f04a9ba3ea76805019863f476ca",
   "sent": 1796220634,
   "ts": null
@@ -523694,7 +523869,7 @@
  },
  "https://www.themeworld.com/themes/previews/001beaut.1.jpg": {
   "job": "spn2-fc45d676fb2099e401caf86767da75e4283d88ee",
-  "sent": 1796226404,
+  "sent": 1796324106,
   "ts": null
  },
  "https://www.themeworld.com/themes/previews/001lking.1.jpg": {
@@ -546730,7 +546905,7 @@
  },
  "https://www.themeworld.com/themes/previews/rlthouse.1.jpg": {
   "job": "spn2-36f76b6c41841e10d482540fa08aaceb48fe8d9b",
-  "sent": 1796220968,
+  "sent": 1796318074,
   "ts": null
  },
  "https://www.themeworld.com/themes/previews/rmartin.1.jpg": {
@@ -878952,7 +879127,7 @@
  },
  "https://www.wincustomize.com/explore/start_menu_buttons/866/": {
   "job": "spn2-79e0f007f605bc931f0943d7d51a5c6c0f77e161",
-  "sent": 1796198835,
+  "sent": 1796324261,
   "ts": null
  },
  "https://www.wincustomize.com/explore/start_menu_buttons/866/download": {
@@ -878995,7 +879170,7 @@
  },
  "https://www.wincustomize.com/explore/start_menu_buttons/870/download": {
   "job": "spn2-a9c9bc602cbb7db93a13536def2730a77ce57e1a",
-  "sent": 1796221117,
+  "sent": 1796318241,
   "ts": null
  },
  "https://www.wincustomize.com/explore/start_menu_buttons/871/": {
