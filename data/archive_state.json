@@ -38314,6 +38314,7 @@
   "ts": null
  },
  "http://my.opera.com/community/customize/setups/info/?id=1593": {
+  "err": "URLError [Errno 111] Connection refused",
   "ts": null
  },
  "http://my.opera.com/community/customize/setups/info/?id=160": {
@@ -38331,6 +38332,7 @@
   "ts": "20261211124632"
  },
  "http://my.opera.com/community/customize/setups/info/?id=1717": {
+  "err": "URLError [Errno 111] Connection refused",
   "ts": null
  },
  "http://my.opera.com/community/customize/setups/info/?id=174": {
@@ -38533,22 +38535,31 @@
   "ts": null
  },
  "http://my.opera.com/community/customize/setups/info/?id=665": {
-  "ts": null
+  "saved": 1797010987,
+  "sent": 1797003419,
+  "ts": "20261211153704"
  },
  "http://my.opera.com/community/customize/setups/info/?id=6749": {
   "ts": null
  },
  "http://my.opera.com/community/customize/setups/info/?id=711": {
-  "ts": null
+  "saved": 1797010987,
+  "sent": 1797004248,
+  "ts": "20261211155054"
  },
  "http://my.opera.com/community/customize/setups/info/?id=716": {
-  "ts": null
+  "saved": 1797010987,
+  "sent": 1797004928,
+  "ts": "20261211160216"
  },
  "http://my.opera.com/community/customize/setups/info/?id=717": {
+  "err": "URLError [Errno 111] Connection refused",
   "ts": null
  },
  "http://my.opera.com/community/customize/setups/info/?id=729": {
-  "ts": null
+  "saved": 1797010987,
+  "sent": 1797006144,
+  "ts": "20261211162343"
  },
  "http://my.opera.com/community/customize/setups/info/?id=76": {
   "err": "URLError [Errno 111] Connection refused",
@@ -38558,6 +38569,7 @@
   "ts": null
  },
  "http://my.opera.com/community/customize/setups/info/?id=828": {
+  "err": "URLError [Errno 111] Connection refused",
   "ts": null
  },
  "http://my.opera.com/community/customize/setups/info/?id=8295": {
@@ -38567,7 +38579,9 @@
   "ts": null
  },
  "http://my.opera.com/community/customize/setups/info/?id=844": {
-  "ts": null
+  "saved": 1797010987,
+  "sent": 1797007441,
+  "ts": "20261211164420"
  },
  "http://my.opera.com/community/customize/setups/info/?id=8655": {
   "ts": null
@@ -38585,21 +38599,32 @@
   "ts": null
  },
  "http://my.opera.com/community/customize/setups/info/?id=896": {
-  "ts": null
+  "saved": 1797010987,
+  "sent": 1797007959,
+  "ts": "20261211165246"
  },
  "http://my.opera.com/community/customize/setups/info/?id=897": {
-  "ts": null
+  "saved": 1797010987,
+  "sent": 1797008478,
+  "ts": "20261211170124"
  },
  "http://my.opera.com/community/customize/setups/info/?id=900": {
-  "ts": null
+  "saved": 1797010987,
+  "sent": 1797008991,
+  "ts": "20261211170957"
  },
  "http://my.opera.com/community/customize/setups/info/?id=901": {
-  "ts": null
+  "saved": 1797010987,
+  "sent": 1797009507,
+  "ts": "20261211171833"
  },
  "http://my.opera.com/community/customize/setups/info/?id=902": {
-  "ts": null
+  "saved": 1797010987,
+  "sent": 1797010025,
+  "ts": "20261211172714"
  },
  "http://my.opera.com/community/customize/setups/info/?id=903": {
+  "err": "URLError _ssl.c:1063: The handshake operation timed out",
   "ts": null
  },
  "http://my.opera.com/community/customize/skins/img.pl?id=100": {
@@ -156295,6 +156320,7 @@
   "u": "http://www.gadudodatki.pl:80/skiny/show/id/26640"
  },
  "http://www.gadudodatki.pl/skiny/show/id/26642": {
+  "err": "URLError [Errno 111] Connection refused",
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/26644": {
@@ -156462,6 +156488,7 @@
   "u": "http://www.gadudodatki.pl:80/skiny/show/id/26784"
  },
  "http://www.gadudodatki.pl/skiny/show/id/26786": {
+  "err": "URLError [Errno 111] Connection refused",
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/26788": {
@@ -156509,6 +156536,7 @@
   "u": "http://www.gadudodatki.pl:80/skiny/show/id/26814"
  },
  "http://www.gadudodatki.pl/skiny/show/id/26816": {
+  "err": "URLError [Errno 111] Connection refused",
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/26818": {
@@ -156592,6 +156620,9 @@
   "u": "http://www.gadudodatki.pl:80/skiny/show/id/26874"
  },
  "http://www.gadudodatki.pl/skiny/show/id/26876": {
+  "err": "failed error:internal-server-error",
+  "job": "spn2-a7d9240581ac3a482bfc1bed4d5fb357d71bedda",
+  "sent": 1797005163,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/26878": {
@@ -156731,6 +156762,7 @@
   "u": "http://www.gadudodatki.pl:80/skiny/show/id/26998"
  },
  "http://www.gadudodatki.pl/skiny/show/id/27000": {
+  "err": "URLError [Errno 111] Connection refused",
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/27006": {
@@ -156798,6 +156830,9 @@
   "u": "http://gadudodatki.pl:80/skiny/show/id/27060"
  },
  "http://www.gadudodatki.pl/skiny/show/id/27064": {
+  "err": "failed error:internal-server-error",
+  "job": "spn2-00a684f580d65441f06f5ad9603291d4a809ea28",
+  "sent": 1797006402,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/27066": {
@@ -156817,6 +156852,7 @@
   "u": "http://www.gadudodatki.pl:80/skiny/show/id/27076"
  },
  "http://www.gadudodatki.pl/skiny/show/id/27084": {
+  "err": "URLError [Errno 111] Connection refused",
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/27086": {
@@ -156876,6 +156912,9 @@
   "u": "http://www.gadudodatki.pl:80/skiny/show/id/27122"
  },
  "http://www.gadudodatki.pl/skiny/show/id/27124": {
+  "err": "failed error:internal-server-error",
+  "job": "spn2-c6ea44e271e3122c420198802347e5a6238353a8",
+  "sent": 1797007700,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/27126": {
@@ -157039,6 +157078,9 @@
   "u": "http://www.gadudodatki.pl:80/skiny/show/id/27216"
  },
  "http://www.gadudodatki.pl/skiny/show/id/27218": {
+  "err": "failed error:internal-server-error",
+  "job": "spn2-1a16a49acfc89c28441d5f86f0d769d24d4c7dc3",
+  "sent": 1797008218,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/27220": {
@@ -157058,6 +157100,9 @@
   "u": "http://www.gadudodatki.pl:80/skiny/show/id/27228"
  },
  "http://www.gadudodatki.pl/skiny/show/id/27234": {
+  "err": "failed error:internal-server-error",
+  "job": "spn2-198cbbbf28ab5fd31df1da64c444496c7fa39104",
+  "sent": 1797008734,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/27236": {
@@ -157129,6 +157174,9 @@
   "u": "http://www.gadudodatki.pl:80/skiny/show/id/27304"
  },
  "http://www.gadudodatki.pl/skiny/show/id/27306": {
+  "err": "failed error:internal-server-error",
+  "job": "spn2-9d35c0d7c56eace22fa578191d690801a8499648",
+  "sent": 1797009248,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/27308": {
@@ -157164,9 +157212,15 @@
   "u": "http://www.gadudodatki.pl:80/skiny/show/id/27328"
  },
  "http://www.gadudodatki.pl/skiny/show/id/27332": {
+  "err": "failed error:internal-server-error",
+  "job": "spn2-4ca3c24f47771a969c3f1fd335903a3f5587817a",
+  "sent": 1797009766,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/27336": {
+  "err": "failed error:internal-server-error",
+  "job": "spn2-919776d78b65193701804d4008bc0ca098be662a",
+  "sent": 1797010422,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/27340": {
@@ -157418,6 +157472,7 @@
   "u": "http://www.gadudodatki.pl:80/skiny/show/id/27484"
  },
  "http://www.gadudodatki.pl/skiny/show/id/27486": {
+  "err": "URLError [Errno 111] Connection refused",
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/27488": {
@@ -157489,6 +157544,7 @@
   "u": "http://www.gadudodatki.pl:80/skiny/show/id/27534"
  },
  "http://www.gadudodatki.pl/skiny/show/id/27544": {
+  "err": "URLError [Errno 111] Connection refused",
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/27554": {
@@ -200628,24 +200684,36 @@
   "ts": null
  },
  "http://www.msgplus.net/scripts/?act=view&id=161": {
+  "err": "refused error:invalid-host-resolution",
+  "fails": 3,
   "ts": null
  },
  "http://www.msgplus.net/scripts/?act=view&id=162": {
+  "err": "refused error:invalid-host-resolution",
+  "fails": 3,
   "ts": null
  },
  "http://www.msgplus.net/scripts/?act=view&id=163": {
+  "err": "refused error:invalid-host-resolution",
+  "fails": 3,
   "ts": null
  },
  "http://www.msgplus.net/scripts/?act=view&id=164": {
+  "err": "URLError [Errno 111] Connection refused",
   "ts": null
  },
  "http://www.msgplus.net/scripts/?act=view&id=165": {
+  "err": "refused error:invalid-host-resolution",
+  "fails": 3,
   "ts": null
  },
  "http://www.msgplus.net/scripts/?act=view&id=166": {
+  "err": "URLError [Errno 111] Connection refused",
   "ts": null
  },
  "http://www.msgplus.net/scripts/?act=view&id=167": {
+  "err": "refused error:invalid-host-resolution",
+  "fails": 3,
   "ts": null
  },
  "http://www.msgplus.net/scripts/?act=view&id=168": {
@@ -257614,14 +257682,14 @@
   "u": "https://addons.thunderbird.net/en-us/thunderbird/addon/cheser-thunderbird/"
  },
  "https://addons.thunderbird.net/en-US/thunderbird/addon/classic-default/": {
-  "err": "URLError [Errno 111] Connection refused",
-  "ts": null
+  "saved": 1797010987,
+  "sent": 1797010223,
+  "ts": "20261211173026"
  },
  "https://addons.thunderbird.net/en-US/thunderbird/addon/classic-firefox-theme-for-seam/": {
-  "err": "URLError [Errno 111] Connection refused",
-  "job": "spn2-bac2a5a8da9d2e1751670f27304b8dd43ab0d5fe",
-  "sent": 1796383704,
-  "ts": null
+  "saved": 1797010987,
+  "sent": 1797006919,
+  "ts": "20261211163522"
  },
  "https://addons.thunderbird.net/en-US/thunderbird/addon/classic-highlight/": {
   "ts": "20191014065600"
@@ -257662,10 +257730,9 @@
   "ts": "20231229171342"
  },
  "https://addons.thunderbird.net/en-US/thunderbird/addon/earlyblue/": {
-  "err": "URLError timed out",
-  "job": "spn2-9d82e9e37f42447d7d8e9022e2c44ae0e48500b1",
-  "sent": 1796371131,
-  "ts": null
+  "saved": 1797010987,
+  "sent": 1797005644,
+  "ts": "20261211161407"
  },
  "https://addons.thunderbird.net/en-US/thunderbird/addon/elementary-thunderbird-windows/": {
   "ts": "20241007105226",
@@ -257743,9 +257810,9 @@
   "u": "https://addons.thunderbird.net/En-Us/thunderbird/addon/gnome-wise-thunderbird/"
  },
  "https://addons.thunderbird.net/en-US/thunderbird/addon/gnomerunnerfd-revived/": {
-  "job": "spn2-2e62d12ddd979b90be385400cb1451f39b989da5",
-  "sent": 1796903531,
-  "ts": null
+  "saved": 1797010987,
+  "sent": 1797003028,
+  "ts": "20261211153031"
  },
  "https://addons.thunderbird.net/en-US/thunderbird/addon/gnomerunnergtk-revived/": {
   "job": "spn2-ce488b21f466c1cfbbbbae6b21d47333e30aeaef",
@@ -257838,10 +257905,9 @@
   "ts": "20190824132303"
  },
  "https://addons.thunderbird.net/en-US/thunderbird/addon/modern2/": {
-  "err": "URLError [Errno 111] Connection refused",
-  "job": "spn2-da4b0562be0fdb31de8775bef97105a4683e5b22",
-  "sent": 1796309065,
-  "ts": null
+  "saved": 1797010987,
+  "sent": 1797004472,
+  "ts": "20261211155435"
  },
  "https://addons.thunderbird.net/en-US/thunderbird/addon/monterail-dark/": {
   "ts": "20200928103522"
@@ -257861,6 +257927,8 @@
  },
  "https://addons.thunderbird.net/en-US/thunderbird/addon/nautipolis-for-seamonkey/": {
   "err": "URLError [Errno 111] Connection refused",
+  "job": "spn2-85e11c58ca9d33f0b4654cc48cc6bdffe1324003",
+  "sent": 1797011597,
   "ts": null
  },
  "https://addons.thunderbird.net/en-US/thunderbird/addon/nautipolis-for-thunderbird/": {
@@ -257991,6 +258059,8 @@
  },
  "https://addons.thunderbird.net/en-US/thunderbird/addon/stratini-artemia/": {
   "err": "URLError [Errno 111] Connection refused",
+  "job": "spn2-0249ef709ab60794b042f660dbfbd6c6d1ead476",
+  "sent": 1797011080,
   "ts": null
  },
  "https://addons.thunderbird.net/en-US/thunderbird/addon/tangerinebird/": {
@@ -258006,6 +258076,8 @@
  },
  "https://addons.thunderbird.net/en-US/thunderbird/addon/thunderbird-3-90990/": {
   "err": "URLError [Errno 111] Connection refused",
+  "job": "spn2-d1cb02a34d9a2a97dbfe8bd84e0e66e38e556f1a",
+  "sent": 1797012114,
   "ts": null
  },
  "https://addons.thunderbird.net/en-US/thunderbird/addon/thunderbird-human/": {
@@ -258066,10 +258138,9 @@
   "ts": "20191010043716"
  },
  "https://addons.thunderbird.net/en-US/thunderbird/addon/xpfe-classic/": {
-  "err": "http 503",
-  "job": "spn2-c16cd6f8115880fe9114f64b53c010e57bc3c744",
-  "sent": 1796232160,
-  "ts": null
+  "saved": 1797010987,
+  "sent": 1797003823,
+  "ts": "20261211154345"
  },
  "https://addons.thunderbird.net/thunderbird/downloads/file/1011966/ms_office_2003_jb_edition-4.60.6-tb.xpi": {
   "err": "URLError [Errno 111] Connection refused",
@@ -298027,8 +298098,9 @@
   "ts": "20261209094557"
  },
  "https://skinbase.org/art/20504/posh-vs": {
-  "err": "URLError [Errno 111] Connection refused",
-  "ts": null
+  "saved": 1797010987,
+  "sent": 1797003618,
+  "ts": "20261211154109"
  },
  "https://skinbase.org/art/20584/platinum-vs": {
   "ts": "20261207221456"
@@ -612635,7 +612707,9 @@
   "u": "https://www.pling.com/p/1002231/"
  },
  "https://www.pling.com/p/1002232": {
-  "ts": null
+  "saved": 1797010987,
+  "sent": 1797010621,
+  "ts": "20261211173705"
  },
  "https://www.pling.com/p/1002233": {
   "job": "spn2-8aa44bda07511889fb243da581f2f663bcc58d70",
@@ -612695,6 +612769,7 @@
   "u": "https://www.pling.com/p/1002249/"
  },
  "https://www.pling.com/p/1002250": {
+  "err": "URLError [Errno 111] Connection refused",
   "ts": null
  },
  "https://www.pling.com/p/1002251": {
@@ -612729,6 +612804,8 @@
   "ts": null
  },
  "https://www.pling.com/p/1002261": {
+  "job": "spn2-ec780158a4fe99cbf52e4bbe5bcc14deeec055c5",
+  "sent": 1797011855,
   "ts": null
  },
  "https://www.pling.com/p/1002262": {
@@ -612948,6 +613025,7 @@
   "u": "https://www.pling.com/p/1110035/"
  },
  "https://www.pling.com/p/1110567": {
+  "err": "URLError [Errno 111] Connection refused",
   "ts": null
  },
  "https://www.pling.com/p/1111069": {
@@ -613001,6 +613079,7 @@
   "u": "https://www.pling.com/p/1112243/"
  },
  "https://www.pling.com/p/1112311": {
+  "err": "URLError [Errno 111] Connection refused",
   "ts": null
  },
  "https://www.pling.com/p/1112351": {
@@ -613051,6 +613130,7 @@
   "ts": null
  },
  "https://www.pling.com/p/1123155": {
+  "err": "URLError [Errno 111] Connection refused",
   "ts": null
  },
  "https://www.pling.com/p/1123156": {
@@ -613089,6 +613169,7 @@
   "ts": null
  },
  "https://www.pling.com/p/1123166": {
+  "err": "URLError [Errno 111] Connection refused",
   "ts": null
  },
  "https://www.pling.com/p/1123167": {
@@ -613132,6 +613213,7 @@
   "ts": null
  },
  "https://www.pling.com/p/1123179": {
+  "err": "URLError [Errno 111] Connection refused",
   "ts": null
  },
  "https://www.pling.com/p/1123180": {
@@ -613146,7 +613228,9 @@
   "u": "https://www.pling.com/p/1123182/"
  },
  "https://www.pling.com/p/1123183": {
-  "ts": null
+  "saved": 1797010987,
+  "sent": 1797006660,
+  "ts": "20261211163145"
  },
  "https://www.pling.com/p/1123184": {
   "job": "spn2-cda66f5789dcd9e164197595cd88fd6d0bdbb059",
@@ -613159,6 +613243,7 @@
   "ts": null
  },
  "https://www.pling.com/p/1123186": {
+  "err": "URLError [Errno 111] Connection refused",
   "ts": null
  },
  "https://www.pling.com/p/1123187": {
@@ -613171,10 +613256,14 @@
   "ts": null
  },
  "https://www.pling.com/p/1123190": {
+  "job": "spn2-c64b6a7945ef69f7706d9c7df8bb4b98d9c43016",
+  "sent": 1797011338,
   "ts": null
  },
  "https://www.pling.com/p/1123191": {
-  "ts": null
+  "saved": 1797010987,
+  "sent": 1797005403,
+  "ts": "20261211161007"
  },
  "https://www.pling.com/p/1123192": {
   "err": "URLError [Errno 111] Connection refused",
@@ -613370,6 +613459,7 @@
   "u": "https://www.pling.com/p/1123237/"
  },
  "https://www.pling.com/p/1123238": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-41a588c340ac83cb922fb3ff2e3891429361ac36",
   "sent": 1796916406,
   "ts": null
@@ -613379,6 +613469,7 @@
   "u": "https://www.pling.com/p/1123239/"
  },
  "https://www.pling.com/p/1123240": {
+  "err": "URLError [Errno 111] Connection refused",
   "ts": null
  },
  "https://www.pling.com/p/1123241": {
@@ -613394,6 +613485,7 @@
   "u": "https://www.pling.com/p/1123243/"
  },
  "https://www.pling.com/p/1123245": {
+  "err": "URLError [Errno 111] Connection refused",
   "ts": null
  },
  "https://www.pling.com/p/1123246": {
