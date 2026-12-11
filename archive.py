@@ -315,8 +315,13 @@ def merge(path):
 # about 20 s), and the block lasts about two minutes. Pace under that and adapt: slow down after a block, come back
 # down to the floor after a clean stretch. Authenticated accounts may make 7 captures a minute in total.
 # Two runners at 20 s or more each keep the total at 6 captures a minute or fewer.
-GAP_START, GAP_MIN, GAP_MAX = 20, 20, 90
+GAP_START, GAP_MIN, GAP_MAX = 20, 20, 300
 COOLDOWN = 150       # after a 429 or dropped connection: archive.org is throttling us
+# Runs on the first fix showed the block now trips on the very next submit, even 100 s later, while one 150 s
+# after a block goes through. So after a block the gap jumps to at least BLOCKED_GAP and only creeps back down
+# after a clean stretch: steady submits instead of every other one being dropped (and each drop risking a longer
+# block).
+BLOCKED_GAP = 160
 RESUBMIT_AFTER = 86400  # a submitted url isn't sent again for a day; check picks up its capture meanwhile
 POLL_EVERY = 25      # submits between status checks
 RANK = {"page": 0, "download": 1, "preview": 2}
@@ -345,7 +350,7 @@ def save_missing(limit, workers=1, match="", shards=1, shard=0):
     todo = todo[:limit]
     print(len(todo), "urls this run,", "authenticated" if auth else "anonymous", flush=True)
     sent = refused = throttled = 0
-    gap, streak, jobs, dead = GAP_START, 0, {}, {}
+    gap, streak, jobs, dead, since_poll = GAP_START, 0, {}, {}, 0
     for n, u in enumerate(todo, 1):
         host = host_of(u)
         if dead.get(host, 0) >= DEAD_HOST_AFTER:
@@ -362,6 +367,7 @@ def save_missing(limit, workers=1, match="", shards=1, shard=0):
             s.update(sent=int(time.time()), job=job)
             s.pop("err", None)
             jobs[job] = u
+            since_poll += 1
             sent += 1
         elif err:
             kind = record_error(s, err)
@@ -375,15 +381,16 @@ def save_missing(limit, workers=1, match="", shards=1, shard=0):
                         print("host no longer resolves, skipping it this run:", host, flush=True)
         print(job or err or "saved", u, flush=True)
         if is_transient(err):
-            gap, streak = min(GAP_MAX, gap + 5), 0
+            gap, streak = min(GAP_MAX, max(BLOCKED_GAP, gap * 1.25)), 0
             time.sleep(COOLDOWN)
         else:
             streak += 1
-            if streak >= 20:
-                gap, streak = max(GAP_MIN, gap - 5), 0
+            if streak >= 10:
+                gap, streak = max(GAP_MIN, gap * 0.9), 0
             time.sleep(gap)
-        if auth and len(jobs) >= POLL_EVERY:
-            jobs = poll_jobs(jobs, state, auth)
+        # poll once per POLL_EVERY new submits, not on every submit while old jobs are still pending
+        if auth and since_poll >= POLL_EVERY:
+            jobs, since_poll = poll_jobs(jobs, state, auth), 0
             time.sleep(gap)
         if n % 20 == 0:
             save(STATE, state)
