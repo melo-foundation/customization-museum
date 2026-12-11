@@ -22,6 +22,11 @@ permissions:
 
 jobs:
   save:
+    # two runners, so two IPs: archive.org paces submits per IP, and the account allows 7 captures a minute in total
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1]
     runs-on: ubuntu-latest
     timeout-minutes: 340
     steps:
@@ -31,14 +36,21 @@ jobs:
           KEYS: ${{ secrets.ARCHIVE_KEYS }}
       # lookups run in the archive-check workflow; this job only submits urls confirmed missing
       # stop before the job limit so progress still gets committed
-      - run: timeout 16000 python3 archive.py save ${{ inputs.limit || '2000' }} ${{ inputs.workers || '1' }} "$MATCH" || true
+      - run: timeout 16000 python3 archive.py save ${{ inputs.limit || '2000' }} ${{ inputs.workers || '1' }} "$MATCH" 2 ${{ matrix.shard }} || true
         env:
           MATCH: ${{ inputs.match }}
       - run: devtools/commit-archive.sh
-      # keep going until nothing is left to save; cron alone proved unreliable
-      - if: success()
-        run: |
-          left=$(python3 -c "import json,glob;s=json.load(open('data/archive_state.json'));import time;print(sum(1 for v in s.values() if not v.get('ts') and v.get('fails',0)<3 and time.time()-v.get('sent',0)>86400))")
+
+  # keep going until nothing is left to save; cron alone proved unreliable
+  next:
+    needs: save
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: |
+          left=$(python3 -c "import json,time;s=json.load(open('data/archive_state.json'));print(sum(1 for v in s.values() if not v.get('ts') and v.get('fails',0)<3 and time.time()-v.get('sent',0)>86400))")
           echo "$left urls still missing"
           if [ "$left" -gt 0 ]; then gh workflow run archive.yml -f limit="${{ inputs.limit || '2000' }}" -f workers="${{ inputs.workers || '1' }}"; fi
         env:
