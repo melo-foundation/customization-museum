@@ -34,6 +34,26 @@ def call(url, timeout=120):
     return urllib.request.urlopen(req, timeout=timeout)
 
 
+# CDX lookups: Internet Archive staff put the limit at about 60 a minute per IP, and ignoring 429s brings an
+# hour-long firewall block. Each lookup job keeps to CDX_GAP seconds between requests; archive-check runs 2 jobs,
+# so about 48 a minute in total.
+CDX_GAP = 2.5
+_last_cdx = [0.0]
+
+
+def cdx_call(q, timeout):
+    wait = _last_cdx[0] + CDX_GAP - time.time()
+    if wait > 0:
+        time.sleep(wait)
+    _last_cdx[0] = time.time()
+    try:
+        return call(q, timeout)
+    except urllib.error.HTTPError as e:
+        if e.code == 429:
+            time.sleep(60)
+        raise
+
+
 def snapshot_ts(url):
     m = re.search(r"/web/(\d{14})", url)
     return m.group(1) if m else None
@@ -71,7 +91,7 @@ def cdx_host(host):
         # a listing the CDX server can't produce in time rarely succeeds on retry: give up fast, check() falls back per url
         for attempt in range(3):
             try:
-                with call(q, 90) as r:
+                with cdx_call(q, 90) as r:
                     rows = json.load(r)
                 break
             except Exception:
@@ -97,7 +117,7 @@ def cdx_urls(urls):
         q = f"https://web.archive.org/cdx/search/cdx?url={urllib.parse.quote(u, safe='')}&output=json&fl=timestamp,original&filter=statuscode:[23]..&limit=1"
         for attempt in range(4):
             try:
-                with call(q, 60) as r:
+                with cdx_call(q, 60) as r:
                     rows = json.load(r) if r.length != 0 else []
                 break
             except json.JSONDecodeError:
@@ -109,7 +129,6 @@ def cdx_urls(urls):
             rows = []
         for ts, orig in rows[1:2]:
             found[norm(u)] = (ts, orig)
-        time.sleep(0.5)
     return found
 
 
@@ -223,11 +242,12 @@ def post(path, data, auth, timeout=20):
         return json.load(r)
 
 
-def spn2(url, auth):
+def spn2(url, auth, file=False):
     """Submit one url to authenticated Save Page Now without waiting for the capture. Returns (job id|None, error|None);
     poll_jobs reads the outcome later in the run, and the next check finds the capture."""
     try:
-        body = post("/save", {"url": url, "skip_first_archive": 1}, auth)
+        # direct files: a plain GET, the cheapest capture (no HEAD request, no headless browser)
+        body = post("/save", {"url": url, "skip_first_archive": 1, **({"force_get": 1} if file else {})}, auth)
         if body.get("job_id"):
             return body["job_id"], None
         # refusals come back as 200 with a message (unreachable host, blocked url, daily limit...)
@@ -292,9 +312,10 @@ def merge(path):
 
 
 # archive.org drops connections from an IP that submits faster than it allows (on GitHub runners: the 3rd submit within
-# about 20 s), and the block lasts about two minutes. Pace just under that and adapt: slow down after a block, speed
-# up a little after a clean stretch. Authenticated accounts may make 7 captures a minute in total.
-GAP_START, GAP_MIN, GAP_MAX = 20, 12, 90
+# about 20 s), and the block lasts about two minutes. Pace under that and adapt: slow down after a block, come back
+# down to the floor after a clean stretch. Authenticated accounts may make 7 captures a minute in total.
+# Two runners at 20 s or more each keep the total at 6 captures a minute or fewer.
+GAP_START, GAP_MIN, GAP_MAX = 20, 20, 90
 COOLDOWN = 150       # after a 429 or dropped connection: archive.org is throttling us
 RESUBMIT_AFTER = 86400  # a submitted url isn't sent again for a day; check picks up its capture meanwhile
 POLL_EVERY = 25      # submits between status checks
@@ -331,7 +352,7 @@ def save_missing(limit, workers=1, match="", shards=1, shard=0):
             continue
         s = state.setdefault(u, {"ts": None})
         if auth:
-            job, err = spn2(u, auth)
+            job, err = spn2(u, auth, kinds[u][0] in ("download", "preview"))
         else:
             ts, err = spn(u)
             job = None
@@ -359,7 +380,7 @@ def save_missing(limit, workers=1, match="", shards=1, shard=0):
         else:
             streak += 1
             if streak >= 20:
-                gap, streak = max(GAP_MIN, gap - 1), 0
+                gap, streak = max(GAP_MIN, gap - 5), 0
             time.sleep(gap)
         if auth and len(jobs) >= POLL_EVERY:
             jobs = poll_jobs(jobs, state, auth)
