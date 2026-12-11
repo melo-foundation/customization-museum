@@ -1,19 +1,20 @@
 """Resumable Wayback Machine archiver.
 
   python3 archive.py check [SHARDS SHARD BUDGET_S]  # record existing snapshots; parallel jobs each take one shard of the hosts
-  python3 archive.py save [N] [W] [S]  # Save Page Now for what is still missing: at most N urls, W parallel, only urls containing S
+  python3 archive.py save [N] [W] [S] [SHARDS SHARD]  # Save Page Now for what is still missing: at most N urls, only urls
+                                                    # containing S, only hosts in this shard (parallel jobs). W is unused
   python3 archive.py stats
 """
 import glob, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request, zlib
 from lib import ROOT, UA, load, pmap, save
 
 STATE = "archive_state.json"
-SPN_DELAY = 6  # seconds between anonymous saves
 TRANSIENT = ("http 429", "http 502", "http 503", "URLError", "TimeoutError")
 is_transient = lambda err: bool(err) and err.startswith(TRANSIENT)
 
 
-def all_urls():
+def all_urls(kinds=None):
+    """Every linked url outside archive.org. kinds: optional dict filled with url -> (kind, page url of the same entry)."""
     urls = {}
     for f in sorted(glob.glob("data/*.json")):
         if f.endswith(STATE):
@@ -23,12 +24,34 @@ def all_urls():
                 # files already hosted on archive.org (Wayback copies, archive.org items) need no snapshot
                 if e.get(k) and not host_of(e[k]).endswith("archive.org"):
                     urls[e[k]] = None
+                    if kinds is not None:
+                        kinds.setdefault(e[k], (k, e.get("page")))
     return list(urls)
 
 
 def call(url, timeout=120):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     return urllib.request.urlopen(req, timeout=timeout)
+
+
+# CDX lookups: Internet Archive staff put the limit at about 60 a minute per IP, and ignoring 429s brings an
+# hour-long firewall block. Each lookup job keeps to CDX_GAP seconds between requests; archive-check runs 2 jobs,
+# so about 48 a minute in total.
+CDX_GAP = 2.5
+_last_cdx = [0.0]
+
+
+def cdx_call(q, timeout):
+    wait = _last_cdx[0] + CDX_GAP - time.time()
+    if wait > 0:
+        time.sleep(wait)
+    _last_cdx[0] = time.time()
+    try:
+        return call(q, timeout)
+    except urllib.error.HTTPError as e:
+        if e.code == 429:
+            time.sleep(60)
+        raise
 
 
 def snapshot_ts(url):
@@ -68,7 +91,7 @@ def cdx_host(host):
         # a listing the CDX server can't produce in time rarely succeeds on retry: give up fast, check() falls back per url
         for attempt in range(3):
             try:
-                with call(q, 90) as r:
+                with cdx_call(q, 90) as r:
                     rows = json.load(r)
                 break
             except Exception:
@@ -94,7 +117,7 @@ def cdx_urls(urls):
         q = f"https://web.archive.org/cdx/search/cdx?url={urllib.parse.quote(u, safe='')}&output=json&fl=timestamp,original&filter=statuscode:[23]..&limit=1"
         for attempt in range(4):
             try:
-                with call(q, 60) as r:
+                with cdx_call(q, 60) as r:
                     rows = json.load(r) if r.length != 0 else []
                 break
             except json.JSONDecodeError:
@@ -106,7 +129,6 @@ def cdx_urls(urls):
             rows = []
         for ts, orig in rows[1:2]:
             found[norm(u)] = (ts, orig)
-        time.sleep(0.5)
     return found
 
 
@@ -122,12 +144,13 @@ def check(shards=1, shard=0, budget=float("inf")):
     start = time.time()
     state = load(STATE)
     mine = lambda u: zlib.crc32(host_of(u).encode()) % shards == shard
-    urls = [u for u in all_urls() if mine(u)]
+    kinds = {}
+    urls = [u for u in all_urls(kinds) if mine(u)]
     # urls never looked up come first; then missing urls that saw a failed save (a save that timed out
     # on our side sometimes finished on archive.org's side). Each host is saved as it completes, so a
     # run cut short by the step timeout still keeps what it found.
     new = [u for u in urls if u not in state]
-    retry = [u for u in urls if u in state and not state[u].get("ts") and (state[u].get("err") or state[u].get("sent"))]
+    retry = [u for u in urls if u in state and not state[u].get("ts") and (state[u].get("err") or state[u].get("sent") or preview_due(u, kinds, state))]
     print(len(new), "new urls,", len(retry), "to recheck", flush=True)
     for todo in (new, retry):
         hosts = {}
@@ -153,9 +176,13 @@ def check(shards=1, shard=0, budget=float("inf")):
                 for u in part:
                     if norm(u) in got:
                         ts, orig = got[norm(u)]
-                        state[u] = {"ts": ts, **({"u": orig} if orig != u else {})}
+                        # keep when we sent it ourselves: previews of pages we saved get rechecked (preview_due)
+                        mine_at = (state.get(u) or {}).get("saved") or (state.get(u) or {}).get("sent")
+                        state[u] = {"ts": ts, **({"u": orig} if orig != u else {}), **({"saved": mine_at} if mine_at else {})}
                     else:
                         state.setdefault(u, {"ts": None})
+                        if preview_due(u, kinds, state):
+                            state[u]["pagechecked"] = 1
                 save(STATE, state)
             print(host, len(us), "urls,", sum(1 for u in us if state.get(u, {}).get("ts")), "captured", flush=True)
     stats()
@@ -166,13 +193,61 @@ def keys():
     return open(p).read().strip() if os.path.exists(p) else None
 
 
-def spn2(url, auth):
-    """Submit one url to authenticated Save Page Now without waiting for the capture (status polling counts
-    against the same rate limit). Returns (job id|None, error|None); the next run's check finds the capture."""
+def preview_due(u, kinds, state):
+    """A preview still missing whose page we saved, not rechecked since: Save Page Now captures the images a page
+    shows along with it, so the preview often needs no submit of its own."""
+    kind, page = kinds.get(u, (None, None))
+    if kind != "preview" or not page or not (state.get(page) or {}).get("ts") or not state[page].get("saved"):
+        return False
+    return not state[u].get("pagechecked")
+
+
+# Save Page Now refusals (status_ext), from its API docs. Gone for good: stop sending the url.
+PERMANENT = ("error:invalid-host-resolution", "error:not-found", "error:blocked-url", "error:invalid-url-syntax",
+             "error:no-access", "error:unauthorized", "error:filesize-limit", "error:url-crawler-trap",
+             "error:method-not-allowed", "error:too-many-redirects", "error:ftp-access-denied")
+# Ours or archive.org's limits, or a busy moment: try again later without counting a failure.
+BUSY = ("error:user-session-limit", "error:too-many-requests", "error:too-many-daily-captures", "error:service-unavailable",
+        "error:no-browsers-available", "error:overloaded", "error:celery", "error:bandwidth-limit-exceeded",
+        "error:cannot-fetch", "error:soft-time-limit-exceeded", "error:proxy-error", "error:internal-server-error",
+        "error:gateway-timeout", "error:bad-gateway", "error:read-timeout", "error:browsing-timeout")
+# A host whose name no longer resolves: after this many in one run, the rest of its urls wait for the next run.
+DEAD_HOST_AFTER = 5
+
+
+def outcome(status_ext):
+    s = status_ext or ""
+    if s.startswith(PERMANENT):
+        return "permanent"
+    if s.startswith(BUSY):
+        return "busy"
+    return "failed"
+
+
+def record_error(s, err):
+    """Note a refusal or failed capture on a state entry. Returns 'permanent', 'busy' or 'failed'."""
+    s["err"] = err
+    kind = "busy" if is_transient(err) else outcome(err.removeprefix("refused ").removeprefix("failed "))
+    if kind == "permanent":
+        s["fails"] = 3
+    elif kind == "failed":
+        s["fails"] = s.get("fails", 0) + 1
+    return kind
+
+
+def post(path, data, auth, timeout=20):
     h = {"User-Agent": UA, "Accept": "application/json", "Authorization": "LOW " + auth}
+    req = urllib.request.Request("https://web.archive.org" + path, urllib.parse.urlencode(data).encode(), h)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.load(r)
+
+
+def spn2(url, auth, file=False):
+    """Submit one url to authenticated Save Page Now without waiting for the capture. Returns (job id|None, error|None);
+    poll_jobs reads the outcome later in the run, and the next check finds the capture."""
     try:
-        req = urllib.request.Request("https://web.archive.org/save", urllib.parse.urlencode({"url": url, "skip_first_archive": 1}).encode(), h)
-        body = json.load(urllib.request.urlopen(req, timeout=30))
+        # direct files: a plain GET, the cheapest capture (no HEAD request, no headless browser)
+        body = post("/save", {"url": url, "skip_first_archive": 1, **({"force_get": 1} if file else {})}, auth)
         if body.get("job_id"):
             return body["job_id"], None
         # refusals come back as 200 with a message (unreachable host, blocked url, daily limit...)
@@ -183,6 +258,40 @@ def spn2(url, auth):
         return None, f"URLError {e.reason}"
     except Exception as e:
         return None, f"{type(e).__name__} {e}"[:120]
+
+
+def poll_jobs(jobs, state, auth):
+    """Read what became of submitted captures, in one request for many jobs (archive.org keeps them about an hour).
+    Without this a capture that failed on archive.org's side (a dead host, a 404) looks like a pending one and is
+    sent again every day for ever. Returns the jobs still pending."""
+    if not jobs:
+        return {}
+    try:
+        body = post("/save/status", {"job_ids": ",".join(jobs)}, auth, timeout=60)
+    except Exception as e:
+        print("status check failed:", type(e).__name__, e, flush=True)
+        return jobs
+    rows = body if isinstance(body, list) else [body]
+    left = dict(jobs)
+    done = ok = gone = 0
+    for r in rows:
+        job = r.get("job_id")
+        u = left.get(job)
+        if not u or r.get("status") == "pending":
+            continue
+        del left[job]
+        done += 1
+        s = state.setdefault(u, {"ts": None})
+        if r.get("status") == "success" and r.get("timestamp"):
+            s.update(ts=r["timestamp"], saved=int(time.time()))
+            for k in ("err", "fails", "job"):
+                s.pop(k, None)
+            ok += 1
+        elif r.get("status") == "error":
+            if record_error(s, "failed " + str(r.get("status_ext") or "error:other")) == "permanent":
+                gone += 1
+    print(f"-- status of {len(jobs)} jobs: {ok} saved, {done - ok} failed ({gone} gone for good), {len(left)} pending", flush=True)
+    return left
 
 
 def merge(path):
@@ -197,35 +306,53 @@ def merge(path):
             for k, v in s.items():
                 if k in ("sent", "fails"):
                     ours[k] = max(ours.get(k, 0), v)
-                elif ours.get(k) is None:
+                elif k == "pagechecked" or ours.get(k) is None:
                     ours[k] = v
     save(STATE, state)
 
 
-SUBMIT_GAP = 6        # seconds between submits
-COOLDOWN = 120       # after a 429 or dropped connection: archive.org is throttling us
+# archive.org drops connections from an IP that submits faster than it allows (on GitHub runners: the 3rd submit within
+# about 20 s), and the block lasts about two minutes. Pace under that and adapt: slow down after a block, come back
+# down to the floor after a clean stretch. Authenticated accounts may make 7 captures a minute in total.
+# Two runners at 20 s or more each keep the total at 6 captures a minute or fewer.
+GAP_START, GAP_MIN, GAP_MAX = 20, 20, 90
+COOLDOWN = 150       # after a 429 or dropped connection: archive.org is throttling us
 RESUBMIT_AFTER = 86400  # a submitted url isn't sent again for a day; check picks up its capture meanwhile
+POLL_EVERY = 25      # submits between status checks
+RANK = {"page": 0, "download": 1, "preview": 2}
 
 
-def save_missing(limit, workers=1, match=""):
+def save_missing(limit, workers=1, match="", shards=1, shard=0):
     state = load(STATE)
     auth = keys()
     now = time.time()
-    # only urls a lookup has confirmed missing (in state, no snapshot): unchecked ones may already be archived
-    want = [u for u in all_urls() if u in state and state[u].get("ts") is None and state.get(u, {}).get("fails", 0) < 3 and match in u
-            and now - state.get(u, {}).get("sent", 0) > RESUBMIT_AFTER]
-    # one host at a time, in turn, untried urls before ones that already failed: a slow or throttled host
-    # can't hold the whole queue
+    kinds = {}
+    mine = lambda u: zlib.crc32(host_of(u).encode()) % shards == shard
+    # only urls a lookup has confirmed missing (in state, no snapshot): unchecked ones may already be archived.
+    # A preview whose page is not saved yet waits: saving the page usually saves the image with it.
+    want = [u for u in all_urls(kinds) if u in state and state[u].get("ts") is None and state[u].get("fails", 0) < 3 and match in u
+            and now - state[u].get("sent", 0) > RESUBMIT_AFTER and mine(u)
+            and not (kinds[u][0] == "preview" and kinds[u][1] in state and not state[kinds[u][1]].get("ts"))]
+    # pages first, then downloads, then previews; one host at a time, in turn, untried urls before ones that already
+    # failed: a slow or throttled host can't hold the whole queue
     queues = {}
-    for u in sorted(want, key=lambda u: (bool(state.get(u, {}).get("err")), state.get(u, {}).get("fails", 0))):
-        queues.setdefault(host_of(u), []).append(u)
-    todo = [q[i] for i in range(max(map(len, queues.values()), default=0)) for q in queues.values() if i < len(q)][:limit]
+    for u in sorted(want, key=lambda u: (RANK.get(kinds[u][0], 1), bool(state[u].get("err")), state[u].get("fails", 0))):
+        queues.setdefault((RANK.get(kinds[u][0], 1), host_of(u)), []).append(u)
+    todo = []
+    for rank in sorted({r for r, _ in queues}):
+        qs = [q for (r, _), q in queues.items() if r == rank]
+        todo += [q[i] for i in range(max(map(len, qs))) for q in qs if i < len(q)]
+    todo = todo[:limit]
     print(len(todo), "urls this run,", "authenticated" if auth else "anonymous", flush=True)
     sent = refused = throttled = 0
+    gap, streak, jobs, dead = GAP_START, 0, {}, {}
     for n, u in enumerate(todo, 1):
+        host = host_of(u)
+        if dead.get(host, 0) >= DEAD_HOST_AFTER:
+            continue
         s = state.setdefault(u, {"ts": None})
         if auth:
-            job, err = spn2(u, auth)
+            job, err = spn2(u, auth, kinds[u][0] in ("download", "preview"))
         else:
             ts, err = spn(u)
             job = None
@@ -234,19 +361,36 @@ def save_missing(limit, workers=1, match=""):
         if job:
             s.update(sent=int(time.time()), job=job)
             s.pop("err", None)
+            jobs[job] = u
             sent += 1
         elif err:
-            s["err"] = err
-            if is_transient(err):
+            kind = record_error(s, err)
+            if kind == "busy":
                 throttled += 1
             else:
-                s["fails"] = s.get("fails", 0) + 1
                 refused += 1
+                if "invalid-host-resolution" in err:
+                    dead[host] = dead.get(host, 0) + 1
+                    if dead[host] == DEAD_HOST_AFTER:
+                        print("host no longer resolves, skipping it this run:", host, flush=True)
         print(job or err or "saved", u, flush=True)
+        if is_transient(err):
+            gap, streak = min(GAP_MAX, gap + 5), 0
+            time.sleep(COOLDOWN)
+        else:
+            streak += 1
+            if streak >= 20:
+                gap, streak = max(GAP_MIN, gap - 5), 0
+            time.sleep(gap)
+        if auth and len(jobs) >= POLL_EVERY:
+            jobs = poll_jobs(jobs, state, auth)
+            time.sleep(gap)
         if n % 20 == 0:
             save(STATE, state)
-            print(f"-- {n}/{len(todo)}: {sent} submitted, {refused} refused, {throttled} throttled", flush=True)
-        time.sleep(COOLDOWN if is_transient(err) else SUBMIT_GAP if auth else SPN_DELAY)
+            print(f"-- {n}/{len(todo)}: {sent} submitted, {refused} refused, {throttled} throttled, gap {gap:.0f}s", flush=True)
+    if auth and jobs:
+        time.sleep(120)  # let the last captures finish
+        poll_jobs(jobs, state, auth)
     save(STATE, state)
     print(f"done: {sent} submitted, {refused} refused, {throttled} throttled", flush=True)
 
@@ -259,4 +403,4 @@ def stats():
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "stats"
-    {"check": lambda: check(*(int(a) for a in sys.argv[2:4]), *(float(a) for a in sys.argv[4:5])), "save": lambda: save_missing(int(sys.argv[2]) if len(sys.argv) > 2 else 10**9, int(sys.argv[3]) if len(sys.argv) > 3 else 4, sys.argv[4] if len(sys.argv) > 4 else ""), "stats": stats, "merge": lambda: merge(sys.argv[2])}[cmd]()
+    {"check": lambda: check(*(int(a) for a in sys.argv[2:4]), *(float(a) for a in sys.argv[4:5])), "save": lambda: save_missing(int(sys.argv[2]) if len(sys.argv) > 2 else 10**9, int(sys.argv[3]) if len(sys.argv) > 3 else 4, sys.argv[4] if len(sys.argv) > 4 else "", *(int(a) for a in sys.argv[5:7])), "stats": stats, "merge": lambda: merge(sys.argv[2])}[cmd]()
