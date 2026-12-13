@@ -47963,7 +47963,7 @@
  },
  "http://my.opera.com/community/customize/skins/skin.pl?id=3221": {
   "job": "spn2-532416104f61e2f3cd35e4aaad730626ef5b4bfb",
-  "sent": 1797080379,
+  "sent": 1797182218,
   "ts": null
  },
  "http://my.opera.com/community/customize/skins/skin.pl?id=323": {
@@ -119444,7 +119444,7 @@
  "http://www.gadudodatki.pl/awatary/show/id/37646": {
   "err": "failed error:internal-server-error",
   "job": "spn2-01f43a98280bca52ecd5059a62cb6d46c47e6853",
-  "sent": 1797084080,
+  "sent": 1797180165,
   "ts": null
  },
  "http://www.gadudodatki.pl/awatary/show/id/37670": {
@@ -119772,7 +119772,7 @@
  "http://www.gadudodatki.pl/awatary/show/id/38374": {
   "err": "failed error:internal-server-error",
   "job": "spn2-30f515813e73805a85389028597df2854e7b5899",
-  "sent": 1797084410,
+  "sent": 1797180496,
   "ts": null
  },
  "http://www.gadudodatki.pl/awatary/show/id/38383": {
@@ -143633,7 +143633,7 @@
  },
  "http://www.gadudodatki.pl/dodatki/pobierzDodatek/id/37430/kategoria/awatary": {
   "job": "spn2-1ff8822aa9f7516d312fafbed80df859b5e67afe",
-  "sent": 1797080214,
+  "sent": 1797182065,
   "ts": null
  },
  "http://www.gadudodatki.pl/dodatki/pobierzDodatek/id/37452/kategoria/dzwonki": {
@@ -152215,7 +152215,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/22894": {
   "err": "failed error:internal-server-error",
   "job": "spn2-e169ae4d83cfefc914acc288c9e4574e242bf8d0",
-  "sent": 1797084741,
+  "sent": 1797180822,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/22896": {
@@ -152743,7 +152743,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/23282": {
   "err": "failed error:internal-server-error",
   "job": "spn2-c596e7596d0067e171e6b214bb27767e8ea93d4a",
-  "sent": 1797085073,
+  "sent": 1797181150,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/23286": {
@@ -153193,7 +153193,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/23512": {
   "err": "failed error:internal-server-error",
   "job": "spn2-6024938419d8367ec084ff713dd649b62619d698",
-  "sent": 1797085223,
+  "sent": 1797181312,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/23514": {
@@ -153245,7 +153245,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/23548": {
   "err": "failed error:internal-server-error",
   "job": "spn2-eefbe321cf8e00a2b122f66eb72d985ab929a8dd",
-  "sent": 1797085527,
+  "sent": 1797181475,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/23550": {
@@ -153419,7 +153419,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/23660": {
   "err": "failed error:internal-server-error",
   "job": "spn2-40127ea692b6abd61955daa573f3729e2bbb04e0",
-  "sent": 1797085713,
+  "sent": 1797181621,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/23666": {
@@ -153579,7 +153579,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/23798": {
   "err": "failed error:internal-server-error",
   "job": "spn2-21cc6fdcb06656af3838efc8cea5cddad5a8a6de",
-  "sent": 1797086054,
+  "sent": 1797181769,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/23800": {
@@ -167115,7 +167115,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/33526": {
   "err": "failed error:internal-server-error",
   "job": "spn2-6ff1d5cffa2294f589bbe580827271e762f5f620",
-  "sent": 1797045475,
+  "sent": 1797181918,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/33528": {
@@ -203316,6 +203316,8 @@
   "ts": null
  },
  "http://www.msgplus.net/scripts/?act=view&id=234": {
+  "err": "refused error:invalid-host-resolution",
+  "fails": 3,
   "ts": null
  },
  "http://www.msgplus.net/scripts/?act=view&id=236": {
@@ -203323,9 +203325,13 @@
   "u": "http://msgplus.net/scripts/?act=view&id=236"
  },
  "http://www.msgplus.net/scripts/?act=view&id=237": {
+  "err": "refused error:invalid-host-resolution",
+  "fails": 3,
   "ts": null
  },
  "http://www.msgplus.net/scripts/?act=view&id=238": {
+  "err": "refused error:invalid-host-resolution",
+  "fails": 3,
   "ts": null
  },
  "http://www.msgplus.net/scripts/?act=view&id=24": {
@@ -203334,9 +203340,13 @@
   "ts": null
  },
  "http://www.msgplus.net/scripts/?act=view&id=240": {
+  "err": "refused error:invalid-host-resolution",
+  "fails": 3,
   "ts": null
  },
  "http://www.msgplus.net/scripts/?act=view&id=241": {
+  "err": "refused error:invalid-host-resolution",
+  "fails": 3,
   "ts": null
  },
  "http://www.msgplus.net/scripts/?act=view&id=242": {
