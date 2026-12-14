@@ -7,8 +7,9 @@
   python3 ccscan.py --test              -> check the url matcher on sample urls (no network)
 
 Common Crawl answers 503 "slow down" (and later 403) when too many requests come from one place. The first
-scans (Nov 2026) ended at the first such answer, after about 2% of each crawl's index. Now each index file is
-retried with growing waits, and a run that keeps failing stops early and leaves the rest to a rerun
+scans (Nov 2026) read each index file with many small range requests and ended at the first such answer,
+after about 2% of each crawl's index. Now each index file is fetched whole in one request (retried with
+growing waits) and queried locally, and a run that keeps failing stops early and leaves the rest to a rerun
 (the workflow's resume_run input).
 
 The index files of a crawl are sorted by reversed host name, so the first files only cover a few
@@ -79,6 +80,7 @@ TAIL = re.compile(PREFILTER)
 KW_SET = set(KW_EXTS)
 DRUPAL = re.compile(r"/sites/|/core/themes/|/([^/]+)/\1\.theme$")  # Drupal keeps <name>/<name>.theme
 BASE = "https://data.commoncrawl.org/"
+UA = "customization-museum ccscan (+https://github.com/melo-foundation/customization-museum)"
 
 
 def classify(path):
@@ -109,6 +111,25 @@ def get(url, tries=8):
             time.sleep(wait)
 
 
+def download(url, dest):
+    """Fetch a whole index file with one request; many small range reads is what Common Crawl slows down."""
+    for a in range(8):
+        try:
+            t = time.time()
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=300) as r, open(dest, "wb") as o:
+                n = 0
+                while chunk := r.read(1 << 20):
+                    o.write(chunk)
+                    n += len(chunk)
+            return n, time.time() - t
+        except Exception as e:
+            wait = min(900, 30 * 2 ** a) + random.uniform(0, 30)
+            print(f"  {url.rsplit('/', 1)[1]}: {str(e)[:160]}; retry in {wait:.0f}s", flush=True)
+            time.sleep(wait)
+    return None, None
+
+
 def scan(crawl, limit, stride=1):
     import duckdb
 
@@ -116,32 +137,19 @@ def scan(crawl, limit, stride=1):
     files = [BASE + p for p in gzip.decompress(listing).decode().split() if "/subset=warc/" in p]
     files = files[::stride]
     files = files[:limit] if limit else files
-    done_path, failed_path = f"ccscan-{crawl}.done", f"ccscan-{crawl}.failed"
+    done_path = f"ccscan-{crawl}.done"
     done = set(open(done_path).read().split()) if os.path.exists(done_path) else set()
     todo = [f for f in files if f.rsplit("/", 1)[1] not in done]
     print(crawl, len(files), "index files,", len(files) - len(todo), "already done,", len(todo), "to scan", flush=True)
 
     con = duckdb.connect()
-    # Few threads: many parallel range requests from one runner is what gets it slowed down and then blocked.
-    con.sql("INSTALL httpfs; LOAD httpfs; SET threads=2; SET http_retries=10; SET http_retry_wait_ms=5000; SET http_retry_backoff=2;")
     out, donef, failedf = (open(f"ccscan-{crawl}.{x}", "a") for x in ("tsv", "done", "failed"))
+    tmp = f"ccscan-{crawl}.parquet.part"
     hits = scanned = failed = streak = 0
     for i, f in enumerate(todo):
         name = f.rsplit("/", 1)[1]
-        rows = None
-        for a in range(6):
-            try:
-                rows = con.execute(
-                    # url is rebuilt from its parts: the full url column is as big as url_path and doubles the download
-                    "SELECT url_path, url_host_name, url_protocol, url_port, url_query, fetch_status, content_mime_detected "
-                    "FROM read_parquet(?) WHERE regexp_matches(lower(url_path), ?)", [f, PREFILTER]
-                ).fetchall()
-                break
-            except Exception as e:
-                wait = min(900, 60 * 2 ** a) + random.uniform(0, 30)
-                print(f"  {name}: {str(e).splitlines()[0][:200]}; retry in {wait:.0f}s", flush=True)
-                time.sleep(wait)
-        if rows is None:
+        size, secs = download(f, tmp)
+        if size is None:
             failed += 1
             streak += 1
             failedf.write(name + "\n")
@@ -151,6 +159,12 @@ def scan(crawl, limit, stride=1):
                 break
             continue
         streak = 0
+        # url is rebuilt from its parts (cheaper than reading the full url column)
+        rows = con.execute(
+            "SELECT url_path, url_host_name, url_protocol, url_port, url_query, fetch_status, content_mime_detected "
+            "FROM read_parquet(?) WHERE regexp_matches(lower(url_path), ?)", [tmp, PREFILTER]
+        ).fetchall()
+        os.remove(tmp)
         for path, host, proto, port, query, status, mime in rows:
             ext = classify(path or "")
             if ext:
@@ -161,8 +175,8 @@ def scan(crawl, limit, stride=1):
         donef.write(name + "\n")
         donef.flush()
         scanned += 1
-        print(f"{i + 1}/{len(todo)} files, {hits} hits", flush=True)
-        time.sleep(2)
+        print(f"{i + 1}/{len(todo)} files, {hits} hits ({size / 1e6:.0f} MB in {secs:.0f}s)", flush=True)
+        time.sleep(3)
     total_done = len(files) - len(todo) + scanned
     print(f"RESULT {crawl}: {total_done}/{len(files)} index files done, {failed} failed this run, "
           f"{hits} hits this run", flush=True)
