@@ -78,6 +78,8 @@ ALL = EXTS + KW_EXTS
 PREFILTER = r"\.(" + "|".join(re.escape(e) for e in sorted(ALL, key=len, reverse=True)) + r")$"
 TAIL = re.compile(PREFILTER)
 KW_SET = set(KW_EXTS)
+# Android package names such as /app/com.example.clock.widget (app stores like appbrain.com)
+PACKAGE = re.compile(r"/(com|org|net|de|ru|jp|cn|uk|fr|it|br|es|kr|in|io|me|co|info|mobi|nl|pl|tw|vn|us|ch|at)\.[a-z0-9_-]+\.[a-z0-9_.-]+$")
 DRUPAL = re.compile(r"/sites/|/core/themes/|/([^/]+)/\1\.theme$")  # Drupal keeps <name>/<name>.theme
 BASE = "https://data.commoncrawl.org/"
 UA = "customization-museum ccscan (+https://github.com/melo-foundation/customization-museum)"
@@ -90,6 +92,8 @@ def classify(path):
     if not m:
         return None
     ext = m.group(1)
+    if PACKAGE.search(p):
+        return None
     if ext in KW_SET:
         if DENY.search(p) or (ext == "theme" and DRUPAL.search(p)):
             return None
@@ -214,6 +218,9 @@ SAMPLES = {
     "/ps3/themes/Halo.p3t": "p3t",
     "/files/presets/Geiss - Spiral.milk": "milk",
     "/page.html": None,
+    "/app/digital-clock/com.maize.digitalclock.widget": None,
+    "/app/go-launcher-theme/com.gau.go.launcherex.theme": None,
+    "/files/Luna.Royale.theme": "theme",
     "/files/foo_ui_columns.fb2k-component": "fb2k-component",
 }
 

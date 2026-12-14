@@ -9,7 +9,8 @@ and prints summary.md.
 """
 import collections, glob, gzip, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ccscan import FIRST_EXTS  # noqa: E402
+from ccscan import FIRST_EXTS, classify  # noqa: E402
+from urllib.parse import urlsplit  # noqa: E402
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
@@ -56,6 +57,9 @@ def main(scan_dir, out_dir):
             if len(parts) != 5:
                 continue
             ext, host, url, status, mime = parts
+            ext = classify(urlsplit(url).path)  # same rules for results from older runs
+            if not ext:
+                continue
             u = urls.get(url)
             if u is None:
                 urls[url] = [ext, bare(host), status, mime, {crawl}]
