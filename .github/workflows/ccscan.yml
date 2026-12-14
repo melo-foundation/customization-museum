@@ -1,17 +1,31 @@
 name: ccscan
 
+# Finds skin and theme file urls in Common Crawl's url index (ccscan.py), then merges them and ranks hosts the
+# museum doesn't take files from yet (ccreport.py). Results: the ccscan-report artifact, and on main in
+# candidates/ccscan/. Nothing here submits to the Wayback Machine.
+
 on:
   workflow_dispatch:
     inputs:
       crawls:
-        description: Common Crawl ids, space separated (e.g. CC-MAIN-2013-20 CC-MAIN-2014-10)
+        description: Common Crawl ids, space separated (e.g. CC-MAIN-2013-20 CC-MAIN-2014-10), or "all"
         required: true
       max_files:
         description: Index files per crawl (0 = all)
         default: "0"
+      resume_run:
+        description: Earlier ccscan run id to resume from (skips index files it finished)
+        default: ""
+      parallel:
+        description: Crawls scanned at once (Common Crawl slows down and then blocks busy clients)
+        default: "4"
+      commit:
+        description: Commit the report to candidates/ccscan/ on main
+        default: "true"
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   plan:
@@ -20,13 +34,19 @@ jobs:
       crawls: ${{ steps.c.outputs.crawls }}
     steps:
       - id: c
-        run: echo "crawls=$(printf '%s\n' $CRAWLS | grep -E '^CC-MAIN-[0-9]{4}-[0-9]{2}$' | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+        run: |
+          if [ "$CRAWLS" = all ]; then
+            for a in 1 2 3 4 5; do curl -fsS --retry 3 https://index.commoncrawl.org/collinfo.json -o collinfo.json && break; sleep 30; done
+            CRAWLS=$(jq -r '.[].id' collinfo.json | sort)
+          fi
+          echo "crawls=$(printf '%s\n' $CRAWLS | grep -E '^CC-MAIN-[0-9]{4}-[0-9]{2}$' | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
         env:
           CRAWLS: ${{ inputs.crawls }}
   scan:
     needs: plan
     strategy:
       fail-fast: false
+      max-parallel: ${{ fromJson(inputs.parallel) }}
       matrix:
         crawl: ${{ fromJson(needs.plan.outputs.crawls) }}
     runs-on: ubuntu-latest
@@ -34,12 +54,53 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q duckdb
+      - run: python3 ccscan.py --test
+      - uses: actions/download-artifact@v4
+        if: ${{ inputs.resume_run != '' }}
+        continue-on-error: true
+        with: {name: "ccscan-${{ matrix.crawl }}", run-id: "${{ inputs.resume_run }}", github-token: "${{ github.token }}", path: prev}
+      - run: cp prev/ccscan-*.tsv prev/ccscan-*.done . 2>/dev/null || true
       - run: timeout 19500 python3 ccscan.py "$CRAWL" "$MAX" || true
         env:
           CRAWL: ${{ matrix.crawl }}
           MAX: ${{ inputs.max_files }}
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: ccscan-${{ matrix.crawl }}
-          path: ccscan-*.tsv
+          path: |
+            ccscan-*.tsv
+            ccscan-*.done
+            ccscan-*.failed
+          if-no-files-found: ignore
           retention-days: 30
+  report:
+    needs: scan
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: "ccscan-CC-*", path: scans}
+      - run: python3 ccreport.py scans report
+      - uses: actions/upload-artifact@v4
+        with: {name: ccscan-report, path: report, retention-days: 90}
+      - if: ${{ inputs.commit == 'true' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ "$(stat -c %s report/urls.tsv.gz)" -lt 50000000 ] || rm report/urls.tsv.gz
+          for attempt in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            mkdir -p candidates/ccscan && cp report/* candidates/ccscan/
+            git add candidates/ccscan
+            git diff --cached --quiet && exit 0
+            git commit -q -m "ccscan report: $CRAWLS" && git push -q origin HEAD:main && exit 0
+            sleep $((attempt * 10))
+          done
+          exit 1
+        env:
+          CRAWLS: ${{ inputs.crawls }}
