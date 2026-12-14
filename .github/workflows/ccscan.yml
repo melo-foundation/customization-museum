@@ -13,6 +13,9 @@ on:
       max_files:
         description: Index files per crawl (0 = all)
         default: "0"
+      stride:
+        description: Scan every Nth index file of each crawl (1 = all; 10 = a quick even sample)
+        default: "1"
       resume_run:
         description: Earlier ccscan run id to resume from (skips index files it finished)
         default: ""
@@ -60,10 +63,11 @@ jobs:
         continue-on-error: true
         with: {name: "ccscan-${{ matrix.crawl }}", run-id: "${{ inputs.resume_run }}", github-token: "${{ github.token }}", path: prev}
       - run: cp prev/ccscan-*.tsv prev/ccscan-*.done . 2>/dev/null || true
-      - run: timeout 19500 python3 ccscan.py "$CRAWL" "$MAX" || true
+      - run: timeout 19500 python3 ccscan.py "$CRAWL" "$MAX" "$STRIDE" || true
         env:
           CRAWL: ${{ matrix.crawl }}
           MAX: ${{ inputs.max_files }}
+          STRIDE: ${{ inputs.stride }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

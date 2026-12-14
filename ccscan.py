@@ -1,6 +1,7 @@
 """Find URLs of customization files (skins, themes, icon and cursor packs) in Common Crawl's URL index.
 
-  python3 ccscan.py CRAWL [MAX_FILES]   -> ccscan-<CRAWL>.tsv     (ext, host, url, status, mime)
+  python3 ccscan.py CRAWL [MAX_FILES] [STRIDE]
+                                        -> ccscan-<CRAWL>.tsv     (ext, host, url, status, mime)
                                            ccscan-<CRAWL>.done    (index files finished; a rerun skips them)
                                            ccscan-<CRAWL>.failed  (index files given up on in this run)
   python3 ccscan.py --test              -> check the url matcher on sample urls (no network)
@@ -9,6 +10,10 @@ Common Crawl answers 503 "slow down" (and later 403) when too many requests come
 scans (Nov 2026) ended at the first such answer, after about 2% of each crawl's index. Now each index file is
 retried with growing waits, and a run that keeps failing stops early and leaves the rest to a rerun
 (the workflow's resume_run input).
+
+The index files of a crawl are sorted by reversed host name, so the first files only cover a few
+top-level domains. STRIDE N scans every Nth file across the whole crawl: a quick, even sample of hosts.
+A later run with a smaller stride and resume_run fills in the rest.
 """
 import gzip, os, random, re, sys, time, urllib.request
 
@@ -104,11 +109,12 @@ def get(url, tries=8):
             time.sleep(wait)
 
 
-def scan(crawl, limit):
+def scan(crawl, limit, stride=1):
     import duckdb
 
     listing = get(f"{BASE}crawl-data/{crawl}/cc-index-table.paths.gz")
     files = [BASE + p for p in gzip.decompress(listing).decode().split() if "/subset=warc/" in p]
+    files = files[::stride]
     files = files[:limit] if limit else files
     done_path, failed_path = f"ccscan-{crawl}.done", f"ccscan-{crawl}.failed"
     done = set(open(done_path).read().split()) if os.path.exists(done_path) else set()
@@ -126,7 +132,8 @@ def scan(crawl, limit):
         for a in range(6):
             try:
                 rows = con.execute(
-                    "SELECT url_path, url_host_name, url, fetch_status, content_mime_detected "
+                    # url is rebuilt from its parts: the full url column is as big as url_path and doubles the download
+                    "SELECT url_path, url_host_name, url_protocol, url_port, url_query, fetch_status, content_mime_detected "
                     "FROM read_parquet(?) WHERE regexp_matches(lower(url_path), ?)", [f, PREFILTER]
                 ).fetchall()
                 break
@@ -144,9 +151,10 @@ def scan(crawl, limit):
                 break
             continue
         streak = 0
-        for path, host, url, status, mime in rows:
+        for path, host, proto, port, query, status, mime in rows:
             ext = classify(path or "")
             if ext:
+                url = f"{proto or 'http'}://{host}{':' + str(port) if port else ''}{path}{'?' + query if query else ''}"
                 out.write("\t".join(str(x) for x in (ext, host, url, status, mime)) + "\n")
                 hits += 1
         out.flush()
@@ -207,4 +215,5 @@ def test():
 if __name__ == "__main__":
     if sys.argv[1:] == ["--test"]:
         test()
-    scan(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2] else 0)
+    arg = lambda i: int(sys.argv[i]) if len(sys.argv) > i and sys.argv[i] else 0
+    scan(sys.argv[1], arg(2), arg(3) or 1)
