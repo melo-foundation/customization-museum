@@ -49698,6 +49698,7 @@
   "ts": null
  },
  "http://my.opera.com/community/customize/skins/skin.pl?id=7649": {
+  "err": "URLError [Errno 111] Connection refused",
   "ts": null
  },
  "http://my.opera.com/community/customize/skins/skin.pl?id=765": {
@@ -49705,15 +49706,23 @@
   "u": "http://my.opera.com:80/community/customize/skins/skin.pl?id=765"
  },
  "http://my.opera.com/community/customize/skins/skin.pl?id=7675": {
-  "ts": null
+  "saved": 1797256588,
+  "sent": 1797255933,
+  "ts": "20261214102547"
  },
  "http://my.opera.com/community/customize/skins/skin.pl?id=7678": {
-  "ts": null
+  "saved": 1797256588,
+  "sent": 1797256427,
+  "ts": "20261214102743"
  },
  "http://my.opera.com/community/customize/skins/skin.pl?id=7680": {
+  "job": "spn2-93d17c92d21b464856e12fd6470e4be23d0aee2e",
+  "sent": 1797257085,
   "ts": null
  },
  "http://my.opera.com/community/customize/skins/skin.pl?id=7686": {
+  "job": "spn2-d733d38e9643d3858b55c58c5c7ee055ba51c89e",
+  "sent": 1797257549,
   "ts": null
  },
  "http://my.opera.com/community/customize/skins/skin.pl?id=7699": {
@@ -119567,7 +119576,7 @@
  "http://www.gadudodatki.pl/awatary/show/id/37640": {
   "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-6d260f37cb8059c1bf6e2fb68256bf2afd521bf2",
-  "sent": 1797148057,
+  "sent": 1797244463,
   "ts": null
  },
  "http://www.gadudodatki.pl/awatary/show/id/37643": {
@@ -119839,7 +119848,7 @@
  "http://www.gadudodatki.pl/awatary/show/id/38168": {
   "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-97fbfa100d3d97dc762e83e354740315d2efd8f3",
-  "sent": 1797148542,
+  "sent": 1797244790,
   "ts": null
  },
  "http://www.gadudodatki.pl/awatary/show/id/38169": {
@@ -120183,7 +120192,7 @@
  "http://www.gadudodatki.pl/awatary/show/id/38728": {
   "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-3a3a2ef4be185f33a4228ff5c5b94b1540eb5d31",
-  "sent": 1797149027,
+  "sent": 1797245116,
   "ts": null
  },
  "http://www.gadudodatki.pl/awatary/show/id/38734": {
@@ -145213,6 +145222,9 @@
   "ts": null
  },
  "http://www.gadudodatki.pl/dodatki/pobierzDodatek/id/39105/kategoria/awatary": {
+  "err": "failed error:internal-server-error",
+  "job": "spn2-581eb8852beefaff978aec436888f08d4b387b7d",
+  "sent": 1797255315,
   "ts": null
  },
  "http://www.gadudodatki.pl/dodatki/pobierzDodatek/id/39106/kategoria/awatary": {
@@ -145220,18 +145232,30 @@
   "u": "http://www.gadudodatki.pl:80/dodatki/pobierzDodatek/id/39106/kategoria/awatary"
  },
  "http://www.gadudodatki.pl/dodatki/pobierzDodatek/id/39113/kategoria/awatary": {
+  "err": "failed error:internal-server-error",
+  "job": "spn2-cabe39c47f3d48653ca47918213d646d0582e03c",
+  "sent": 1797255768,
   "ts": null
  },
  "http://www.gadudodatki.pl/dodatki/pobierzDodatek/id/39115/kategoria/awatary": {
+  "err": "failed error:internal-server-error",
+  "job": "spn2-9a72c68aacc12511060deb670b55784836da0120",
+  "sent": 1797256262,
   "ts": null
  },
  "http://www.gadudodatki.pl/dodatki/pobierzDodatek/id/39116/kategoria/awatary": {
+  "job": "spn2-29e1f8e08d0b0cfbc33c269f72197ad4dc13b1fb",
+  "sent": 1797256919,
   "ts": null
  },
  "http://www.gadudodatki.pl/dodatki/pobierzDodatek/id/39117/kategoria/awatary": {
+  "job": "spn2-c0989242c1c73f0fbfb75ba28357ae7556ee1cc9",
+  "sent": 1797257400,
   "ts": null
  },
  "http://www.gadudodatki.pl/dodatki/pobierzDodatek/id/39119/kategoria/awatary": {
+  "job": "spn2-4239df92981e034e18b17549c0ae621a1516f759",
+  "sent": 1797257849,
   "ts": null
  },
  "http://www.gadudodatki.pl/dodatki/pobierzDodatek/id/39120/kategoria/awatary": {
@@ -152940,7 +152964,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/23178": {
   "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-041d9f498a6d41ac2c724516a9878b6dbbe961af",
-  "sent": 1797149497,
+  "sent": 1797245445,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/23180": {
@@ -157468,7 +157492,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/26046": {
   "err": "URLError _ssl.c:1063: The handshake operation timed out",
   "job": "spn2-b0ae44ed174d23e1ce089ad5865a197bb5e001ad",
-  "sent": 1797149935,
+  "sent": 1797245609,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/26054": {
@@ -157842,7 +157866,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/26302": {
   "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-ea9071c46384e7c11663eacbee5ef04d0a60a631",
-  "sent": 1797150226,
+  "sent": 1797245772,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/26304": {
@@ -158332,7 +158356,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/26584": {
   "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-952c4d0ca5b963297fed115a609623b78f11b1ed",
-  "sent": 1797150517,
+  "sent": 1797245919,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/26586": {
@@ -158400,7 +158424,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/26618": {
   "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-047313bbb22905f6cc2311165da97bf7abb21f85",
-  "sent": 1797150810,
+  "sent": 1797246066,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/26620": {
@@ -158450,7 +158474,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/26642": {
   "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-62ab1725fdd4ce3dc78859edc95e50e74a0a6a50",
-  "sent": 1797151110,
+  "sent": 1797246214,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/26644": {
@@ -158620,7 +158644,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/26786": {
   "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-477bd54f9bd3ab001e414aef1f156e62f8a1e52c",
-  "sent": 1797151410,
+  "sent": 1797246361,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/26788": {
@@ -158670,7 +158694,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/26816": {
   "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-5eed63acffdc32fd3e568b533d6c6fc753f09e67",
-  "sent": 1797151710,
+  "sent": 1797246507,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/26818": {
@@ -158898,7 +158922,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/27000": {
   "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-da9719d67c24b2989d17f75681cfd56fedd394ba",
-  "sent": 1797152151,
+  "sent": 1797246654,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/27006": {
@@ -158990,7 +159014,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/27084": {
   "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-6f2509db516fae6150f4823ae80a14f709191e9d",
-  "sent": 1797152451,
+  "sent": 1797246802,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/27086": {
@@ -159686,7 +159710,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/27544": {
   "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-2cdad0ed130c099bdcb483c32f96c144b241b0b2",
-  "sent": 1797152739,
+  "sent": 1797246949,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/27554": {
@@ -159750,7 +159774,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/27584": {
   "err": "URLError timed out",
   "job": "spn2-3ff9f648bbdeb34e92c039f71817e3ece6ced25f",
-  "sent": 1797153063,
+  "sent": 1797247097,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/27588": {
@@ -159820,7 +159844,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/27626": {
   "err": "URLError timed out",
   "job": "spn2-ec22664e3933f716c5c9cc8898cad1f24415683d",
-  "sent": 1797153386,
+  "sent": 1797247245,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/27628": {
@@ -160012,7 +160036,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/27756": {
   "err": "URLError timed out",
   "job": "spn2-aaa590b0cc20dd556805a5d91bd1370b072a9baa",
-  "sent": 1797153547,
+  "sent": 1797247378,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/27758": {
@@ -160168,7 +160192,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/27892": {
   "err": "URLError timed out",
   "job": "spn2-890db7d5102c0a82def8bce516345b20e2e70046",
-  "sent": 1797153709,
+  "sent": 1797247511,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/27894": {
@@ -160328,7 +160352,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/27972": {
   "err": "URLError timed out",
   "job": "spn2-4c782e3577ebef5c3a6c11e0b813fcf4f502d0e0",
-  "sent": 1797153870,
+  "sent": 1797247643,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/27974": {
@@ -160340,7 +160364,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/27976": {
   "err": "URLError timed out",
   "job": "spn2-27d14a722161e17b1d21fe3a7a81e2a5ddbe213c",
-  "sent": 1797154032,
+  "sent": 1797247776,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/27978": {
@@ -160368,13 +160392,13 @@
  "http://www.gadudodatki.pl/skiny/show/id/27988": {
   "err": "URLError timed out",
   "job": "spn2-dccdf6b2d95721d9189ab2084843be8e38bc6872",
-  "sent": 1797154194,
+  "sent": 1797247908,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/27990": {
   "err": "URLError _ssl.c:1063: The handshake operation timed out",
   "job": "spn2-384caf2bcab6cb1c3a5f58905f9164504101c6e1",
-  "sent": 1797154339,
+  "sent": 1797248042,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/27992": {
@@ -160404,7 +160428,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/28006": {
   "err": "failed error:internal-server-error",
   "job": "spn2-498ef12a8f5f979649f7229816124a2ec5d4de5b",
-  "sent": 1797131924,
+  "sent": 1797248177,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/28010": {
@@ -160438,7 +160462,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/28042": {
   "err": "URLError timed out",
   "job": "spn2-d75a073fd498603732e6a9556067b90ec8785b17",
-  "sent": 1797154486,
+  "sent": 1797248312,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/28052": {
@@ -160508,7 +160532,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/28110": {
   "err": "URLError timed out",
   "job": "spn2-a1c909011d0d1304385882d756967aebe09dfafe",
-  "sent": 1797154632,
+  "sent": 1797248448,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/28112": {
@@ -160560,7 +160584,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/28140": {
   "err": "URLError timed out",
   "job": "spn2-b771322ab42d8a53796723085bd768251121c920",
-  "sent": 1797154778,
+  "sent": 1797248713,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/28142": {
@@ -160744,7 +160768,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/28252": {
   "err": "URLError timed out",
   "job": "spn2-cdf1f4156968d785e94c1d00b33b4320b27d252a",
-  "sent": 1797154923,
+  "sent": 1797248835,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/28254": {
@@ -160758,7 +160782,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/28260": {
   "err": "failed error:internal-server-error",
   "job": "spn2-c5da65d20f66c5b483ca7d83e632c8abe27d20ef",
-  "sent": 1797155071,
+  "sent": 1797248955,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/28264": {
@@ -160768,7 +160792,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/28274": {
   "err": "URLError timed out",
   "job": "spn2-d2da5648f9536d21ab2939a7d6c332b4b2c3183d",
-  "sent": 1797155219,
+  "sent": 1797249078,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/28278": {
@@ -161080,7 +161104,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/28516": {
   "err": "URLError timed out",
   "job": "spn2-d8f8a3b8bac64e9f011a244c6711bdf196293498",
-  "sent": 1797155366,
+  "sent": 1797249201,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/28518": {
@@ -161108,7 +161132,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/28556": {
   "err": "URLError timed out",
   "job": "spn2-cbbb5c53345b8a2b9245d50a830a6a3f6d96de23",
-  "sent": 1797155513,
+  "sent": 1797249327,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/28558": {
@@ -161128,7 +161152,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/28570": {
   "err": "URLError timed out",
   "job": "spn2-374360e835211931117114b6a5e19c9d3a0d75c5",
-  "sent": 1797155661,
+  "sent": 1797249452,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/28572": {
@@ -161268,7 +161292,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/28662": {
   "err": "URLError timed out",
   "job": "spn2-daa65a014d5f80d2af5312797215dd82e025b8cf",
-  "sent": 1797155811,
+  "sent": 1797249576,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/28664": {
@@ -164424,7 +164448,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/31136": {
   "err": "http 429",
   "job": "spn2-d08e6b833a8b937efa583e1a603034e75bc50db0",
-  "sent": 1797155961,
+  "sent": 1797249701,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/31142": {
@@ -164542,7 +164566,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/31212": {
   "err": "http 429",
   "job": "spn2-9fe14e4405bf3c07964f6e188cdc8eab209a9960",
-  "sent": 1797156241,
+  "sent": 1797249826,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/31214": {
@@ -165956,7 +165980,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/32322": {
   "err": "failed error:internal-server-error",
   "job": "spn2-fa9d9934914d4bfa42842f402203b2ad9d5b63ab",
-  "sent": 1797141698,
+  "sent": 1797249950,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/32328": {
@@ -165984,7 +166008,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/32344": {
   "err": "failed error:internal-server-error",
   "job": "spn2-0f7017053ee8f38f608906e0dfda3185ddb592c7",
-  "sent": 1797141841,
+  "sent": 1797250226,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/32354": {
@@ -166022,7 +166046,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/32380": {
   "err": "failed error:internal-server-error",
   "job": "spn2-202a5525d089e3861092751c73be4a9af0ea939b",
-  "sent": 1797141912,
+  "sent": 1797250390,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/32384": {
@@ -166040,7 +166064,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/32394": {
   "err": "failed error:internal-server-error",
   "job": "spn2-58af108656aea603b78b0e8d8adbe6f3e1e9ccba",
-  "sent": 1797141982,
+  "sent": 1797250555,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/32396": {
@@ -166058,7 +166082,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/32402": {
   "err": "failed error:internal-server-error",
   "job": "spn2-de453b3736ff56fd4ccdc21aba8ea53b3a7c6c81",
-  "sent": 1797142052,
+  "sent": 1797250719,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/32404": {
@@ -166068,13 +166092,13 @@
  "http://www.gadudodatki.pl/skiny/show/id/32406": {
   "err": "failed error:internal-server-error",
   "job": "spn2-c71360f3e243926612550d23110b6a2e6a1db2f1",
-  "sent": 1797142123,
+  "sent": 1797250883,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/32408": {
   "err": "failed error:internal-server-error",
   "job": "spn2-50f8ee5b78f241816a1030b8f9b93534a4c5e0cc",
-  "sent": 1797142263,
+  "sent": 1797251048,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/32410": {
@@ -166096,7 +166120,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/32420": {
   "err": "failed error:internal-server-error",
   "job": "spn2-5ec8fb10375d55ac4d643931f933b9e64d54ac52",
-  "sent": 1797142334,
+  "sent": 1797251212,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/32422": {
@@ -166134,7 +166158,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/32450": {
   "err": "failed error:internal-server-error",
   "job": "spn2-e1e431b4e37aed36d9467e6ee06de21b24f91251",
-  "sent": 1797142405,
+  "sent": 1797251379,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/32452": {
@@ -166144,7 +166168,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/32454": {
   "err": "failed error:internal-server-error",
   "job": "spn2-7a5fdddc808630f2847d4913f3087aff7cacb737",
-  "sent": 1797142469,
+  "sent": 1797251543,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/32456": {
@@ -166210,13 +166234,13 @@
  "http://www.gadudodatki.pl/skiny/show/id/32504": {
   "err": "failed error:internal-server-error",
   "job": "spn2-854f41c382cbaebb18fd6397ca3d810df9c15061",
-  "sent": 1797142533,
+  "sent": 1797251708,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/32506": {
   "err": "failed error:internal-server-error",
   "job": "spn2-40fccb4dbc84a18d53987b8912e9e895a2810520",
-  "sent": 1797142597,
+  "sent": 1797251859,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/32508": {
@@ -166354,7 +166378,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/32612": {
   "err": "failed error:internal-server-error",
   "job": "spn2-97d44423ef65ceeaca0d2d59842af94dd945ebd9",
-  "sent": 1797142662,
+  "sent": 1797252008,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/32614": {
@@ -166368,7 +166392,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/32650": {
   "err": "failed error:internal-server-error",
   "job": "spn2-7d5c96cc262688e77cd121431ee641410d360fc5",
-  "sent": 1797142726,
+  "sent": 1797252158,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/32660": {
@@ -166442,7 +166466,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/32740": {
   "err": "failed error:internal-server-error",
   "job": "spn2-a9dbd94622a422d0a622ec03c3a5e29bfcd4c818",
-  "sent": 1797142790,
+  "sent": 1797252307,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/32742": {
@@ -166460,7 +166484,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/32756": {
   "err": "failed error:internal-server-error",
   "job": "spn2-a3fea6623323dde1ae63971e5da2846ca89f7e93",
-  "sent": 1797142855,
+  "sent": 1797252600,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/32758": {
@@ -166602,7 +166626,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/32832": {
   "err": "failed error:internal-server-error",
   "job": "spn2-9221c6ae7d44675dcacf20fdd7948b3061b0548f",
-  "sent": 1797142920,
+  "sent": 1797252749,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/32834": {
@@ -166616,7 +166640,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/32838": {
   "err": "failed error:internal-server-error",
   "job": "spn2-5a9df0b5d88479b19da9bfe3fdf2586eba770e1d",
-  "sent": 1797142985,
+  "sent": 1797252898,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/32842": {
@@ -166638,7 +166662,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/32884": {
   "err": "failed error:internal-server-error",
   "job": "spn2-9a6b59565c965f7186c24e98ad46651f5bb5466b",
-  "sent": 1797143050,
+  "sent": 1797253047,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/32892": {
@@ -166676,19 +166700,19 @@
  "http://www.gadudodatki.pl/skiny/show/id/32948": {
   "err": "failed error:internal-server-error",
   "job": "spn2-ff0ccfb8570cb68ee514be3c7befe637d00118a8",
-  "sent": 1797143108,
+  "sent": 1797253197,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/32952": {
   "err": "failed error:internal-server-error",
   "job": "spn2-9c6c52e5bfe63c141227a54aa5324f0f86cf822d",
-  "sent": 1797143166,
+  "sent": 1797253346,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/32960": {
   "err": "failed error:internal-server-error",
   "job": "spn2-ea02763732f6aef0090efd088db5771c83a92dcf",
-  "sent": 1797143225,
+  "sent": 1797253480,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/32962": {
@@ -166710,13 +166734,13 @@
  "http://www.gadudodatki.pl/skiny/show/id/32982": {
   "err": "failed error:internal-server-error",
   "job": "spn2-5fb6002c18ca227ea09a65a76cdd3796afa92c32",
-  "sent": 1797143283,
+  "sent": 1797253619,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/32986": {
   "err": "failed error:internal-server-error",
   "job": "spn2-8806889c9d88b8db6f061c29f47ef2d42e5365e9",
-  "sent": 1797143341,
+  "sent": 1797253755,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/32988": {
@@ -166730,7 +166754,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/32996": {
   "err": "failed error:internal-server-error",
   "job": "spn2-0a556bdc6dfdcc37462dccbb45f31b4a41c5967f",
-  "sent": 1797143399,
+  "sent": 1797253897,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/33002": {
@@ -166764,7 +166788,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/33018": {
   "err": "failed error:internal-server-error",
   "job": "spn2-0dbdb2b3e2625b507e9c8a663a190a55bb76e82d",
-  "sent": 1797143457,
+  "sent": 1797254028,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/33020": {
@@ -166934,7 +166958,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/33124": {
   "err": "failed error:internal-server-error",
   "job": "spn2-0199ae9a61b763aa2eed9fae67ad7a442b3b7599",
-  "sent": 1797143516,
+  "sent": 1797254160,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/33132": {
@@ -166964,7 +166988,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/33146": {
   "err": "failed error:internal-server-error",
   "job": "spn2-e69898ada43eda7416c947dd936905ac35729be4",
-  "sent": 1797156391,
+  "sent": 1797254302,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/33148": {
@@ -166990,7 +167014,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/33164": {
   "err": "failed error:internal-server-error",
   "job": "spn2-ac4fd1509cf55eb1982ac34bb011a598a7364227",
-  "sent": 1797156541,
+  "sent": 1797254435,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/33166": {
@@ -167060,7 +167084,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/33222": {
   "err": "http 429",
   "job": "spn2-ddba728e245c366d1317045764a51d8c06d62b72",
-  "sent": 1797156673,
+  "sent": 1797254568,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/33232": {
@@ -167078,7 +167102,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/33238": {
   "err": "failed error:internal-server-error",
   "job": "spn2-b1bf4e8061231839817cd3edf922aca1188b628d",
-  "sent": 1797156822,
+  "sent": 1797254700,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/33240": {
@@ -167280,7 +167304,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/33380": {
   "err": "failed error:internal-server-error",
   "job": "spn2-f7620192e1005a723c920c59e6a18450bc4b7be2",
-  "sent": 1797156973,
+  "sent": 1797254820,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/33382": {
@@ -167290,7 +167314,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/33384": {
   "err": "failed error:internal-server-error",
   "job": "spn2-4de335a26f80ba2413f0e286252a11b3d6e3125d",
-  "sent": 1797157122,
+  "sent": 1797254943,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/33394": {
@@ -167360,7 +167384,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/33472": {
   "err": "failed error:internal-server-error",
   "job": "spn2-cf0b0a6c8db40b51b70ab25acefa849db126965e",
-  "sent": 1797157272,
+  "sent": 1797255066,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/33474": {
@@ -167464,7 +167488,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/33528": {
   "err": "failed error:internal-server-error",
   "job": "spn2-411a6483a87e2a3c816ed7d6a3bf4d54ba3e6297",
-  "sent": 1797157560,
+  "sent": 1797255192,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/33530": {
@@ -203801,18 +203825,28 @@
   "ts": null
  },
  "http://www.msgplus.net/scripts/?act=view&id=265": {
+  "err": "refused error:invalid-host-resolution",
+  "fails": 3,
   "ts": null
  },
  "http://www.msgplus.net/scripts/?act=view&id=266": {
+  "err": "refused error:invalid-host-resolution",
+  "fails": 3,
   "ts": null
  },
  "http://www.msgplus.net/scripts/?act=view&id=267": {
+  "err": "refused error:invalid-host-resolution",
+  "fails": 3,
   "ts": null
  },
  "http://www.msgplus.net/scripts/?act=view&id=268": {
+  "err": "refused error:invalid-host-resolution",
+  "fails": 3,
   "ts": null
  },
  "http://www.msgplus.net/scripts/?act=view&id=271": {
+  "err": "refused error:invalid-host-resolution",
+  "fails": 3,
   "ts": null
  },
  "http://www.msgplus.net/scripts/?act=view&id=272": {
@@ -627305,6 +627339,7 @@
   "ts": null
  },
  "https://www.themeworld.com/cgi-bin/dl.pl/themes/fbxl-5.zip": {
+  "err": "refused error:too-many-daily-captures",
   "ts": null
  },
  "https://www.themeworld.com/cgi-bin/dl.pl/themes/fc.zip": {
@@ -629670,6 +629705,8 @@
   "ts": null
  },
  "https://www.themeworld.com/cgi-bin/dl.pl/themes/hotjolie.zip": {
+  "job": "spn2-60b3268d7a821db6e15d2a4b9e115fed088185e9",
+  "sent": 1797257250,
   "ts": null
  },
  "https://www.themeworld.com/cgi-bin/dl.pl/themes/hotpeppr.zip": {
@@ -631130,6 +631167,8 @@
   "ts": null
  },
  "https://www.themeworld.com/cgi-bin/dl.pl/themes/knightem.zip": {
+  "job": "spn2-e541f54cd9a1e59e168294cbd2c40fe633bdae4a",
+  "sent": 1797257700,
   "ts": null
  },
  "https://www.themeworld.com/cgi-bin/dl.pl/themes/knightr.zip": {
@@ -633475,6 +633514,8 @@
   "ts": null
  },
  "https://www.themeworld.com/cgi-bin/dl.pl/themes/mtg_apob.zip": {
+  "job": "spn2-b4628993b30db8a999279d6f63a5de295809e401",
+  "sent": 1797256753,
   "ts": null
  },
  "https://www.themeworld.com/cgi-bin/dl.pl/themes/mtntheme.zip": {
@@ -637226,6 +637267,7 @@
   "ts": null
  },
  "https://www.themeworld.com/cgi-bin/dl.pl/themes/secbtts.zip": {
+  "err": "refused error:too-many-daily-captures",
   "ts": null
  },
  "https://www.themeworld.com/cgi-bin/dl.pl/themes/secnimh.zip": {
