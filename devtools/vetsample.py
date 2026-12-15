@@ -77,24 +77,21 @@ def push(msg):
 
 deadline = time.time() + float(os.environ.get("VET_BUDGET", "9000"))
 for group, us in plan:
-    for u in us:
-        if time.time() > deadline:
-            break
-        before = json.dumps(work[u], sort_keys=True)
-        t = time.time()
-        got = archive.vet(u, work, kinds[u][0])
-        why = "" if got else (getattr(archive.follow, "err", None) or "lookup failed")
-        rows.append((group, src_of.get(u), u, before, got or "unsure: " + why, round(time.time() - t, 1), json.dumps(work[u], sort_keys=True)))
+    def log(u, got, secs, group=group):
+        rows.append((group, src_of.get(u), u, befores[u], got, secs, json.dumps(work[u], sort_keys=True)))
         print(group, got, u, flush=True)
-        done += 1
-        if done % 10 == 0:
+        if len(rows) % 10 == 0:
             write()
-            push(f"vetsample: {done}")
+            push(f"vetsample: {len(rows)}")
+    befores = {u: json.dumps(work[u], sort_keys=True) for u in us}
+    # the same loop archive-check runs (archive.save there writes the run's copy of the state, as in CI)
+    archive.vet_many(us, work, kinds, deadline, log)
 write()
 
 # what archive-check does next: merge the run's state into main's, rebuild, and see what the site links
 changed = {r[2] for r in rows if r[3] != r[6]}
 json.dump(work, open("/tmp/run_state.json", "w"))
+archive.save(archive.STATE, state)  # main's state as it was: vet_many saved the run's copy over it
 subprocess.run([sys.executable, "archive.py", "merge", "/tmp/run_state.json"], check=True)
 merged = load(archive.STATE)
 bad = [u for u in changed if json.dumps(merged.get(u), sort_keys=True) != json.dumps(work[u], sort_keys=True)]
