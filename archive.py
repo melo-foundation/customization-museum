@@ -88,10 +88,17 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 _noredirect = urllib.request.build_opener(_NoRedirect)
 
 
+# A site's "checking your browser" page (Cloudflare and the like), which Save Page Now sometimes captures in place
+# of the page or file. Seen in December 2026 saves of MediaFire file pages.
+BOT_CHECK = re.compile(rb"<title>\s*(just a moment(\.\.\.|\xe2\x80\xa6|&hellip;)?|attention required! \| cloudflare|ddos-guard)\s*</title>"
+                       rb"|<title>\s*checking your browser|cf-chl-|_cf_chl_opt", re.I)
+
+
 def follow(url, ts):
     """What the site's file link (web/<ts>id_/<url>) gives a visitor, following redirects hop by hop:
-    'file' (not html), 'html' (a login page, landing page or error page in place of the file), 'missing' (the
-    Wayback Machine has no capture at the end of the chain), or None when it couldn't tell (try again later).
+    'file' (not html), 'html' (a login page, landing page or error page in place of the file), 'blocked' (the site's
+    bot check was captured instead), 'missing' (the Wayback Machine has no capture at the end of the chain), or None
+    when it couldn't tell (try again later).
     Paced with the CDX lookups, so a check job keeps to the same request rate."""
     # some stored urls hold spaces or control characters, which urllib refuses
     url = re.sub(r"[\x00-\x20\x7f]", lambda m: "%%%02X" % ord(m.group()), url)
@@ -104,15 +111,17 @@ def follow(url, ts):
         _last_cdx[0] = time.time()
         try:
             with _noredirect.open(urllib.request.Request(link, headers={"User-Agent": UA}), timeout=60) as r:
-                head = r.read(512)
+                head = r.read(4096)
                 ctype = r.headers.get("Content-Type", "").lower()
                 if "html" in ctype or head.lstrip()[:15].lower().startswith((b"<!doctype html", b"<html")):
-                    return "html"
+                    return "blocked" if BOT_CHECK.search(head) else "html"
                 return "file"
         except urllib.error.HTTPError as e:
             if e.code in (301, 302, 303, 307, 308) and e.headers.get("Location"):
                 link = urllib.parse.urljoin(link, re.sub(r"[\x00-\x20\x7f]", lambda m: "%%%02X" % ord(m.group()), e.headers["Location"]))
                 continue
+            if e.code in (403, 404, 503) and BOT_CHECK.search(e.read(4096) if e.fp else b""):
+                return "blocked"  # the capture is the site's bot check, replayed with its own status
             if e.code == 404:
                 return "missing"
             if e.code == 429:
@@ -144,7 +153,8 @@ def good_capture(url, kind):
     page for a download, any 200 for a page or preview. None when there is none, False when the lookup failed. Lookups
     elsewhere take the first capture, which for a download is often a redirect whose target was never saved, while
     a later capture holds the file."""
-    q = f"{WB}/cdx/search/cdx?url={urllib.parse.quote(url, safe='')}&output=json&fl=timestamp,original&filter=statuscode:200&limit=-1"
+    # "-" is a duplicate ("revisit"): archive.org keeps one copy of identical files and points later captures at it
+    q = f"{WB}/cdx/search/cdx?url={urllib.parse.quote(url, safe='')}&output=json&fl=timestamp,original,mimetype&filter=!statuscode:[345]..&limit=-1"
     if kind == "download":
         q += "&filter=!mimetype:text/html"
     try:
@@ -154,7 +164,7 @@ def good_capture(url, kind):
         rows = []
     except Exception:
         return False
-    return tuple(rows[-1]) if len(rows) > 1 else None
+    return tuple(rows[-1]) if len(rows) > 1 else None  # (ts, original, mimetype)
 
 
 def vet(u, state, kind="download"):
@@ -163,20 +173,22 @@ def vet(u, state, kind="download"):
     if got == "file" or got == "html" and kind != "download":
         s["vetted"] = got
         return got
-    if got not in ("html", "missing"):
+    if got not in ("html", "blocked", "missing"):
         return got
     # the capture we link isn't the file (or isn't there): use a capture that is, before giving up on it
     better = good_capture(u, kind)
     if better is False:
         return None  # couldn't look: leave it for the next run
     if better and better[0] != s["ts"]:
-        ts, orig = better
-        # "was": the ts main still has, so merge() takes this over it
-        state[u] = {"ts": ts, "was": s["ts"], "vetted": "file" if kind == "download" else "html",
+        ts, orig, mime = (tuple(better) + ("",))[:3]
+        # "was": the ts main still has, so merge() takes this over it. A duplicate's type isn't listed, so it is
+        # left unvetted and the next run follows it
+        vetted = {} if mime == "warc/revisit" else {"vetted": "file" if kind == "download" else "html"}
+        state[u] = {"ts": ts, "was": s["ts"], **vetted,
                     **({"u": orig} if orig != u else {}), **({"saved": s["saved"]} if s.get("saved") else {})}
         return "replaced"
-    if got == "html":
-        s["vetted"] = "html"
+    if got in ("html", "blocked"):
+        s["vetted"] = got
     else:
         # nothing there: back in the save queue (merge() honours "lost" over the older ts on main)
         state[u] = {"ts": None, "lost": s["ts"], **({"fails": s["fails"]} if s.get("fails") else {})}
@@ -275,7 +287,7 @@ def cdx_urls(urls):
     listing every capture of the host would take hours for a handful of our urls."""
     found = {}
     for u in urls:
-        q = f"https://web.archive.org/cdx/search/cdx?url={urllib.parse.quote(u, safe='')}&output=json&fl=timestamp,original&filter=statuscode:[23]..&limit=1"
+        q = f"{WB}/cdx/search/cdx?url={urllib.parse.quote(u, safe='')}&output=json&fl=timestamp,original&filter=!statuscode:[45]..&limit=1"
         for attempt in range(4):
             try:
                 with cdx_call(q, 60) as r:

@@ -179,13 +179,14 @@ for f in sorted(glob.glob("data/*.json")):
         dl = e.get("download") or (mirror if (state.get(mirror or "") or {}).get("ts") else None)
         # a saved copy of the file itself beats a saved copy of the file host's page
         direct = direct_file(e.get("download")) or RESOLVED.get(e["id"])
-        if direct and (state.get(direct) or {}).get("ts") and (state.get(direct) or {}).get("vetted") != "html":
+        if direct and (state.get(direct) or {}).get("ts") and (state.get(direct) or {}).get("vetted") not in ("html", "blocked"):
             dl = direct
 
         def ts(k):
             s = state.get((dl if k == "download" else e.get(k)) or "") or {}
-            # a download whose capture turned out to be a web page (login wall, file-host page) isn't the file
-            if k == "download" and s.get("vetted") == "html":
+            # a download whose capture turned out to be a web page (login wall, file-host page) isn't the file,
+            # and a capture of the site's bot check isn't the page either
+            if k == "download" and s.get("vetted") == "html" or s.get("vetted") == "blocked":
                 return None
             if s.get("ts"):
                 return s["ts"] + ("|" + s["u"] if s.get("u") else "")

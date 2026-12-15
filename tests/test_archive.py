@@ -1,6 +1,6 @@
 """Tests for the file check and state handling in archive.py, against a fake Wayback Machine on localhost.
 Run: python3 -m unittest discover tests"""
-import http.server, json, os, sys, threading, time, unittest, urllib.parse
+import http.server, json, os, re, sys, threading, time, unittest, urllib.parse
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import archive
@@ -30,10 +30,15 @@ class Fake(http.server.BaseHTTPRequestHandler):
                 neg = f.startswith("!")
                 field, val = f.lstrip("!").split(":", 1)
                 i = 2 if field == "statuscode" else 3
-                rows = [r for r in rows if (r[i] == val) != neg]
+                # the real CDX server matches filters as regular expressions
+                rows = [r for r in rows if bool(re.fullmatch(val, r[i])) != neg]
             if q.get("limit") == ["-1"]:
                 rows = rows[-1:]
-            body = json.dumps([["timestamp", "original"]] + [[r[0], r[1]] for r in rows]).encode() if rows else b""
+            elif q.get("limit") == ["1"]:
+                rows = rows[:1]
+            fields = q.get("fl", ["timestamp,original"])[0].split(",")
+            pick = {"timestamp": 0, "original": 1, "statuscode": 2, "mimetype": 3}
+            body = json.dumps([fields] + [[r[pick[f]] for f in fields] for r in rows]).encode() if rows else b""
             self.send_response(200)
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
@@ -54,7 +59,7 @@ class Fake(http.server.BaseHTTPRequestHandler):
             self.end_headers()
             return
         data = body.encode() if isinstance(body, str) else body
-        self.send_response(200)
+        self.send_response(status)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
@@ -240,6 +245,51 @@ class ArchiveTest(unittest.TestCase):
         st = {u: {"ts": "1", "saved": 1}}
         self.assertEqual(archive.vet(u, st, "page"), "html")
         self.assertEqual(st[u]["vetted"], "html")
+
+    # a captured "checking your browser" page is neither the file nor the page
+    CHALLENGE = "<!DOCTYPE html><html><head><title>Just a moment...</title></head><body>cf-chl-widget</body></html>"
+
+    def test_follow_bot_check(self):
+        u = "http://mf.com/?abc"
+        CAPTURES[("1", u)] = (200, "text/html", self.CHALLENGE)
+        CAPTURES[("2", u)] = (403, "text/html", self.CHALLENGE)
+        CAPTURES[("3", u)] = (404, "text/html", self.CHALLENGE)
+        CAPTURES[("4", u)] = (200, "text/html", "<html><title>Just a moment of your time: skins</title></html>")
+        self.assertEqual([archive.follow(u, t) for t in "1234"], ["blocked", "blocked", "blocked", "html"])
+
+    def test_vet_bot_check_page_takes_older_real_page(self):
+        u = "http://mf.com/?abc"
+        CAPTURES[("9", u)] = (403, "text/html", self.CHALLENGE)
+        CDX[u] = [("5", u, "200", "text/html"), ("9", u, "403", "text/html")]
+        st = {u: {"ts": "9", "saved": 1}}
+        self.assertEqual(archive.vet(u, st, "page"), "replaced")
+        self.assertEqual(st[u], {"ts": "5", "was": "9", "vetted": "html", "saved": 1})
+
+    def test_vet_bot_check_with_nothing_better_is_marked(self):
+        u = "http://mf.com/?abc"
+        CAPTURES[("9", u)] = (200, "text/html", self.CHALLENGE)
+        CDX[u] = [("9", u, "200", "text/html")]
+        st = {u: {"ts": "9"}}
+        self.assertEqual(archive.vet(u, st, "download"), "blocked")
+        self.assertEqual(st[u], {"ts": "9", "vetted": "blocked"})
+
+    def test_vet_takes_duplicate_capture_but_follows_it_next_run(self):
+        # archive.org stores a repeat of an identical file as a "revisit" with no status of its own
+        u = "http://dl.mf.com/x/f.rar"
+        CAPTURES[("1", u)] = (302, "", self.wb("1", "http://mf.com/expired"))
+        CDX[u] = [("1", u, "302", "text/html"), ("4", u, "-", "warc/revisit")]
+        st = {u: {"ts": "1"}}
+        self.assertEqual(archive.vet(u, st, "download"), "replaced")
+        self.assertEqual(st[u], {"ts": "4", "was": "1"})
+        self.assertTrue(archive.vet_due(u, {u: ("download",)}, st))
+
+    def test_cdx_urls_finds_duplicate_capture(self):
+        u, v = "http://dl.mf.com/x/f.rar", "http://dl.mf.com/y/g.rar"
+        CDX[u] = [("4", u, "-", "warc/revisit")]
+        CDX[v] = [("2", v, "404", "text/html"), ("6", v, "200", "application/x-rar")]
+        got = archive.cdx_urls([u, v])
+        self.assertEqual(got[archive.norm(u)], ("4", u))
+        self.assertEqual(got[archive.norm(v)], ("6", v))
 
     def test_vet_due(self):
         old = time.time() - 3 * 86400
