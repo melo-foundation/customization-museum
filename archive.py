@@ -65,9 +65,11 @@ def cdx_call(q, timeout):
 WB = os.environ.get("WAYBACK", "https://web.archive.org")
 
 
-# Playing captures back is limited harder than CDX lookups: at one request every 2.5 s, archive.org refused
-# connections from the runner within a minute (trial run, 15 Dec 2026). Keep file checks to 10 a minute.
-PLAYBACK_GAP = 6
+# Playing captures back is limited harder than CDX lookups. Trials on 15 Dec 2026: at one request every 2.5 s
+# archive.org refused connections from the runner within a minute; at one every 6 s, after about 50 checks.
+# So 6 a minute, and a 5-minute pause whenever it refuses.
+PLAYBACK_GAP = 10
+REFUSED_PAUSE = 300
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -83,6 +85,8 @@ def follow(url, ts):
     'file' (not html), 'html' (a login page, landing page or error page in place of the file), 'missing' (the
     Wayback Machine has no capture at the end of the chain), or None when it couldn't tell (try again later).
     Paced with the CDX lookups, so a check job keeps to the same request rate."""
+    # some stored urls hold spaces or control characters, which urllib refuses
+    url = re.sub(r"[\x00-\x20\x7f]", lambda m: "%%%02X" % ord(m.group()), url)
     link = f"{WB}/web/{ts}id_/{url}"
     follow.err = None  # why it couldn't tell, for the run's log
     for _ in range(6):
@@ -99,7 +103,7 @@ def follow(url, ts):
                 return "file"
         except urllib.error.HTTPError as e:
             if e.code in (301, 302, 303, 307, 308) and e.headers.get("Location"):
-                link = urllib.parse.urljoin(link, e.headers["Location"])
+                link = urllib.parse.urljoin(link, re.sub(r"[\x00-\x20\x7f]", lambda m: "%%%02X" % ord(m.group()), e.headers["Location"]))
                 continue
             if e.code == 404:
                 return "missing"
@@ -169,6 +173,38 @@ def vet(u, state, kind="download"):
         # nothing there: back in the save queue (merge() honours "lost" over the older ts on main)
         state[u] = {"ts": None, "lost": s["ts"], **({"fails": s["fails"]} if s.get("fails") else {})}
     return got
+
+
+def vet_many(urls, state, kinds, deadline, log=None):
+    """vet() each url until the deadline. Pauses when archive.org refuses connections, and stops after three refusals
+    in a row: a later run carries on. log(url, result, seconds) is called for each url. Returns the tally."""
+    tally, refused = {}, 0
+    for i, u in enumerate(urls, 1):
+        if time.time() > deadline:
+            print("time budget reached", flush=True)
+            break
+        t = time.time()
+        got = vet(u, state, kinds.get(u, ("download",))[0])
+        err = str(getattr(follow, "err", None) or "")
+        # "unsure: http 503" and the like: why a capture is left for the next run
+        got = got or "unsure: " + (err or "lookup failed")[:40]
+        tally[got] = tally.get(got, 0) + 1
+        if log:
+            log(u, got, round(time.time() - t, 1))
+        if "refused" in err or "timed out" in err:
+            refused += 1
+            if refused >= 3:
+                print("archive.org keeps refusing connections, leaving the rest for the next run", flush=True)
+                break
+            time.sleep(REFUSED_PAUSE)
+        elif not got.startswith("unsure"):
+            refused = 0
+        if i % 100 == 0:
+            save(STATE, state)
+            print("vetted", i, tally, flush=True)
+    save(STATE, state)
+    print("vetted:", tally, flush=True)
+    return tally
 
 
 def snapshot_ts(url):
@@ -305,26 +341,7 @@ def check(shards=1, shard=0, budget=float("inf")):
             print(host, len(us), "urls,", sum(1 for u in us if state.get(u, {}).get("ts")), "captured", flush=True)
     # then confirm captures hold the file (downloads) or exist at all (our own saves), whatever time is left
     print(len(vets), "captures to vet", flush=True)
-    tally, refused = {}, 0
-    for i, u in enumerate(vets, 1):
-        if time.time() - start > budget:
-            print("time budget reached", flush=True)
-            break
-        # archive.org refusing connections means it has blocked this runner: stop, a later run carries on
-        if refused >= 3:
-            print("archive.org is refusing connections, leaving the rest for the next run", flush=True)
-            break
-        got = vet(u, state, kinds.get(u, ("download",))[0])
-        # "unsure: http 503" and the like: why a capture is left for the next run
-        err = str(getattr(follow, "err", None) or "")
-        refused = refused + 1 if not got and ("refused" in err or "timed out" in err) else 0
-        got = got or "unsure: " + (err or "lookup failed")[:40]
-        tally[got] = tally.get(got, 0) + 1
-        if i % 100 == 0:
-            save(STATE, state)
-            print("vetted", i, tally, flush=True)
-    save(STATE, state)
-    print("vetted:", tally, flush=True)
+    vet_many(vets, state, kinds, start + budget)
     stats()
 
 

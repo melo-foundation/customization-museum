@@ -69,6 +69,7 @@ class ArchiveTest(unittest.TestCase):
         archive.WB = f"http://127.0.0.1:{cls.srv.server_port}"
         archive.CDX_GAP = 0
         archive.PLAYBACK_GAP = 0
+        archive.REFUSED_PAUSE = 0
 
     @classmethod
     def tearDownClass(cls):
@@ -102,6 +103,43 @@ class ArchiveTest(unittest.TestCase):
     def test_follow_redirect_loop_gives_up(self):
         CAPTURES[("1", "http://a.com/loop")] = (302, "", self.wb("1", "http://a.com/loop"))
         self.assertIsNone(archive.follow("http://a.com/loop", "1"))
+
+    def test_follow_url_with_space_and_control_chars(self):
+        CAPTURES[("1", "http://a.com/my%20skin%0A.zip")] = (200, "application/zip", b"PK")
+        self.assertEqual(archive.follow("http://a.com/my skin\n.zip", "1"), "file")
+
+    # vet_many(): the loop check() runs, with archive.org refusing connections
+    def test_vet_many_stops_after_three_refusals(self):
+        import socket
+        sock = socket.socket()
+        sock.bind(("127.0.0.1", 0))
+        port = sock.getsockname()[1]
+        sock.close()  # nothing listens there now: connections are refused
+        saved, orig_save, orig_wb = [], archive.save, archive.WB
+        archive.save = lambda name, obj: saved.append(name)
+        archive.WB = f"http://127.0.0.1:{port}"
+        try:
+            st = {f"http://a.com/{i}.zip": {"ts": "1"} for i in range(10)}
+            seen = []
+            tally = archive.vet_many(list(st), st, {}, time.time() + 60, lambda u, got, sec: seen.append(got))
+        finally:
+            archive.save, archive.WB = orig_save, orig_wb
+        self.assertEqual(len(seen), 3)
+        self.assertTrue(all(g.startswith("unsure: URLError") for g in seen))
+        self.assertTrue(all(s == {"ts": "1"} for s in st.values()))  # nothing changed
+        self.assertTrue(saved)
+
+    def test_vet_many_mixed(self):
+        CAPTURES[("1", "http://a.com/ok.zip")] = (200, "application/zip", b"PK")
+        st = {"http://a.com/ok.zip": {"ts": "1"}, "http://a.com/gone.zip": {"ts": "1"}}
+        orig_save = archive.save
+        archive.save = lambda name, obj: None
+        try:
+            tally = archive.vet_many(list(st), st, {}, time.time() + 60)
+        finally:
+            archive.save = orig_save
+        self.assertEqual(tally, {"file": 1, "missing": 1})
+        self.assertEqual(st["http://a.com/gone.zip"], {"ts": None, "lost": "1"})
 
     # vet(): what the check does with each answer
     def test_vet_good_file_marked(self):
