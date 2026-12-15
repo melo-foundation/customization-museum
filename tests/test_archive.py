@@ -68,6 +68,7 @@ class ArchiveTest(unittest.TestCase):
         threading.Thread(target=cls.srv.serve_forever, daemon=True).start()
         archive.WB = f"http://127.0.0.1:{cls.srv.server_port}"
         archive.CDX_GAP = 0
+        archive.PLAYBACK_GAP = 0
 
     @classmethod
     def tearDownClass(cls):
