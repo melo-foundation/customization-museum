@@ -6,7 +6,7 @@
   python3 archive.py stats
 """
 import glob, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request, zlib
-from lib import ROOT, UA, direct_file, load, pmap, save
+from lib import ROOT, UA, direct_file, load, pmap, resolved, save
 
 STATE = "archive_state.json"
 TRANSIENT = ("http 429", "http 502", "http 503", "URLError", "TimeoutError")
@@ -16,6 +16,7 @@ is_transient = lambda err: bool(err) and err.startswith(TRANSIENT)
 def all_urls(kinds=None):
     """Every linked url outside archive.org. kinds: optional dict filled with url -> (kind, page url of the same entry)."""
     urls = {}
+    found = resolved()
     for f in sorted(glob.glob("data/*.json")):
         if f.endswith(STATE):
             continue
@@ -26,8 +27,9 @@ def all_urls(kinds=None):
                     urls[e[k]] = None
                     if kinds is not None:
                         kinds.setdefault(e[k], (k, e.get("page")))
-            # a download link to a file host's page (Google Drive, Dropbox): the address that gives the file itself
-            d = direct_file(e.get("download"))
+            # a download link to a file host's page (Google Drive, Dropbox): the address that gives the file itself;
+            # or the file's own link found in a saved copy of the entry's page (resolved.json)
+            d = direct_file(e.get("download")) or found.get(e.get("id"))
             if d:
                 urls[d] = None
                 if kinds is not None:

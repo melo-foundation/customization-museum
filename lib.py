@@ -60,3 +60,11 @@ def direct_file(url):
         q = [(k, v) for k, v in urllib.parse.parse_qsl(parts.query) if k not in ("dl", "raw")] + [("dl", "1")]
         return urllib.parse.urlunsplit(parts._replace(scheme="https", netloc="www.dropbox.com", query=urllib.parse.urlencode(q)))
     return None
+
+
+def resolved():
+    """{entry id: url of the file itself} for entries whose download link is a page in front of the file (or who have
+    none), found in saved copies of their pages: see devtools/resolve_dt.py. Kept apart from data/ so a fresh scrape
+    doesn't drop it."""
+    p = os.path.join(ROOT, "resolved.json")
+    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
