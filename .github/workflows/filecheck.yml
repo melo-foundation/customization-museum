@@ -8,10 +8,18 @@ on:
     paths: [devtools/filecheck.py, .github/workflows/filecheck.yml]
   workflow_dispatch:
     inputs:
+      sources:
+        default: ""
+      outdir:
+        default: reports/filecheck2
       cdx:
-        default: "40"
+        default: "15"
       fetch:
-        default: "12"
+        default: "8"
+
+env:
+  # second pass: the sources the first run (11 sources in 5 h) didn't reach, biggest first
+  DEFAULT_SOURCES: wincustomize,themeworld,messentools,sherv,miranda,msgplusnet,themes10,mswindowsthemes,opera,messfiles,sonique,levelleap,amothemes,wmp,desktopthemesco,trillian,vlc,skinbase_msstyles,windows7themer,themexp,wlm,wlmscenes,palemoon,totalcmd,pidgin,msnfans,windowsthemesfree,queeeenofspadez,temas7,messengergeek,messbe,messentools_skins
 
 concurrency:
   group: filecheck
@@ -27,11 +35,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       # partial results are written after every source, so a timeout still leaves a report
-      - run: timeout 18000 python3 devtools/filecheck.py ${{ inputs.cdx || '40' }} ${{ inputs.fetch || '12' }} reports/filecheck || true
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports/filecheck
+          timeout 18000 python3 devtools/filecheck.py ${{ inputs.cdx || '15' }} ${{ inputs.fetch || '8' }} "$OUT" || true
+        env:
+          SOURCES: ${{ inputs.sources || env.DEFAULT_SOURCES }}
+          OUT: ${{ inputs.outdir || 'reports/filecheck2' }}
+          FILECHECK_PUSH: ${{ github.ref_name }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports
           git diff --cached --quiet && exit 0
           git commit -q -m "filecheck report"
           git push -q origin HEAD:${{ github.ref_name }}

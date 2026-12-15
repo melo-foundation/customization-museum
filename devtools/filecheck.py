@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from archive import STATE, host_of, norm  # noqa: E402
 from lib import UA, load  # noqa: E402
 
-CDX_GAP, FETCH_GAP = 4.0, 3.0  # gentle: archive-check may run at the same time
+CDX_GAP, FETCH_GAP = 3.0, 2.0  # gentle: archive-check may run at the same time
 _last = {"cdx": 0.0, "fetch": 0.0}
 
 
@@ -75,11 +75,11 @@ def fetch(url, ts):
     """What a visitor gets from the site's link. Returns dict."""
     link = f"https://web.archive.org/web/{ts}id_/{url}"
     out = {"link": link}
-    for attempt in range(3):
+    for attempt in range(2):
         pace("fetch", FETCH_GAP)
         try:
             req = urllib.request.Request(link, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=120) as r:
+            with urllib.request.urlopen(req, timeout=45) as r:
                 out["http"] = r.status
                 out["final"] = r.geturl()
                 ctype = r.headers.get("Content-Type", "")
@@ -101,7 +101,7 @@ def fetch(url, ts):
         except Exception as e:
             out.update(http=type(e).__name__, final=link, size=0)
             data, ctype = b"", ""
-            time.sleep(10)
+            time.sleep(5)
     out["type"] = classify(data, ctype) if data else "empty"
     if out["type"] == "html":
         m = re.search(rb"<title[^>]*>(.*?)</title>", data[:200000], re.I | re.S)
@@ -143,9 +143,12 @@ def main(n_cdx=40, n_fetch=12, outdir="reports/filecheck"):
     rng = random.Random(20261215)
     os.makedirs(outdir, exist_ok=True)
     rows, summary = [], []
-    for f in sorted(glob.glob("data/*.json")):
-        if f.endswith(STATE):
-            continue
+    # ours: the state's ts came from our own Save Page Now job, not from a CDX lookup
+    only = [x for x in os.environ.get("SOURCES", "").split(",") if x]
+    files = [f for f in sorted(glob.glob("data/*.json")) if not f.endswith(STATE)]
+    if only:
+        files = [f"data/{x}.json" for x in only if os.path.exists(f"data/{x}.json")]
+    for f in files:
         src = os.path.basename(f)[:-5]
         entries = json.load(open(f, encoding="utf-8"))
         c = collections.Counter(entries=len(entries))
@@ -181,7 +184,8 @@ def main(n_cdx=40, n_fetch=12, outdir="reports/filecheck"):
             cap = cdx_capture(orig, ts)
             st, mime, ln = cap if cap else ("not-in-cdx", "", "")
             cdxv["redirect" if st.startswith("3") else ("html" if st == "200" and "html" in mime else ("file" if st == "200" else st))] += 1
-            row = {"source": src, "url": d, "ts": ts, "cdx_status": st, "cdx_mime": mime, "cdx_len": ln}
+            row = {"source": src, "url": d, "ts": ts, "cdx_status": st, "cdx_mime": mime, "cdx_len": ln,
+                   "ours": 1 if (state.get(d) or {}).get("saved") else ""}
             if i < nf:
                 fr = fetch(orig, ts)
                 row.update(fr)
@@ -192,10 +196,13 @@ def main(n_cdx=40, n_fetch=12, outdir="reports/filecheck"):
             print(src, st, mime, row.get("verdict", ""), row.get("type", ""), row.get("title", ""), d, flush=True)
         summary.append((src, c, cdxv, verdicts))
         write(outdir, rows, summary)
+        if os.environ.get("FILECHECK_PUSH"):
+            # partial results reach the branch after every source
+            os.system(f"git add {outdir} && git commit -qm 'filecheck: {src}' && git push -q origin HEAD:{os.environ['FILECHECK_PUSH']}")
 
 
 def write(outdir, rows, summary):
-    cols = ["source", "verdict", "type", "size", "zipok", "title", "http", "cdx_status", "cdx_mime", "cdx_len", "ts", "url", "final"]
+    cols = ["source", "ours", "verdict", "type", "size", "zipok", "title", "http", "cdx_status", "cdx_mime", "cdx_len", "ts", "url", "final"]
     with open(os.path.join(outdir, "samples.tsv"), "w", encoding="utf-8") as fh:
         fh.write("\t".join(cols) + "\n")
         for r in rows:
