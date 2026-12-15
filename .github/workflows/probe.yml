@@ -1,0 +1,18 @@
+name: probe
+# Read-only: asks file hosts and the Wayback Machine what they still hold. Commits reports/probe.txt to this branch.
+on:
+  push:
+    branches: [claude/probe]
+    paths: [devtools/probe.py, .github/workflows/probe.yml]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          PUSH=${{ github.ref_name }} python3 devtools/probe.py
