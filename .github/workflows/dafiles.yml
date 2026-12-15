@@ -1,0 +1,33 @@
+name: dafiles
+
+# Looks for the real files behind deviantART entries (Wayback copies of their download links, and the official API)
+# and writes a report. Changes nothing in the repo and keeps no files.
+on:
+  workflow_dispatch:
+    inputs:
+      per_group:
+        description: entries sampled per group
+        default: "30"
+      probe:
+        description: deviations to try through the API download endpoint
+        default: "5"
+  push:
+    branches: [claude/deviantart-files]
+    paths: [da_files.py, .github/workflows/dafiles.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 da_files.py sample report.json ${{ inputs.per_group || '30' }} ${{ inputs.probe || '5' }}
+        env:
+          DA_CLIENT_ID: ${{ secrets.DA_CLIENT_ID }}
+          DA_CLIENT_SECRET: ${{ secrets.DA_CLIENT_SECRET }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: dafiles-report, path: report.json, retention-days: 30}
