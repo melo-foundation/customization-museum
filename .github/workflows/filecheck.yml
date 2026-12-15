@@ -1,0 +1,37 @@
+name: filecheck
+
+# Read-only audit: do saved downloads hold the real file, or a login page, redirect or error? Samples each source,
+# writes reports/filecheck/ and commits it to the branch it ran on. Submits nothing to Save Page Now.
+on:
+  push:
+    branches: [claude/file-capture-audit]
+    paths: [devtools/filecheck.py, .github/workflows/filecheck.yml]
+  workflow_dispatch:
+    inputs:
+      cdx:
+        default: "40"
+      fetch:
+        default: "12"
+
+concurrency:
+  group: filecheck
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      # partial results are written after every source, so a timeout still leaves a report
+      - run: timeout 18000 python3 devtools/filecheck.py ${{ inputs.cdx || '40' }} ${{ inputs.fetch || '12' }} reports/filecheck || true
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/filecheck
+          git diff --cached --quiet && exit 0
+          git commit -q -m "filecheck report"
+          git push -q origin HEAD:${{ github.ref_name }}
