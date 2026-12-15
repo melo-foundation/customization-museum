@@ -1,0 +1,23 @@
+name: resolve-mf
+# Read-only toward archive.org: finds MediaFire file links in saved pages. Commits reports/mf.json to this branch.
+on:
+  push:
+    branches: [claude/probe]
+    paths: [devtools/resolve_mf.py, .github/workflows/resolve-mf.yml]
+concurrency:
+  group: resolve-mf
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          PUSH=${{ github.ref_name }} python3 devtools/resolve_mf.py
+        env:
+          GH_TOKEN: ${{ github.token }}
