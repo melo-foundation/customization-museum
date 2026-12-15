@@ -4,6 +4,9 @@ on:
   push:
     branches: [claude/probe]
     paths: [devtools/resolve_dt.py, .github/workflows/resolve-dt.yml]
+concurrency:
+  group: resolve-dt
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
@@ -20,3 +23,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           PUSH=${{ github.ref_name }} python3 devtools/resolve_dt.py 3 ${{ matrix.shard }}
+        env:
+          GH_TOKEN: ${{ github.token }}

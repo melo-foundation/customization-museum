@@ -39,6 +39,28 @@ def push(msg):
     os.system(f"git add reports/dt && git commit -qm '{msg}' && git pull -q --rebase origin {os.environ['PUSH']} && git push -q origin HEAD:{os.environ['PUSH']}")
 
 
+def publish():
+    """Add the links found so far to resolved.json on main, where archive.py and build.py read them."""
+    links = {k: (v[0] if isinstance(v, list) else v) for k, v in found.items() if v}
+    if not links:
+        return
+    for attempt in range(5):
+        os.system("rm -rf /tmp/main && git clone -q --depth 1 --branch main https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY /tmp/main")
+        p = "/tmp/main/resolved.json"
+        cur = json.load(open(p)) if os.path.exists(p) else {}
+        new = {**cur, **links}
+        if new == cur:
+            return
+        json.dump(new, open(p, "w"), indent=1, sort_keys=True)
+        cmd = ("cd /tmp/main && git config user.name 'github-actions[bot]' && "
+               "git config user.email '41898282+github-actions[bot]@users.noreply.github.com' && "
+               f"git add resolved.json && git commit -qm 'Download links found in saved DesktopThemes pages ({len(new)})' && git push -q origin HEAD:main")
+        if os.system(cmd) == 0:
+            print("published", len(new), "links to main", flush=True)
+            return
+        time.sleep(20 * (attempt + 1))
+
+
 n = 0
 for e in entries:
     if e["id"] in found:
@@ -64,4 +86,7 @@ for e in entries:
     print(e["id"], found.get(e["id"], "unsure"), flush=True)
     if n % 50 == 0:
         push(f"dt resolve {SHARD}: {n}")
+    if n % 150 == 0:
+        publish()
 push(f"dt resolve {SHARD}: done")
+publish()
