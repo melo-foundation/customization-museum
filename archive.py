@@ -26,6 +26,13 @@ def all_urls(kinds=None):
                     urls[e[k]] = None
                     if kinds is not None:
                         kinds.setdefault(e[k], (k, e.get("page")))
+            # the only file link some sources have is a mirror kept in extra (themexp's filesubmit.com copies,
+            # windowsthemesfree's deviantART pages): treat it as the download
+            m = (e.get("extra") or {}).get("Mirror")
+            if not e.get("download") and isinstance(m, str) and m.startswith("http") and not host_of(m).endswith("archive.org"):
+                urls[m] = None
+                if kinds is not None:
+                    kinds.setdefault(m, ("download", e.get("page")))
     return list(urls)
 
 
@@ -52,6 +59,70 @@ def cdx_call(q, timeout):
         if e.code == 429:
             time.sleep(60)
         raise
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+
+
+_noredirect = urllib.request.build_opener(_NoRedirect)
+
+
+def follow(url, ts):
+    """What the site's file link (web/<ts>id_/<url>) gives a visitor, following redirects hop by hop:
+    'file' (not html), 'html' (a login page, landing page or error page in place of the file), 'missing' (the
+    Wayback Machine has no capture at the end of the chain), or None when it couldn't tell (try again later).
+    Paced with the CDX lookups, so a check job keeps to the same request rate."""
+    link = f"https://web.archive.org/web/{ts}id_/{url}"
+    for _ in range(6):
+        wait = _last_cdx[0] + CDX_GAP - time.time()
+        if wait > 0:
+            time.sleep(wait)
+        _last_cdx[0] = time.time()
+        try:
+            with _noredirect.open(urllib.request.Request(link, headers={"User-Agent": UA}), timeout=60) as r:
+                head = r.read(512)
+                ctype = r.headers.get("Content-Type", "").lower()
+                if "html" in ctype or head.lstrip()[:15].lower().startswith((b"<!doctype html", b"<html")):
+                    return "html"
+                return "file"
+        except urllib.error.HTTPError as e:
+            if e.code in (301, 302, 303, 307, 308) and e.headers.get("Location"):
+                link = urllib.parse.urljoin(link, e.headers["Location"])
+                continue
+            if e.code == 404:
+                return "missing"
+            if e.code == 429:
+                time.sleep(60)
+            return None
+        except Exception:
+            return None
+    return None
+
+
+def vet_due(u, kinds, state):
+    """A capture not yet confirmed to hold what the site promises. Downloads: every one, since a capture can be a
+    redirect whose target was never saved, or a login page. Pages and previews: only captures our own Save Page Now
+    jobs reported, which before 15 Dec 2026 were recorded under the submitted url while archive.org filed them
+    under the url the redirects ended at."""
+    s = state.get(u) or {}
+    if not s.get("ts") or s["ts"] == "2" or s.get("vetted"):
+        return False
+    if kinds.get(u, ("",))[0] == "download":
+        return True
+    return bool(s.get("saved")) and not s.get("u") and time.time() - s["saved"] > 2 * 86400
+
+
+def vet(u, state):
+    s = state[u]
+    got = follow(s.get("u") or u, s["ts"])
+    if got in ("file", "html"):
+        s["vetted"] = got
+    elif got == "missing":
+        # nothing there: back in the save queue (merge() honours "lost" over the older ts on main)
+        state[u] = {"ts": None, "lost": s["ts"], **({"fails": s["fails"]} if s.get("fails") else {})}
+    return got
 
 
 def snapshot_ts(url):
@@ -152,6 +223,7 @@ def check(shards=1, shard=0, budget=float("inf")):
     new = [u for u in urls if u not in state]
     retry = [u for u in urls if u in state and not state[u].get("ts") and (state[u].get("err") or state[u].get("sent") or preview_due(u, kinds, state))]
     print(len(new), "new urls,", len(retry), "to recheck", flush=True)
+    vets = [u for u in urls if vet_due(u, kinds, state)]
     for todo in (new, retry):
         hosts = {}
         for u in todo:
@@ -185,6 +257,20 @@ def check(shards=1, shard=0, budget=float("inf")):
                             state[u]["pagechecked"] = 1
                 save(STATE, state)
             print(host, len(us), "urls,", sum(1 for u in us if state.get(u, {}).get("ts")), "captured", flush=True)
+    # then confirm captures hold the file (downloads) or exist at all (our own saves), whatever time is left
+    print(len(vets), "captures to vet", flush=True)
+    tally = {}
+    for i, u in enumerate(vets, 1):
+        if time.time() - start > budget:
+            print("time budget reached", flush=True)
+            break
+        got = vet(u, state)
+        tally[got] = tally.get(got, 0) + 1
+        if i % 100 == 0:
+            save(STATE, state)
+            print("vetted", i, tally, flush=True)
+    save(STATE, state)
+    print("vetted:", tally, flush=True)
     stats()
 
 
@@ -284,6 +370,14 @@ def poll_jobs(jobs, state, auth):
         s = state.setdefault(u, {"ts": None})
         if r.get("status") == "success" and r.get("timestamp"):
             s.update(ts=r["timestamp"], saved=int(time.time()))
+            # original_url is the url after redirects, and the capture is filed under it: the site must link that
+            final = r.get("original_url")
+            if final and final != u:
+                s["u"] = final
+            else:
+                s.pop("u", None)
+            for k in ("vetted", "lost"):
+                s.pop(k, None)
             for k in ("err", "fails", "job"):
                 s.pop(k, None)
             ok += 1
@@ -299,6 +393,13 @@ def merge(path):
     state, theirs = load(STATE), json.load(open(path, encoding="utf-8"))
     for u, s in theirs.items():
         ours = state.get(u)
+        # a capture this run found missing beats the same capture still recorded on main
+        if s.get("lost") and ours and ours.get("ts") == s["lost"]:
+            state[u] = s
+            continue
+        if s.get("vetted") and ours and ours.get("ts") == s.get("ts"):
+            ours["vetted"] = s["vetted"]
+            continue
         if ours is None or s.get("ts") and not ours.get("ts"):
             state[u] = s
         elif not ours.get("ts"):
@@ -325,6 +426,9 @@ BLOCKED_GAP = 160
 RESUBMIT_AFTER = 86400  # a submitted url isn't sent again for a day; check picks up its capture meanwhile
 POLL_EVERY = 25      # submits between status checks
 RANK = {"page": 0, "download": 1, "preview": 2}
+# Hosts whose downloads only work signed in: Save Page Now would capture the login page, so their downloads aren't
+# submitted (pages and previews still are). WinCustomize: guests can't download (site banner, checked 15 Dec 2026).
+LOGIN_WALLED = {"wincustomize.com"}
 
 
 def save_missing(limit, workers=1, match="", shards=1, shard=0):
@@ -337,7 +441,8 @@ def save_missing(limit, workers=1, match="", shards=1, shard=0):
     # A preview whose page is not saved yet waits: saving the page usually saves the image with it.
     want = [u for u in all_urls(kinds) if u in state and state[u].get("ts") is None and state[u].get("fails", 0) < 3 and match in u
             and now - state[u].get("sent", 0) > RESUBMIT_AFTER and mine(u)
-            and not (kinds[u][0] == "preview" and kinds[u][1] in state and not state[kinds[u][1]].get("ts"))]
+            and not (kinds[u][0] == "preview" and kinds[u][1] in state and not state[kinds[u][1]].get("ts"))
+            and not (kinds[u][0] == "download" and host_of(u) in LOGIN_WALLED)]
     # pages first, then downloads, then previews; one host at a time, in turn, untried urls before ones that already
     # failed: a slow or throttled host can't hold the whole queue
     queues = {}
@@ -405,7 +510,12 @@ def save_missing(limit, workers=1, match="", shards=1, shard=0):
 def stats():
     state = load(STATE)
     have = sum(1 for s in state.values() if s.get("ts"))
-    print(f"{have}/{len(state)} urls have a snapshot, {len(all_urls()) - len(state)} unchecked")
+    vetted = {}
+    for v in state.values():
+        if v.get("vetted"):
+            vetted[v["vetted"]] = vetted.get(v["vetted"], 0) + 1
+    lost = sum(1 for v in state.values() if v.get("lost") and not v.get("ts"))
+    print(f"{have}/{len(state)} urls have a snapshot, {len(all_urls()) - len(state)} unchecked; vetted {vetted}, {lost} lost and requeued")
 
 
 if __name__ == "__main__":
