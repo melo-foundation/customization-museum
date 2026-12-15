@@ -65,6 +65,11 @@ def cdx_call(q, timeout):
 WB = os.environ.get("WAYBACK", "https://web.archive.org")
 
 
+# Playing captures back is limited harder than CDX lookups: at one request every 2.5 s, archive.org refused
+# connections from the runner within a minute (trial run, 15 Dec 2026). Keep file checks to 10 a minute.
+PLAYBACK_GAP = 6
+
+
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *a, **k):
         return None
@@ -81,7 +86,7 @@ def follow(url, ts):
     link = f"{WB}/web/{ts}id_/{url}"
     follow.err = None  # why it couldn't tell, for the run's log
     for _ in range(6):
-        wait = _last_cdx[0] + CDX_GAP - time.time()
+        wait = _last_cdx[0] + PLAYBACK_GAP - time.time()
         if wait > 0:
             time.sleep(wait)
         _last_cdx[0] = time.time()
@@ -300,14 +305,20 @@ def check(shards=1, shard=0, budget=float("inf")):
             print(host, len(us), "urls,", sum(1 for u in us if state.get(u, {}).get("ts")), "captured", flush=True)
     # then confirm captures hold the file (downloads) or exist at all (our own saves), whatever time is left
     print(len(vets), "captures to vet", flush=True)
-    tally = {}
+    tally, refused = {}, 0
     for i, u in enumerate(vets, 1):
         if time.time() - start > budget:
             print("time budget reached", flush=True)
             break
+        # archive.org refusing connections means it has blocked this runner: stop, a later run carries on
+        if refused >= 3:
+            print("archive.org is refusing connections, leaving the rest for the next run", flush=True)
+            break
         got = vet(u, state, kinds.get(u, ("download",))[0])
         # "unsure: http 503" and the like: why a capture is left for the next run
-        got = got or "unsure: " + str(getattr(follow, "err", None) or "lookup failed")[:40]
+        err = str(getattr(follow, "err", None) or "")
+        refused = refused + 1 if not got and ("refused" in err or "timed out" in err) else 0
+        got = got or "unsure: " + (err or "lookup failed")[:40]
         tally[got] = tally.get(got, 0) + 1
         if i % 100 == 0:
             save(STATE, state)
