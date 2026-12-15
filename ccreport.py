@@ -57,7 +57,7 @@ def main(scan_dir, out_dir):
             if len(parts) != 5:
                 continue
             ext, host, url, status, mime = parts
-            ext = classify(urlsplit(url).path)  # same rules for results from older runs
+            ext = classify(urlsplit(url).path, host)  # same rules for results from older runs
             if not ext:
                 continue
             u = urls.get(url)

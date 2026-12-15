@@ -1,64 +1,61 @@
 # Common Crawl scan
 
-126 crawls, 3769 index files scanned, 217752 unique urls on 7102 hosts (7056 hosts not in data/ or candidates/).
-Urls with the original 37 extensions: 155813. With the added ones: 61939.
+126 crawls, 3769 index files scanned (1-in-10 sample, run 49211363381; refiltered 15 Dec 2026 with stricter rules), 52965 unique urls on 2636 hosts (2595 hosts not in data/ or candidates/).
+Urls with the original 37 extensions: 10472. With the added ones: 42493.
 
 ## Per extension
 
 ext | urls | hosts | added
 --- | --- | --- | ---
-thm | 141497 | 173 | 
-zip | 16076 | 768 | yes
-gg | 7754 | 1736 | yes
+zip | 13803 | 761 | yes
 crx | 6804 | 18 | yes
-p3t | 5434 | 19 | yes
-rar | 4550 | 172 | yes
-dream | 3562 | 2062 | yes
-icl | 3411 | 26 | yes
-widget | 3024 | 132 | 
-wmz | 2527 | 172 | 
+p3t | 5432 | 18 | yes
+rar | 4548 | 170 | yes
+widget | 2914 | 115 | 
 bsz | 1995 | 18 | yes
-mts | 1878 | 324 | 
-thmx | 1776 | 189 | yes
-wba | 1532 | 36 | 
-milk | 1367 | 67 | yes
+wba | 1379 | 10 | 
 themepack | 1248 | 60 | 
+dream | 1214 | 13 | yes
 tar.xz | 1195 | 105 | yes
 wal | 1110 | 59 | yes
-theme | 988 | 280 | yes
 wsz | 879 | 169 | yes
 nth | 777 | 82 | 
 gadget | 760 | 244 | yes
-vlt | 702 | 23 | 
 bootskin | 695 | 14 | yes
-tsk | 621 | 78 | 
-cur | 406 | 23 | yes
+wmz | 668 | 54 | 
+vlt | 652 | 22 | 
+theme | 613 | 229 | yes
+tsk | 574 | 75 | 
 dxpack | 406 | 10 | 
 sis | 373 | 37 | yes
 logonxp | 367 | 14 | yes
 deskthemepack | 334 | 23 | 
 jisp | 304 | 45 | yes
 tar.gz | 299 | 50 | yes
+thm | 275 | 32 | 
 cursorfx | 250 | 10 | yes
 rmskin | 241 | 33 | 
 curxptheme | 220 | 11 | yes
 dxtheme | 215 | 10 | 
 ani | 195 | 32 | yes
 edj | 145 | 25 | yes
-ptf | 118 | 42 | 
 7z | 117 | 37 | yes
+ptf | 115 | 41 | 
 wms | 115 | 40 | 
 tbz2 | 105 | 13 | yes
+milk | 104 | 65 | yes
 tar.bz2 | 97 | 16 | yes
+cur | 96 | 22 | yes
 lzh | 94 | 12 | yes
-mco | 90 | 36 | 
 fb2k-component | 88 | 14 | yes
-qsf | 82 | 40 | 
+mco | 81 | 35 | 
 msstyles | 80 | 4 | 
 jar | 77 | 19 | yes
-fth | 74 | 28 | 
+qsf | 77 | 39 | 
 mct | 71 | 19 | 
+fth | 66 | 26 | 
 plsk | 63 | 4 | 
+gg | 60 | 30 | yes
 fat | 55 | 2 | yes
 rjs | 54 | 19 | yes
 utz | 51 | 38 | yes
@@ -73,15 +70,17 @@ xpi | 23 | 10 | yes
 sisx | 23 | 6 | yes
 ksf | 22 | 13 | yes
 acs3 | 15 | 7 | yes
-plsc | 12 | 6 | 
 qsk | 12 | 10 | 
+plsc | 12 | 6 | 
 ipz | 10 | 8 | 
-tgz | 9 | 7 | yes
 ysz | 9 | 9 | 
-xmpskin | 8 | 3 | yes
+tgz | 9 | 7 | yes
 acs2 | 8 | 4 | yes
+icl | 8 | 3 | yes
+xmpskin | 8 | 3 | yes
 acs | 6 | 4 | yes
 tsz | 6 | 6 | 
+mts | 3 | 3 | 
 sgf | 2 | 1 | yes
 acs4 | 1 | 1 | yes
 adiumemoticonset | 1 | 1 | 
@@ -90,86 +89,86 @@ adiumemoticonset | 1 | 1 |
 
 host | urls | status 200 | extensions
 --- | --- | --- | ---
-sheplers.com | 140556 | 140556 | thm:140556
 themebeta.com | 6691 | 6691 | crx:6691
 download.ps3-themes.com | 5367 | 5367 | p3t:5367
-gamefront.online | 4880 | 4880 | zip:3660 wal:973 rar:220 jar:9
+gamefront.online | 4874 | 4874 | zip:3660 wal:973 rar:220 jar:9
 download.gtanet.com | 4560 | 3947 | rar:2968 zip:1592
-gitlab.science.ru.nl | 3061 | 3061 | icl:3061
-downloads.wordpress.org | 2251 | 2251 | zip:2251
 bsplayer.com | 2022 | 2022 | bsz:1946 zip:69 rar:7
 files.all-free-download.com | 1820 | 1820 | zip:1820
-gfiber.googlesource.com | 1225 | 1225 | milk:1225
-jordbruksverket.se | 1118 | 1118 | thmx:844 wmz:274
 widgipedia.com | 1115 | 1115 | widget:1115
-s3.amazonaws.com | 908 | 908 | zip:906 tgz:1 mts:1
+s3.amazonaws.com | 907 | 907 | zip:906 tgz:1
 themes.rockbox.org | 620 | 620 | zip:620
 earningmoneyinretirement.com | 588 | 588 | vlt:588
 uma-pen.com | 415 | 415 | widget:415
-ghostery.com | 376 | 376 | gg:376
 ballpens.de | 370 | 370 | widget:370
-ess.uci.edu | 359 | 359 | wmz:359
 strikecoded.xtgem.com | 340 | 340 | nth:256 sis:52 thm:32
 widgety.co.uk | 339 | 339 | widget:339
-cpansearch.perl.org | 322 | 322 | cur:310 mco:9 theme:2 mts:1
-bebe.com | 318 | 318 | thm:318
-kusheldigi.com | 285 | 285 | gg:285
 media.gtanet.com | 280 | 280 | rar:178 zip:102
-westernhemispheres.com | 274 | 274 | icl:274
 themeraider.com | 237 | 237 | themepack:236 rmskin:1
 file.gofreedownload.net | 233 | 233 | zip:233
 themepack.me | 233 | 233 | deskthemepack:155 themepack:78
 entradium.com | 232 | 232 | widget:232
-kuehn-keramik.com | 225 | 225 | gg:225
-park.io | 216 | 216 | gg:216
 file2.gofreedownload.net | 208 | 208 | zip:208
-appbrain.com | 194 | 194 | widget:104 theme:76 dream:5 gg:2
 windows7themes.net | 189 | 189 | themepack:185 gadget:3 deskthemepack:1
-premid.app | 189 | 189 | gg:189
 media.forgecdn.net | 188 | 188 | zip:154 jar:34
 w2krepo.somnolescent.net | 184 | 184 | wmz:184
 naruminato.xtgem.com | 182 | 182 | sis:114 thm:29 nth:26 sisx:13
 creationsylvie.net | 157 | 157 | zip:138 rar:19
 mirrors.sonic.net | 149 | 149 | tar.xz:149
-minechecker.com | 148 | 148 | gg:148
-utcourts.gov | 143 | 143 | thmx:143
 themebowl.com | 139 | 139 | rar:93 nth:24 sis:15 zip:4
 claws-mail.org | 137 | 137 | tar.gz:137
-nas.er.usgs.gov | 136 | 136 | wmz:136
 wime.whoer.net | 129 | 129 | jisp:129
-5nok.com | 125 | 125 | dream:125
 ds-servers.com | 121 | 121 | rar:75 zip:39 7z:7
-rusnauka.com | 119 | 119 | wmz:119
-directives.sc.egov.usda.gov | 116 | 116 | wba:116
-mywot.com | 116 | 116 | gg:116
 pub.mate-desktop.org | 113 | 113 | tar.xz:113
-uptoplay.net | 113 | 113 | theme:104 widget:5 dream:2 gadget:1
 git.enlightenment.org | 108 | 108 | edj:95 theme:13
-xranks.com | 107 | 107 | gg:107
-unreal.ut-files.com | 104 | 104 | zip:103 7z:1
 obzornokia.ru | 104 | 104 | nth:104
-informascuola.it | 104 | 104 | mts:104
-bloglovin.com | 101 | 101 | gg:101
+unreal.ut-files.com | 104 | 104 | zip:103 7z:1
 looperz11.xtgem.com | 98 | 98 | thm:44 sis:28 nth:26
-trucking.org | 96 | 96 | thmx:96
-ntv-kino.ru | 95 | 95 | gg:95
-glfc.org | 94 | 94 | wmz:94
-dreamcodes.gg | 93 | 93 | gg:93
-ismcserver.online | 92 | 92 | gg:92
-ad-teaching.informatik.uni-freiburg.de | 89 | 89 | mts:89
+appbrain.com | 96 | 96 | widget:71 theme:20 vlt:2 ani:1
 psp-pals.com | 88 | 88 | zip:88
 styles.npds.org | 88 | 88 | zip:85 rar:3
 css-vip.ru | 85 | 85 | gadget:85
 windowsthemepack.com | 85 | 85 | deskthemepack:48 themepack:37
 freeiconsdownload.com | 80 | 80 | zip:63 rar:17
-fappstore.com | 80 | 80 | gg:80
-kurgan.supergraphics.idhost.kz | 78 | 78 | mts:78
-www12.riverviewbonus.idhost.kz | 77 | 77 | mts:77
-vdb.sensing-lab.com | 77 | 77 | mts:77
-nizhny-novgorod.windwardany.idhost.kz | 76 | 76 | mts:76
-gwwilkins.org | 76 | 76 | themepack:76
 files.ladoshki.com | 76 | 76 | tsk:76
-www19.windwardany.idhost.kz | 75 | 75 | mts:75
+gwwilkins.org | 76 | 76 | themepack:76
+aotamlanhanh.vn | 74 | 74 | tsk:74
+jahid.madpath.com | 74 | 74 | nth:74
+skin-soft.co.uk | 72 | 72 | msstyles:72
+msntrucastuce.fr | 65 | 65 | plsk:58 plsc:7
+ayumi.primenova.com | 63 | 63 | zip:63
+beliafun.xtgem.com | 63 | 63 | thm:50 sis:7 nth:4 utz:2
+robotask.com | 61 | 61 | tsk:61
+files.ru.ladoshki.com | 60 | 60 | tsk:60
+mirror.os6.org | 60 | 60 | tar.xz:60
+crydee.sai.msu.ru | 59 | 59 | wmz:59
+cur.cursors-4u.net | 56 | 56 | ani:38 cur:18
+files.softicons.com | 55 | 55 | zip:55
+traveloka.com | 55 | 55 | mct:48 mco:7
+changeinfo.ru | 54 | 54 | wmz:54
+desktop.retrogression.org | 54 | 54 | wsz:54
+mageia.mirror.garr.it | 54 | 54 | tbz2:54
+distro.ibiblio.org | 53 | 53 | tar.xz:48 wsz:3 tar.bz2:1 emerald:1
+hotelplan.ch | 53 | 53 | theme:53
+archlinux.mailtunnel.eu | 52 | 52 | tar.xz:52
+download.fy.3dyd.com | 52 | 52 | fb2k-component:52
+cibi-bijoux.com | 49 | 49 | rar:41 zip:8
+gentoo.osuosl.org | 49 | 49 | jisp:33 wsz:14 tbz2:2
+xoomer.virgilio.it | 48 | 48 | wsz:48
+archlinuxgr.tiven.org | 47 | 47 | tar.xz:47
+fsww1.com | 47 | 47 | zip:47
+theepupil.com | 47 | 47 | crx:47
+solomagny.tripod.com | 46 | 46 | wsz:46
+ninesages.org | 45 | 45 | zip:45
+zombies.es | 45 | 45 | widget:45
+cnrtl.fr | 44 | 44 | nth:4 bsz:4 edj:3 ipz:3
+de1.iconarchive.com | 44 | 44 | zip:36 rar:8
+gotfuturama.com | 43 | 43 | tsk:36 wsz:4 cur:3
+repo.antergos.info | 43 | 43 | tar.xz:43
+iconesgratuites.fr | 42 | 42 | zip:42
+tsuma.ojaru.jp | 41 | 41 | tsk:41
+mirrors.dotsrc.org | 40 | 40 | tar.xz:39 zip:1
+mygnr.com | 40 | 40 | wsz:40
 
 ## Coverage per crawl (index files done)
 

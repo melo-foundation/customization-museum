@@ -1,6 +1,6 @@
 """Find URLs of customization files (skins, themes, icon and cursor packs) in Common Crawl's URL index.
 
-  python3 ccscan.py CRAWL [MAX_FILES] [STRIDE]
+  python3 ccscan.py CRAWL [MAX_FILES] [STRIDE] [OFFSET|auto]
                                         -> ccscan-<CRAWL>.tsv     (ext, host, url, status, mime)
                                            ccscan-<CRAWL>.done    (index files finished; a rerun skips them)
                                            ccscan-<CRAWL>.failed  (index files given up on in this run)
@@ -14,9 +14,11 @@ growing waits) and queried locally, and a run that keeps failing stops early and
 
 The index files of a crawl are sorted by reversed host name, so the first files only cover a few
 top-level domains. STRIDE N scans every Nth file across the whole crawl: a quick, even sample of hosts.
-A later run with a smaller stride and resume_run fills in the rest.
+OFFSET picks which file of each N to start from. "auto" picks, per crawl, a slice that no earlier run
+(its .done file, from resume_run) has scanned yet, staggered from crawl to crawl so that together the crawls
+cover different parts of the host space. Each auto pass costs about the same as the first sample.
 """
-import gzip, os, random, re, sys, time, urllib.request
+import gzip, os, random, re, sys, time, urllib.request, zlib
 
 # Extensions that only ever mean a skin, theme or similar customization file.
 FIRST_EXTS = [  # the original list (first scans, Nov 2026)
@@ -25,7 +27,10 @@ FIRST_EXTS = [  # the original list (first scans, Nov 2026)
     "dxtheme", "dxpack", "rmskin", "lsz", "widget", "nth", "thm", "ptf", "tsk",
     "adiummessagestyle", "adiumemoticonset", "adiumicon", "adiumsoundset", "adiumstatusicons", "listtheme", "listlayout",
 ]
-EXTS = FIRST_EXTS + [
+# Original extensions that the first full sample (Dec 2026) showed are mostly something else:
+# .thm (camera thumbnails, a clothing shop's pages), .mts (AVCHD video), .wba (document ids).
+NOISY_FIRST = ["thm", "mts", "wba"]
+EXTS = [e for e in FIRST_EXTS if e not in NOISY_FIRST] + [
     # media players
     "wsz", "wal",                          # Winamp classic / modern (also XMMS, Audacious, Webamp)
     "milk",                                # MilkDrop presets
@@ -42,17 +47,18 @@ EXTS = FIRST_EXTS + [
     "utz",                                 # Sony Ericsson themes
     "p3t",                                 # PlayStation 3 themes
     # desktop
-    "gadget", "gg",                        # Windows Sidebar gadgets, Google Desktop gadgets
-    "bootskin", "logonxp", "dream",        # Stardock BootSkin, LogonStudio, DeskScapes
+    "gadget",                              # Windows Sidebar gadgets
+    "bootskin", "logonxp",                 # Stardock BootSkin, LogonStudio
     "cursorfx", "curxptheme", "ani",       # CursorFX, CursorXP, animated cursors
-    "icl",                                 # icon libraries
-    "thmx",                                # Office themes
     "emerald", "edj", "etheme",            # Emerald (Compiz), Enlightenment 17 and 16
     # messengers
     "jisp",                                # Psi / Jabber icon and emoticon sets
 ]
 # Extensions that also have other common uses: kept only when the path names a skin or theme.
-KW_EXTS = [
+KW_EXTS = NOISY_FIRST + [
+    "gg",                                  # Google Desktop gadgets (also .gg domain names in paths)
+    "dream",                               # DeskScapes dreams
+    "icl",                                 # icon libraries (also Clean source code)
     "acs",                                 # AIMP 1 skins (also Microsoft Agent characters)
     "sgf",                                 # Sonique skins (also Go game records)
     "fat",                                 # FreeAmp / Zinf themes
@@ -68,6 +74,9 @@ KEYWORDS = re.compile(
     r"visual[-_ ]?style|msstyle|windowblind|winamp|sonique|freeamp|zinf|aimp|(?<![a-z])psp(?![a-z])|"
     r"personas?(?![a-z])|kde-look|gnome-look|xfce-look|box-look"
 )
+# Never a museum file, whatever the extension: Office "save as web page" folders, source code browsers.
+DENY_ALL = re.compile(r"[._]files/|/-/(blob|commits|tree|raw)/|/(blob|commits|tree)/[0-9a-f]{7,}/|/\+/|/image\d+\.wmz$")
+DENY_HOSTS = re.compile(r"(^|\.)(googlesource\.com|cpansearch\.perl\.org|downloads\.wordpress\.org|sheplers\.com)$|^gitlab\.")
 # Website templates and the like: themes, but not the kind the museum collects.
 DENY = re.compile(
     r"wordpress|wp-content|/wp/|joomla|drupal|magento|prestashop|opencart|shopify|woocommerce|"
@@ -79,25 +88,27 @@ PREFILTER = r"\.(" + "|".join(re.escape(e) for e in sorted(ALL, key=len, reverse
 TAIL = re.compile(PREFILTER)
 KW_SET = set(KW_EXTS)
 # Android package names such as /app/com.example.clock.widget (app stores like appbrain.com)
-PACKAGE = re.compile(r"/(com|org|net|de|ru|jp|cn|uk|fr|it|br|es|kr|in|io|me|co|info|mobi|nl|pl|tw|vn|us|ch|at)\.[a-z0-9_-]+\.[a-z0-9_.-]+$")
+PACKAGE = re.compile(r"/[a-z][a-z0-9_]*(\.[a-z0-9_]+){2,}\.(widget|theme|dream|gg)$")
 DRUPAL = re.compile(r"/sites/|/core/themes/|/([^/]+)/\1\.theme$")  # Drupal keeps <name>/<name>.theme
 BASE = "https://data.commoncrawl.org/"
 UA = "customization-museum ccscan (+https://github.com/melo-foundation/customization-museum)"
 
 
-def classify(path):
-    """Extension label for a url path, or None when it is not a customization file."""
+def classify(path, host=""):
+    """Extension label for a url, or None when it is not a customization file.
+    Keyword-gated extensions count when the host or the path names a skin or theme (skins16.wincustomize.com)."""
     p = path.lower()
+    h = (host or "").lower()
     m = TAIL.search(p)
     if not m:
         return None
     ext = m.group(1)
-    if PACKAGE.search(p):
+    if PACKAGE.search(p) or DENY_ALL.search(p) or DENY_HOSTS.search(h):
         return None
     if ext in KW_SET:
         if DENY.search(p) or (ext == "theme" and DRUPAL.search(p)):
             return None
-        if ext != "theme" and not KEYWORDS.search(p[: m.start()]):
+        if ext != "theme" and not KEYWORDS.search(h + p[: m.start()]):
             return None
     return ext
 
@@ -134,15 +145,26 @@ def download(url, dest):
     return None, None
 
 
-def scan(crawl, limit, stride=1):
+def pick_offset(crawl, files, stride, done):
+    start = zlib.crc32(crawl.encode()) % stride
+    for k in range(stride):
+        o = (start + k) % stride
+        if not any(f.rsplit("/", 1)[1] in done for f in files[o::stride]):
+            return o
+    return start
+
+
+def scan(crawl, limit, stride=1, offset="0"):
     import duckdb
 
     listing = get(f"{BASE}crawl-data/{crawl}/cc-index-table.paths.gz")
     files = [BASE + p for p in gzip.decompress(listing).decode().split() if "/subset=warc/" in p]
-    files = files[::stride]
-    files = files[:limit] if limit else files
     done_path = f"ccscan-{crawl}.done"
     done = set(open(done_path).read().split()) if os.path.exists(done_path) else set()
+    off = pick_offset(crawl, files, stride, done) if offset == "auto" else int(offset or 0)
+    print(f"{crawl}: every {stride} index files from offset {off}", flush=True)
+    files = files[off::stride]
+    files = files[:limit] if limit else files
     todo = [f for f in files if f.rsplit("/", 1)[1] not in done]
     print(crawl, len(files), "index files,", len(files) - len(todo), "already done,", len(todo), "to scan", flush=True)
 
@@ -170,7 +192,7 @@ def scan(crawl, limit, stride=1):
         ).fetchall()
         os.remove(tmp)
         for path, host, proto, port, query, status, mime in rows:
-            ext = classify(path or "")
+            ext = classify(path or "", host)
             if ext:
                 url = f"{proto or 'http'}://{host}{':' + str(port) if port else ''}{path}{'?' + query if query else ''}"
                 out.write("\t".join(str(x) for x in (ext, host, url, status, mime)) + "\n")
@@ -218,6 +240,16 @@ SAMPLES = {
     "/ps3/themes/Halo.p3t": "p3t",
     "/files/presets/Geiss - Spiral.milk": "milk",
     "/page.html": None,
+    "/Mens/Jeans/pc/477/478.thm": None,
+    "/files/themes/nokia_blue.thm": "thm",
+    "/domain/otilap.gg": None,
+    "/help/install_help/ord.anddev.andweather.widget": None,
+    "/bhandari_files/image246.wmz": None,
+    "/skins/wmp/modernblue.wmz": "wmz",
+    "/quebec-2016_files/themedata.thmx": None,
+    "/ex2/videos/Natural-Video/00017.MTS": None,
+    "/17795.wba": None,
+    "/clean/-/blob/abf857b0/Libraries/Gast/Gen.icl": None,
     "/app/digital-clock/com.maize.digitalclock.widget": None,
     "/app/go-launcher-theme/com.gau.go.launcherex.theme": None,
     "/files/Luna.Royale.theme": "theme",
@@ -237,4 +269,4 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["--test"]:
         test()
     arg = lambda i: int(sys.argv[i]) if len(sys.argv) > i and sys.argv[i] else 0
-    scan(sys.argv[1], arg(2), arg(3) or 1)
+    scan(sys.argv[1], arg(2), arg(3) or 1, sys.argv[4] if len(sys.argv) > 4 else "0")
