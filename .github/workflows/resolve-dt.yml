@@ -1,0 +1,22 @@
+name: resolve-dt
+# Read-only toward archive.org: finds DesktopThemes download links in saved pages. Commits reports/dt/ to this branch.
+on:
+  push:
+    branches: [claude/probe]
+    paths: [devtools/resolve_dt.py, .github/workflows/resolve-dt.yml]
+permissions:
+  contents: write
+jobs:
+  resolve:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2]
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          PUSH=${{ github.ref_name }} python3 devtools/resolve_dt.py 3 ${{ matrix.shard }}
