@@ -1,6 +1,6 @@
 """Find the real files (zips, msstyles, wsz...) behind the museum's deviantART entries. Changes nothing.
 
-  python3 da_files.py sample OUT.json [N_PER_GROUP] [PROBE]   # test on a seeded sample, write a report
+  python3 da_files.py sample OUT.json [N_PER_GROUP] [PROBE]   # test on a seeded sample (SHARDS/SHARD env split it)
   python3 da_files.py find OUT.json [START] [COUNT]            # every deviantART entry (or a slice), write a report
 
 For each deviation it looks, in this order:
@@ -20,7 +20,8 @@ import archive
 from lib import UA
 
 WB = "https://web.archive.org"
-CAP = 200 * 1024 * 1024  # largest file fetched in full to check it
+CAP = 64 * 1024 * 1024  # larger files are checked from their first 64 MB
+STATS = Counter()
 NUM = re.compile(r"-(\d+)(?:[/?#].*)?$")
 UUID = re.compile(r"^da-([0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12})$")
 DLHREF = re.compile(r"""https?:(?://|\\/\\/)(?:www\.)?deviantart\.com(?:/|\\/)download(?:/|\\/)\d+(?:/|\\/)[^"'\s<>\\]*""")
@@ -32,7 +33,7 @@ MAGIC = [(b"PK\x03\x04", "zip"), (b"PK\x05\x06", "zip"), (b"Rar!", "rar"), (b"7z
 _last = [0.0]
 
 
-def wb_get(url, timeout=120, follow=True, limit=CAP):
+def wb_get(url, timeout=60, follow=True, limit=CAP):
     """GET from web.archive.org at most one request per archive.CDX_GAP. Returns (status, headers, body|None, final url)."""
     wait = _last[0] + archive.CDX_GAP - time.time()
     if wait > 0:
@@ -43,22 +44,29 @@ def wb_get(url, timeout=120, follow=True, limit=CAP):
         def redirect_request(self, *a, **k):
             return None
     opener = urllib.request.build_opener() if follow else urllib.request.build_opener(NoRedirect)
-    for attempt in range(4):
+    for attempt in range(3):
+        t0 = time.time()
+        STATS["replay requests"] += 1
         try:
             with opener.open(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=timeout) as r:
                 body = r.read(limit + 1)
+                STATS["replay secs"] += time.time() - t0
                 return r.status, dict(r.headers), body, r.geturl()
         except urllib.error.HTTPError as e:
+            STATS["replay secs"] += time.time() - t0
             if e.code == 429:
+                STATS["replay 429"] += 1
                 time.sleep(60)
                 continue
             if e.code in (502, 503, 504):
+                STATS[f"replay {e.code}"] += 1
                 time.sleep(10 * 2 ** attempt)
                 continue
             return e.code, dict(e.headers or {}), None, url
         except Exception as e:
+            STATS["replay secs"] += time.time() - t0
+            STATS["replay " + type(e).__name__] += 1
             time.sleep(5 * 2 ** attempt)
-            err = type(e).__name__
     return 0, {}, None, url
 
 
@@ -66,15 +74,20 @@ def cdx(url, prefix=False, limit=50):
     """[(timestamp, original, status, mime, length)] for 2xx/3xx captures."""
     q = (f"{WB}/cdx/search/cdx?url={urllib.parse.quote(url, safe='')}&output=json&fl=timestamp,original,statuscode,mimetype,length"
          f"&filter=statuscode:[23]..&limit={limit}" + ("&matchType=prefix" if prefix else ""))
-    for attempt in range(4):
+    for attempt in range(3):
+        t0 = time.time()
+        STATS["cdx requests"] += 1
         try:
-            with archive.cdx_call(q, 90) as r:
+            with archive.cdx_call(q, 60) as r:
                 raw = r.read()
+            STATS["cdx secs"] += time.time() - t0
             rows = json.loads(raw) if raw.strip() else []
             return [tuple(x) for x in rows[1:]]
         except json.JSONDecodeError:
             return []
-        except Exception:
+        except Exception as e:
+            STATS["cdx secs"] += time.time() - t0
+            STATS["cdx " + (f"http {e.code}" if isinstance(e, urllib.error.HTTPError) else type(e).__name__)] += 1
             time.sleep(5 * 2 ** attempt)
     return None  # lookup failed (not the same as "no captures")
 
@@ -107,7 +120,8 @@ def verify(ts, original):
     ct = (h.get("Content-Type") or h.get("content-type") or "").split(";")[0]
     if k in ("html/xml", "png", "jpeg", "gif") or ct.startswith("text/html"):
         return {"ok": False, "why": f"not a file ({k}, {ct})", "size": len(body)}
-    return {"ok": True, "size": len(body), "truncated": len(body) > CAP, "sha256": hashlib.sha256(body).hexdigest(), "kind": k,
+    whole = len(body) <= CAP
+    return {"ok": True, "size": len(body) if whole else f">{CAP}", "sha256": hashlib.sha256(body).hexdigest() if whole else None, "kind": k,
             "content_type": ct, "wayback": f"{WB}/web/{ts}id_/{original}"}
 
 
@@ -116,14 +130,14 @@ def try_capture(rows, depth=0):
     tried = 0
     files = [r for r in rows if r[2].startswith("2") and is_file(r[3], r[1])]
     redirects = [r for r in rows if r[2].startswith("3")]
-    for ts, orig, st, mime, ln in sorted(files, key=lambda r: r[0])[:3]:
+    for ts, orig, st, mime, ln in sorted(files, key=lambda r: r[0])[:2]:
         v = verify(ts, orig)
         tried += 1
         if v["ok"]:
             return dict(v, via=orig)
     if depth == 0:
         seen = set()
-        for ts, orig, st, mime, ln in sorted(redirects, key=lambda r: r[0])[:3]:
+        for ts, orig, st, mime, ln in sorted(redirects, key=lambda r: r[0])[:2]:
             tgt = redirect_target(ts, orig)
             if not tgt or tgt in seen:
                 continue
@@ -149,11 +163,11 @@ def page_forms(page):
 
 
 def links_in_page(page):
-    """Download links written in archived copies of the page (oldest first, at most 3 copies read)."""
+    """Download links written in the oldest archived copy of the page (each url form tried once)."""
     found = []
     for form in page_forms(page):
-        rows = cdx(form, limit=20) or []
-        for ts, orig, st, mime, ln in [r for r in rows if r[2] == "200" and "html" in r[3]][:3]:
+        rows = cdx(form, limit=5) or []
+        for ts, orig, st, mime, ln in [r for r in rows if r[2] == "200" and "html" in r[3]][:1]:
             _, _, body, _ = wb_get(f"{WB}/web/{ts}id_/{orig}", limit=3 * 1024 * 1024)
             if not body:
                 continue
@@ -176,9 +190,16 @@ def api_state(uuid, probe):
         return {"alive": False, "error": j.get("_error")}
     r = {"alive": True, "downloadable": bool(j.get("is_downloadable")), "filesize": j.get("download_filesize")}
     if probe and r["downloadable"]:
-        d = A.api(f"/deviation/download/{uuid}", mature_content="false")
+        try:
+            rq = urllib.request.Request(f"{A.API}/deviation/download/{uuid}?mature_content=false",
+                                        headers={"User-Agent": UA, "Authorization": "Bearer " + A._tok["t"]})
+            with urllib.request.urlopen(rq, timeout=60) as resp:
+                d = json.load(resp)
+        except urllib.error.HTTPError as e:
+            d = {"_error": e.code, "body": e.read()[:300].decode("utf-8", "replace")}
+        time.sleep(2)
         if "_error" in d or not d.get("src"):
-            r["download"] = {"ok": False, "why": str(d.get("_error") or d)[:200]}
+            r["download"] = {"ok": False, "why": f"{d.get('_error')} {d.get('body', '')}"[:300]}
         else:
             src = d["src"]
             try:
@@ -292,6 +313,8 @@ def main():
     mode, outp = sys.argv[1], sys.argv[2]
     if mode == "sample":
         todo = sample(int(sys.argv[3]) if len(sys.argv) > 3 else 30)
+        shards, shard = int(os.environ.get("SHARDS", "1")), int(os.environ.get("SHARD", "0"))
+        todo = todo[shard::shards]
         probe_left = [int(sys.argv[4]) if len(sys.argv) > 4 else 5]
     else:
         es = entries()
@@ -307,11 +330,15 @@ def main():
         print(f"[{i + 1}/{len(todo)}] {r['group'][:22]:22} {(r['title'] or '')[:40]:40} "
               f"{'FILE ' + w['kind'] + ' ' + str(w['size']) + ' via ' + w['how'] if w else 'no file'}"
               f"{' | api ' + json.dumps(r['api'])[:160] if r.get('api') else ''} ({r['secs']}s)", flush=True)
+        print("   stats so far:", {k: round(v) for k, v in STATS.items()}, flush=True) if i % 10 == 9 else None
         if i % 10 == 9:
             json.dump({"rows": rows, "summary": summary(rows)}, open(outp, "w"), indent=1)
     s = summary(rows)
     json.dump({"rows": rows, "summary": s}, open(outp, "w"), indent=1)
     print(json.dumps(s, indent=1))
+    print("REQUESTS", {k: round(v) for k, v in STATS.items()})
+    for r in rows:  # the report artifact is not always reachable, so the log carries every row
+        print("ROW", json.dumps({k: r.get(k) for k in ("group", "title", "page", "download", "dl_captures", "page_links", "wayback", "api", "secs")}))
 
 
 if __name__ == "__main__":

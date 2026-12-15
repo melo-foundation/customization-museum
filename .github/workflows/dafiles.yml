@@ -7,10 +7,10 @@ on:
     inputs:
       per_group:
         description: entries sampled per group
-        default: "30"
+        default: "20"
       probe:
-        description: deviations to try through the API download endpoint
-        default: "5"
+        description: deviations each runner tries through the API download endpoint
+        default: "1"
   push:
     branches: [claude/deviantart-files]
     paths: [da_files.py, .github/workflows/dafiles.yml]
@@ -22,12 +22,17 @@ jobs:
   sample:
     runs-on: ubuntu-latest
     timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix: {shard: [0, 1, 2]}  # 3 runners, 3 IPs, each inside archive.org's per-IP lookup limit
     steps:
       - uses: actions/checkout@v4
-      - run: python3 da_files.py sample report.json ${{ inputs.per_group || '30' }} ${{ inputs.probe || '5' }}
+      - run: python3 da_files.py sample report.json ${{ inputs.per_group || '20' }} ${{ inputs.probe || '1' }}
         env:
           DA_CLIENT_ID: ${{ secrets.DA_CLIENT_ID }}
           DA_CLIENT_SECRET: ${{ secrets.DA_CLIENT_SECRET }}
+          SHARDS: "3"
+          SHARD: ${{ matrix.shard }}
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: dafiles-report, path: report.json, retention-days: 30}
+        with: {name: 'dafiles-report-${{ matrix.shard }}', path: report.json, retention-days: 30}
