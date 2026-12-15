@@ -1,0 +1,19 @@
+name: mfprobe
+# Read-only: what the Wayback Machine and MediaFire's public API hold for the museum's MediaFire links. Commits reports/mfprobe.txt here.
+on:
+  push:
+    branches: [claude/probe]
+    paths: [devtools/mfprobe.py, .github/workflows/mfprobe.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          PUSH=${{ github.ref_name }} python3 devtools/mfprobe.py
