@@ -5,6 +5,9 @@ name: dafiles
 on:
   workflow_dispatch:
     inputs:
+      mode:
+        description: "index (whole museum, one listing) or sample"
+        default: index
       per_group:
         description: entries sampled per group
         default: "20"
@@ -19,7 +22,19 @@ permissions:
   contents: read
 
 jobs:
+  index:
+    if: (inputs.mode || 'index') == 'index'
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 da_files.py index found.json 10800
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: dafiles-index, path: found.json, retention-days: 30}
+
   sample:
+    if: inputs.mode == 'sample'
     runs-on: ubuntu-latest
     timeout-minutes: 150
     strategy:

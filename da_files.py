@@ -1,7 +1,8 @@
 """Find the real files (zips, msstyles, wsz...) behind the museum's deviantART entries. Changes nothing.
 
   python3 da_files.py sample OUT.json [N_PER_GROUP] [PROBE]   # test on a seeded sample (SHARDS/SHARD env split it)
-  python3 da_files.py find OUT.json [START] [COUNT]            # every deviantART entry (or a slice), write a report
+  python3 da_files.py index OUT.json [BUDGET_S]                # whole museum: list captured download links once, check hits
+  python3 da_files.py find OUT.json [START] [COUNT]            # every deviantART entry (or a slice), one by one
 
 For each deviation it looks, in this order:
   1. Wayback captures of its download link, www.deviantart.com/download/<numeric id>/... (any token or file name).
@@ -309,8 +310,82 @@ def sample(n):
     return out
 
 
+def list_downloads(budget):
+    """{numeric id: [cdx rows]}: every captured www.deviantart.com/download/... url, listed page by page (one request
+    per 50,000 urls instead of one per deviation). Stops early after BUDGET seconds; returns (rows, finished)."""
+    out, key, t0, pages = {}, None, time.time(), 0
+    while time.time() - t0 < budget:
+        q = (f"{WB}/cdx/search/cdx?url=www.deviantart.com/download/&matchType=prefix&output=json"
+             f"&fl=timestamp,original,statuscode,mimetype,length&filter=statuscode:[23]..&collapse=urlkey&limit=50000&showResumeKey=true")
+        if key:
+            q += "&resumeKey=" + urllib.parse.quote(key)
+        rows = None
+        for attempt in range(5):
+            t1 = time.time()
+            STATS["cdx requests"] += 1
+            try:
+                with archive.cdx_call(q, 300) as r:
+                    rows = json.load(r)
+                STATS["cdx secs"] += time.time() - t1
+                break
+            except Exception as e:
+                STATS["cdx secs"] += time.time() - t1
+                STATS["cdx " + (f"http {e.code}" if isinstance(e, urllib.error.HTTPError) else type(e).__name__)] += 1
+                time.sleep(15 * 2 ** attempt)
+        if rows is None:
+            print("listing failed at page", pages, flush=True)
+            return out, False
+        key = None
+        if len(rows) > 1 and rows[-2] == []:
+            key, rows = rows[-1][0], rows[:-2]
+        for row in rows[1:]:
+            m = re.search(r"/download/(\d+)", row[1])
+            if m:
+                out.setdefault(m.group(1), []).append(tuple(row))
+        pages += 1
+        print(f"listing page {pages}: {len(out)} deviations with a captured download link ({round(time.time() - t0)}s)", flush=True)
+        if not key:
+            return out, True
+    return out, False
+
+
+def index(outp, budget):
+    """Whole museum: list captured download links once, then check each museum deviation that has one."""
+    es = entries()
+    listed, done = list_downloads(budget)
+    print(f"listing {'finished' if done else 'STOPPED EARLY'}: {len(listed)} deviations on deviantART have a captured download link", flush=True)
+    hits = [e for e in es if e["num"] in listed]
+    print(f"museum: {len(es)} deviantART entries, {len(hits)} with a captured download link", flush=True)
+    by = Counter(e["src"] + (", no uuid" if not e["uuid"] else "") for e in es)
+    hit_by = Counter(e["src"] + (", no uuid" if not e["uuid"] else "") for e in hits)
+    found, t0, check_budget = [], time.time(), int(os.environ.get("CHECK_BUDGET", "5400"))
+    rnd = random.Random(1)
+    hits = rnd.sample(hits, len(hits))  # a time-limited check is then an even sample of all hits
+    for i, e in enumerate(hits):
+        if time.time() - t0 > check_budget:
+            print(f"check budget reached after {i} of {len(hits)} hits", flush=True)
+            break
+        got = try_capture(listed[e["num"]])
+        found.append(dict(e, wayback=got))
+        print(f"[{i + 1}/{len(hits)}] {e['src'][:16]:16} {(e['title'] or '')[:40]:40} "
+              f"{'FILE ' + got['kind'] + ' ' + str(got['size']) if got else 'capture is not the file'}", flush=True)
+        if i % 25 == 24:
+            json.dump(found, open(outp, "w"), indent=1)
+    ok = Counter(e["src"] + (", no uuid" if not e["uuid"] else "") for e in found if e["wayback"])
+    chk = Counter(e["src"] + (", no uuid" if not e["uuid"] else "") for e in found)
+    json.dump(found, open(outp, "w"), indent=1)
+    for k in sorted(by):
+        print(f"SUMMARY {k}: {by[k]} entries, {hit_by[k]} with a captured download link, {chk[k]} of those checked, {ok[k]} hold the file itself")
+    print("REQUESTS", {k: round(v) for k, v in STATS.items()})
+    for e in found:
+        if e["wayback"]:
+            print("FOUND", json.dumps({k: e.get(k) for k in ("id", "title", "page", "wayback")}))
+
+
 def main():
     mode, outp = sys.argv[1], sys.argv[2]
+    if mode == "index":
+        return index(outp, int(sys.argv[3]) if len(sys.argv) > 3 else 7200)
     if mode == "sample":
         todo = sample(int(sys.argv[3]) if len(sys.argv) > 3 else 30)
         shards, shard = int(os.environ.get("SHARDS", "1")), int(os.environ.get("SHARD", "0"))
