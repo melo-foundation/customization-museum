@@ -34,27 +34,16 @@ def cdx(q, label):
     rows = body.decode("latin-1").splitlines() if body else []
     log(f"## CDX {label}: {st} {len(rows)} rows\n   " + "\n   ".join(rows[:15]))
 
-# live hosts
-show("filesubmit live", "http://www.filesubmit.com/dl.php?www.themexp.org+themexp+100058.zip")
-show("themexp live", "http://www.themexp.org/")
-for i in ("17Mq37uVdZFWP2cbdY-IkfUVyGP1Sx8-B", "1bnEdObxp74zaPcDlnvB4IhANlDg-polB"):
-    show("drive open page", f"https://drive.google.com/open?id={i}")
-    show("drive direct", f"https://drive.usercontent.google.com/download?id={i}&export=download")
-    show("drive uc", f"https://drive.google.com/uc?export=download&id={i}")
-show("dropbox dl=1", "https://www.dropbox.com/s/7auyjhq3338bklo/MSN%204.6%20Skin%20For%20WLM%202009.rar?dl=1")
-show("mediafire live", "https://www.mediafire.com/?bwhz2iumxb41f8u", 200000, r'https?://download\d*\.mediafire\.com/[^"\'<> ]+')
-show("desktopthemes live", "http://desktopthemes.co/?attachment_id=10002", 200000, r'https?://[^"\'<> ]*wp-content/uploads/[^"\'<> ]+')
-# what the Wayback Machine already holds
-show("desktopthemes attachment capture", f"{WB}/web/20140802223102id_/http://desktopthemes.co/?attachment_id=10002", 300000, r'https?://[^"\'<> ]*wp-content/uploads/[^"\'<> ]+\.(?:zip|rar|7z|exe|msstyles|theme|themepack)')
-show("themexp preview capture", f"{WB}/web/20070507155554id_/http://www.themexp.org:80/preview.php?mid=100058&type=icon&view=date&page=&cat=&name=MyComputer.zip&proddesc=Icons&catdesc=Computer/OS&namedesc=MyComputer", 300000, r'(?:href|src)="([^"]*(?:download|dl\.php|\.zip|filesubmit)[^"]*)"')
-show("mediafire capture", f"{WB}/web/2010/http://www.mediafire.com/?bwhz2iumxb41f8u", 300000, r'https?://download\d*\.mediafire\.com/[^"\'<> ]+')
-cdx("url=filesubmit.com/*&output=txt&fl=timestamp,original,statuscode,mimetype,length&limit=15&filter=statuscode:200", "filesubmit 200s")
-cdx("url=filesubmit.com/dl.php*&output=txt&fl=timestamp,original,statuscode,mimetype&limit=15", "filesubmit dl.php any")
-cdx("url=themexp.org/*&output=txt&fl=timestamp,original,statuscode,mimetype,length&filter=mimetype:application/.*&limit=15", "themexp.org files")
-cdx("url=themexp.org/*&output=txt&fl=original&filter=mimetype:application/.*&collapse=urlkey&limit=100000", "themexp.org file count")
-cdx("url=desktopthemes.co/wp-content/uploads/*&output=txt&fl=original,statuscode,mimetype&filter=!mimetype:image/.*&collapse=urlkey&limit=20", "desktopthemes non-image uploads")
-cdx("url=download*.mediafire.com&matchType=domain&output=txt&fl=original&limit=5", "mediafire direct")
-
+# second pass: ThemeXP's own file server and DesktopThemes attachment pages
+cdx("url=files.themexp.org/*&output=txt&fl=original,statuscode,mimetype,length&collapse=urlkey&limit=40", "files.themexp.org sample")
+cdx("url=files.themexp.org/*&output=txt&fl=statuscode,mimetype&collapse=urlkey&limit=200000", "files.themexp.org all (status mimetype)")
+cdx("url=themexp.org/dl.php*&output=txt&fl=original,statuscode&collapse=urlkey&limit=20", "themexp dl.php")
+cdx("url=themexp.org/download.php*&output=txt&fl=timestamp,original,statuscode,mimetype&collapse=urlkey&limit=10", "themexp download.php")
+cdx("url=filesubmit.com/dl.php?www.themexp.org*&output=txt&fl=timestamp,original,statuscode,mimetype&limit=20", "filesubmit themexp")
+cdx("url=filesubmit.com/dl.php?www.themexp.org*&output=txt&fl=statuscode&collapse=urlkey&limit=100000", "filesubmit themexp count")
+body = show("themexp theme_detail capture", f"{WB}/web/2007/http://www.themexp.org/theme_control.php?view=theme_detail&type=icon&name=MyComputer.zip&mid=100058&page=preview", 300000, r'(?:href|src|action)="([^"]*)"')
+body = show("desktopthemes attachment page", f"{WB}/web/20140819090517id_/http://desktopthemes.co/mcc-vs-for-xp/mcc-vs", 300000, r'(?:href|src)="([^"]*(?:upload|download|\.zip|\.rar|deviantart|attachment)[^"]*)"')
+body = show("desktopthemes item page", f"{WB}/web/2014/http://desktopthemes.co/mcc-vs-for-xp", 300000, r'(?:href)="([^"]*(?:upload|download|\.zip|\.rar|deviantart|attachment|mediafire|box)[^"]*)"')
 os.makedirs("reports", exist_ok=True)
 open("reports/probe.txt", "w").write("\n".join(out) + "\n")
 if os.environ.get("PUSH"):
