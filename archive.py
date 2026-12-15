@@ -79,6 +79,7 @@ def follow(url, ts):
     Wayback Machine has no capture at the end of the chain), or None when it couldn't tell (try again later).
     Paced with the CDX lookups, so a check job keeps to the same request rate."""
     link = f"{WB}/web/{ts}id_/{url}"
+    follow.err = None  # why it couldn't tell, for the run's log
     for _ in range(6):
         wait = _last_cdx[0] + CDX_GAP - time.time()
         if wait > 0:
@@ -99,9 +100,12 @@ def follow(url, ts):
                 return "missing"
             if e.code == 429:
                 time.sleep(60)
+            follow.err = f"http {e.code}"
             return None
-        except Exception:
+        except Exception as e:
+            follow.err = f"{type(e).__name__} {e}"[:100]
             return None
+    follow.err = "too many redirects"
     return None
 
 
@@ -302,6 +306,8 @@ def check(shards=1, shard=0, budget=float("inf")):
             print("time budget reached", flush=True)
             break
         got = vet(u, state, kinds.get(u, ("download",))[0])
+        # "unsure: http 503" and the like: why a capture is left for the next run
+        got = got or "unsure: " + str(getattr(follow, "err", None) or "lookup failed")[:40]
         tally[got] = tally.get(got, 0) + 1
         if i % 100 == 0:
             save(STATE, state)
