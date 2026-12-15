@@ -1,5 +1,5 @@
 import glob, html, json, os, re, shutil, urllib.parse
-from lib import load
+from lib import direct_file, load
 
 state = load("archive_state.json")
 DEAD = {"wlm"}  # sources scraped from Wayback captures: link Wayback's nearest snapshot until one is recorded
@@ -176,6 +176,10 @@ for f in sorted(glob.glob("data/*.json")):
         mirror = (e.get("extra") or {}).get("Mirror")
         # no download link of its own: a saved mirror (see archive.all_urls) stands in for it
         dl = e.get("download") or (mirror if (state.get(mirror or "") or {}).get("ts") else None)
+        # a saved copy of the file itself beats a saved copy of the file host's page
+        direct = direct_file(e.get("download"))
+        if direct and (state.get(direct) or {}).get("ts") and (state.get(direct) or {}).get("vetted") != "html":
+            dl = direct
 
         def ts(k):
             s = state.get((dl if k == "download" else e.get(k)) or "") or {}

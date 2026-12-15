@@ -141,6 +141,20 @@ class ArchiveTest(unittest.TestCase):
         self.assertEqual(tally, {"file": 1, "missing": 1})
         self.assertEqual(st["http://a.com/gone.zip"], {"ts": None, "lost": "1"})
 
+    # direct file links for file hosts
+    def test_direct_file(self):
+        from lib import direct_file
+        want = "https://drive.usercontent.google.com/download?id=17Mq37uVdZFWP2cbdY-IkfUVyGP1Sx8-B&export=download"
+        for u in ("https://drive.google.com/open?id=17Mq37uVdZFWP2cbdY-IkfUVyGP1Sx8-B",
+                  "https://drive.google.com/file/d/17Mq37uVdZFWP2cbdY-IkfUVyGP1Sx8-B/view?usp=sharing",
+                  "http://docs.google.com/uc?export=download&id=17Mq37uVdZFWP2cbdY-IkfUVyGP1Sx8-B"):
+            self.assertEqual(direct_file(u), want)
+        self.assertEqual(direct_file("https://www.dropbox.com/s/k/a%20b.rar?dl=0"), "https://www.dropbox.com/s/k/a%20b.rar?dl=1")
+        self.assertEqual(direct_file("http://dropbox.com/scl/fi/x/a.zip?rlkey=r"), "https://www.dropbox.com/scl/fi/x/a.zip?rlkey=r&dl=1")
+        for u in (None, "", "http://a.com/x.zip", "https://drive.google.com/drive/folders/1abcdefghijklmnopqrstuvwxyz",
+                  "https://dl.dropboxusercontent.com/u/1/a.exe"):
+            self.assertIsNone(direct_file(u))
+
     # saving: pacing and order
     def test_pacer_recovers_after_a_block(self):
         p = archive.Pacer()

@@ -1,4 +1,4 @@
-import hashlib, json, os, time, urllib.error, urllib.parse, urllib.request
+import hashlib, json, os, re, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 UA = "customization-museum/0.1 (+https://github.com/melo-foundation/customization-museum)"
@@ -41,3 +41,22 @@ def load(name):
 def save(name, obj):
     with open(os.path.join(ROOT, "data", name), "w", encoding="utf-8") as f:
         json.dump(obj, f, indent=1, ensure_ascii=False, sort_keys=True)
+
+
+_DRIVE = re.compile(r"^https?://(?:drive|docs)\.google\.com/(?:open\?(?:.*&)?id=|file/d/|uc\?(?:.*&)?id=)([\w-]{20,})")
+_DROPBOX = re.compile(r"^https?://(?:www\.)?dropbox\.com/(s|sh|scl/fi)/")
+
+
+def direct_file(url):
+    """The address that hands over the file itself, for a download link that points at a file host's page
+    (Google Drive, Dropbox), or None. Saving the page keeps only the host's viewer, not the file."""
+    if not isinstance(url, str):
+        return None
+    m = _DRIVE.match(url)
+    if m:
+        return f"https://drive.usercontent.google.com/download?id={m.group(1)}&export=download"
+    if _DROPBOX.match(url):
+        parts = urllib.parse.urlsplit(url)
+        q = [(k, v) for k, v in urllib.parse.parse_qsl(parts.query) if k not in ("dl", "raw")] + [("dl", "1")]
+        return urllib.parse.urlunsplit(parts._replace(scheme="https", netloc="www.dropbox.com", query=urllib.parse.urlencode(q)))
+    return None

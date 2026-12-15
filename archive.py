@@ -6,7 +6,7 @@
   python3 archive.py stats
 """
 import glob, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request, zlib
-from lib import ROOT, UA, load, pmap, save
+from lib import ROOT, UA, direct_file, load, pmap, save
 
 STATE = "archive_state.json"
 TRANSIENT = ("http 429", "http 502", "http 503", "URLError", "TimeoutError")
@@ -26,6 +26,12 @@ def all_urls(kinds=None):
                     urls[e[k]] = None
                     if kinds is not None:
                         kinds.setdefault(e[k], (k, e.get("page")))
+            # a download link to a file host's page (Google Drive, Dropbox): the address that gives the file itself
+            d = direct_file(e.get("download"))
+            if d:
+                urls[d] = None
+                if kinds is not None:
+                    kinds.setdefault(d, ("download", e.get("page")))
             # the only file link some sources have is a mirror kept in extra (themexp's filesubmit.com copies,
             # windowsthemesfree's deviantART pages): treat it as the download
             m = (e.get("extra") or {}).get("Mirror")
