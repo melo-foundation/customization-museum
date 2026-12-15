@@ -83,7 +83,8 @@ for group, us in plan:
         before = json.dumps(work[u], sort_keys=True)
         t = time.time()
         got = archive.vet(u, work, kinds[u][0])
-        rows.append((group, src_of.get(u), u, before, got, round(time.time() - t, 1), json.dumps(work[u], sort_keys=True)))
+        why = "" if got else (getattr(archive.follow, "err", None) or "lookup failed")
+        rows.append((group, src_of.get(u), u, before, got or "unsure: " + why, round(time.time() - t, 1), json.dumps(work[u], sort_keys=True)))
         print(group, got, u, flush=True)
         done += 1
         if done % 10 == 0:
