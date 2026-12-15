@@ -61,6 +61,10 @@ def cdx_call(q, timeout):
         raise
 
 
+# The Wayback Machine's address; tests point it at a local server
+WB = os.environ.get("WAYBACK", "https://web.archive.org")
+
+
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *a, **k):
         return None
@@ -74,7 +78,7 @@ def follow(url, ts):
     'file' (not html), 'html' (a login page, landing page or error page in place of the file), 'missing' (the
     Wayback Machine has no capture at the end of the chain), or None when it couldn't tell (try again later).
     Paced with the CDX lookups, so a check job keeps to the same request rate."""
-    link = f"https://web.archive.org/web/{ts}id_/{url}"
+    link = f"{WB}/web/{ts}id_/{url}"
     for _ in range(6):
         wait = _last_cdx[0] + CDX_GAP - time.time()
         if wait > 0:
@@ -114,12 +118,45 @@ def vet_due(u, kinds, state):
     return bool(s.get("saved")) and not s.get("u") and time.time() - s["saved"] > 2 * 86400
 
 
-def vet(u, state):
+def good_capture(url, kind):
+    """(timestamp, original url) of the newest capture of url that is the thing itself: a 200 that isn't a web
+    page for a download, any 200 for a page or preview. None when there is none, False when the lookup failed. Lookups
+    elsewhere take the first capture, which for a download is often a redirect whose target was never saved, while
+    a later capture holds the file."""
+    q = f"{WB}/cdx/search/cdx?url={urllib.parse.quote(url, safe='')}&output=json&fl=timestamp,original&filter=statuscode:200&limit=-1"
+    if kind == "download":
+        q += "&filter=!mimetype:text/html"
+    try:
+        with cdx_call(q, 60) as r:
+            rows = json.load(r) if r.length != 0 else []
+    except json.JSONDecodeError:
+        rows = []
+    except Exception:
+        return False
+    return tuple(rows[-1]) if len(rows) > 1 else None
+
+
+def vet(u, state, kind="download"):
     s = state[u]
     got = follow(s.get("u") or u, s["ts"])
-    if got in ("file", "html"):
+    if got == "file" or got == "html" and kind != "download":
         s["vetted"] = got
-    elif got == "missing":
+        return got
+    if got not in ("html", "missing"):
+        return got
+    # the capture we link isn't the file (or isn't there): use a capture that is, before giving up on it
+    better = good_capture(u, kind)
+    if better is False:
+        return None  # couldn't look: leave it for the next run
+    if better and better[0] != s["ts"]:
+        ts, orig = better
+        # "was": the ts main still has, so merge() takes this over it
+        state[u] = {"ts": ts, "was": s["ts"], "vetted": "file" if kind == "download" else "html",
+                    **({"u": orig} if orig != u else {}), **({"saved": s["saved"]} if s.get("saved") else {})}
+        return "replaced"
+    if got == "html":
+        s["vetted"] = "html"
+    else:
         # nothing there: back in the save queue (merge() honours "lost" over the older ts on main)
         state[u] = {"ts": None, "lost": s["ts"], **({"fails": s["fails"]} if s.get("fails") else {})}
     return got
@@ -264,7 +301,7 @@ def check(shards=1, shard=0, budget=float("inf")):
         if time.time() - start > budget:
             print("time budget reached", flush=True)
             break
-        got = vet(u, state)
+        got = vet(u, state, kinds.get(u, ("download",))[0])
         tally[got] = tally.get(got, 0) + 1
         if i % 100 == 0:
             save(STATE, state)
@@ -376,7 +413,7 @@ def poll_jobs(jobs, state, auth):
                 s["u"] = final
             else:
                 s.pop("u", None)
-            for k in ("vetted", "lost"):
+            for k in ("vetted", "lost", "was"):
                 s.pop(k, None)
             for k in ("err", "fails", "job"):
                 s.pop(k, None)
@@ -395,6 +432,9 @@ def merge(path):
         ours = state.get(u)
         # a capture this run found missing beats the same capture still recorded on main
         if s.get("lost") and ours and ours.get("ts") == s["lost"]:
+            state[u] = s
+            continue
+        if s.get("was") and ours and ours.get("ts") == s["was"]:
             state[u] = s
             continue
         if s.get("vetted") and ours and ours.get("ts") == s.get("ts"):

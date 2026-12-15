@@ -1,0 +1,222 @@
+"""Tests for the file check and state handling in archive.py, against a fake Wayback Machine on localhost.
+Run: python3 -m unittest discover tests"""
+import http.server, json, os, sys, threading, time, unittest, urllib.parse
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import archive
+
+# fake captures: (ts, url) -> (status, content type, body or redirect target url)
+CAPTURES = {}
+# fake CDX index: url -> rows of (ts, original, status, mimetype)
+CDX = {}
+CDX_FAIL = set()
+
+
+class Fake(http.server.BaseHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+    def do_GET(self):
+        path = self.path
+        if path.startswith("/cdx/search/cdx"):
+            q = urllib.parse.parse_qs(urllib.parse.urlsplit(path).query)
+            url = q["url"][0]
+            if url in CDX_FAIL:
+                self.send_response(503)
+                self.end_headers()
+                return
+            rows = CDX.get(url, [])
+            for f in q.get("filter", []):
+                neg = f.startswith("!")
+                field, val = f.lstrip("!").split(":", 1)
+                i = 2 if field == "statuscode" else 3
+                rows = [r for r in rows if (r[i] == val) != neg]
+            if q.get("limit") == ["-1"]:
+                rows = rows[-1:]
+            body = json.dumps([["timestamp", "original"]] + [[r[0], r[1]] for r in rows]).encode() if rows else b""
+            self.send_response(200)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        # /web/<ts>id_/<url>
+        rest = path[len("/web/"):]
+        ts, url = rest.split("id_/", 1)
+        hit = CAPTURES.get((ts, url))
+        if not hit:
+            self.send_response(404)
+            self.end_headers()
+            return
+        status, ctype, body = hit
+        if status in (301, 302):
+            self.send_response(status)
+            self.send_header("Location", body)
+            self.end_headers()
+            return
+        data = body.encode() if isinstance(body, str) else body
+        self.send_response(200)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+
+class ArchiveTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Fake)
+        threading.Thread(target=cls.srv.serve_forever, daemon=True).start()
+        archive.WB = f"http://127.0.0.1:{cls.srv.server_port}"
+        archive.CDX_GAP = 0
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.srv.shutdown()
+
+    def setUp(self):
+        CAPTURES.clear()
+        CDX.clear()
+        CDX_FAIL.clear()
+
+    def wb(self, ts, url):
+        return f"{archive.WB}/web/{ts}id_/{url}"
+
+    # follow(): what the site's file link gives a visitor
+    def test_follow_file_html_missing(self):
+        CAPTURES[("20100101000000", "http://a.com/f.zip")] = (200, "application/zip", b"PK\x03\x04rest")
+        CAPTURES[("20100101000000", "http://a.com/login")] = (200, "text/html", "<html>sign in</html>")
+        CAPTURES[("20100101000000", "http://a.com/d?id=1")] = (302, "", self.wb("20100101000000", "http://a.com/f.zip"))
+        CAPTURES[("20100101000000", "http://a.com/d?id=2")] = (302, "", self.wb("20100101000000", "http://a.com/login"))
+        CAPTURES[("20100101000000", "http://a.com/d?id=3")] = (302, "", self.wb("20100101000000", "http://a.com/gone.zip"))
+        self.assertEqual(archive.follow("http://a.com/f.zip", "20100101000000"), "file")
+        self.assertEqual(archive.follow("http://a.com/d?id=1", "20100101000000"), "file")
+        self.assertEqual(archive.follow("http://a.com/d?id=2", "20100101000000"), "html")
+        self.assertEqual(archive.follow("http://a.com/d?id=3", "20100101000000"), "missing")
+        self.assertEqual(archive.follow("http://a.com/nothing", "20100101000000"), "missing")
+
+    def test_follow_html_sniffed_without_content_type(self):
+        CAPTURES[("1", "http://a.com/x")] = (200, "application/octet-stream", "  <!DOCTYPE html><p>error")
+        self.assertEqual(archive.follow("http://a.com/x", "1"), "html")
+
+    def test_follow_redirect_loop_gives_up(self):
+        CAPTURES[("1", "http://a.com/loop")] = (302, "", self.wb("1", "http://a.com/loop"))
+        self.assertIsNone(archive.follow("http://a.com/loop", "1"))
+
+    # vet(): what the check does with each answer
+    def test_vet_good_file_marked(self):
+        u = "http://a.com/f.zip"
+        CAPTURES[("1", u)] = (200, "application/zip", b"PK")
+        st = {u: {"ts": "1"}}
+        self.assertEqual(archive.vet(u, st, "download"), "file")
+        self.assertEqual(st[u], {"ts": "1", "vetted": "file"})
+
+    def test_vet_uses_recorded_final_url(self):
+        u, final = "http://a.com/d?id=9", "http://cdn.a.com/f.zip"
+        CAPTURES[("5", final)] = (200, "application/zip", b"PK")
+        st = {u: {"ts": "5", "u": final, "saved": 1}}
+        self.assertEqual(archive.vet(u, st, "download"), "file")
+
+    def test_vet_broken_redirect_takes_later_good_copy(self):
+        # first capture: a redirect to a file that was never saved; a later capture of the same link holds the file
+        u = "http://a.com/d?id=3"
+        CAPTURES[("1", u)] = (302, "", self.wb("1", "http://a.com/gone.zip"))
+        CDX[u] = [("1", u, "302", "text/html"), ("7", u, "200", "application/zip")]
+        st = {u: {"ts": "1"}}
+        self.assertEqual(archive.vet(u, st, "download"), "replaced")
+        self.assertEqual(st[u], {"ts": "7", "was": "1", "vetted": "file"})
+
+    def test_vet_login_page_takes_good_copy_not_html(self):
+        u = "http://w.com/download/1"
+        CAPTURES[("1", u)] = (200, "text/html", "<html>log in</html>")
+        CDX[u] = [("1", u, "200", "text/html"), ("3", u, "200", "text/html")]
+        st = {u: {"ts": "1"}}
+        self.assertEqual(archive.vet(u, st, "download"), "html")
+        self.assertEqual(st[u], {"ts": "1", "vetted": "html"})
+        CDX[u].append(("2", u, "200", "application/x-zip-compressed"))
+        CDX[u].sort()
+        st = {u: {"ts": "1"}}
+        self.assertEqual(archive.vet(u, st, "download"), "replaced")
+        self.assertEqual(st[u]["ts"], "2")
+
+    def test_vet_missing_requeues_and_keeps_fail_count(self):
+        u = "http://a.com/f.zip"
+        st = {u: {"ts": "1", "saved": 5, "fails": 1}}
+        self.assertEqual(archive.vet(u, st, "download"), "missing")
+        self.assertEqual(st[u], {"ts": None, "lost": "1", "fails": 1})
+
+    def test_vet_lookup_failure_keeps_capture(self):
+        u = "http://a.com/f.zip"
+        CDX_FAIL.add(u)
+        st = {u: {"ts": "1"}}
+        self.assertIsNone(archive.vet(u, st, "download"))
+        self.assertEqual(st[u], {"ts": "1"})
+
+    def test_vet_page_html_is_fine(self):
+        u = "http://a.com/page"
+        CAPTURES[("1", u)] = (200, "text/html", "<html>skin</html>")
+        st = {u: {"ts": "1", "saved": 1}}
+        self.assertEqual(archive.vet(u, st, "page"), "html")
+        self.assertEqual(st[u]["vetted"], "html")
+
+    def test_vet_due(self):
+        old = time.time() - 3 * 86400
+        kinds = {"d": ("download", "p"), "p": ("page", None), "q": ("page", None), "r": ("page", None), "v": ("preview", "p")}
+        st = {"d": {"ts": "1"}, "p": {"ts": "1", "saved": old}, "q": {"ts": "1", "saved": old, "u": "x"},
+              "r": {"ts": "1"}, "v": {"ts": "1", "saved": time.time()}}
+        self.assertTrue(archive.vet_due("d", kinds, st))
+        self.assertTrue(archive.vet_due("p", kinds, st))
+        self.assertFalse(archive.vet_due("q", kinds, st))  # already recorded under its final url
+        self.assertFalse(archive.vet_due("r", kinds, st))  # not ours: an old capture CDX found
+        self.assertFalse(archive.vet_due("v", kinds, st))  # ours, but too recent
+        st["d"]["vetted"] = "file"
+        self.assertFalse(archive.vet_due("d", kinds, st))
+        self.assertFalse(archive.vet_due("x", {"x": ("download", None)}, {"x": {"ts": "2"}}))
+
+    # merge(): a run's findings must survive being merged into the state on main
+    def merged(self, ours, theirs):
+        box = {}
+        orig_load, orig_save = archive.load, archive.save
+        archive.load = lambda name: json.loads(json.dumps(ours))
+        archive.save = lambda name, obj: box.setdefault("s", obj)
+        path = os.path.join(os.path.dirname(__file__), "_theirs.json")
+        try:
+            with open(path, "w") as f:
+                json.dump(theirs, f)
+            archive.merge(path)
+        finally:
+            archive.load, archive.save = orig_load, orig_save
+            os.remove(path)
+        return box["s"]
+
+    def test_merge_keeps_check_results(self):
+        ours = {"lost": {"ts": "1"}, "rep": {"ts": "1"}, "vet": {"ts": "1"}, "newer": {"ts": "9"}}
+        theirs = {"lost": {"ts": None, "lost": "1"}, "rep": {"ts": "7", "was": "1", "vetted": "file"},
+                  "vet": {"ts": "1", "vetted": "html"}, "newer": {"ts": None, "lost": "1"}}
+        m = self.merged(ours, theirs)
+        self.assertEqual(m["lost"], {"ts": None, "lost": "1"})
+        self.assertEqual(m["rep"], {"ts": "7", "was": "1", "vetted": "file"})
+        self.assertEqual(m["vet"], {"ts": "1", "vetted": "html"})
+        self.assertEqual(m["newer"], {"ts": "9"})  # main moved on since: keep main
+
+    # poll_jobs(): record the url archive.org filed the capture under
+    def test_poll_jobs_records_final_url(self):
+        rows = [{"job_id": "j1", "status": "success", "timestamp": "20261215000000", "original_url": "https://cdn.a.com/f.zip"},
+                {"job_id": "j2", "status": "success", "timestamp": "20261215000001", "original_url": "http://a.com/p"},
+                {"job_id": "j3", "status": "pending"}]
+        orig = archive.post
+        archive.post = lambda *a, **k: rows
+        try:
+            st = {"http://a.com/d": {"ts": None, "lost": "1", "job": "j1"}, "http://a.com/p": {"ts": "1", "vetted": "html", "u": "old"}}
+            left = archive.poll_jobs({"j1": "http://a.com/d", "j2": "http://a.com/p", "j3": "http://a.com/q"}, st, "k")
+        finally:
+            archive.post = orig
+        self.assertEqual(left, {"j3": "http://a.com/q"})
+        self.assertEqual(st["http://a.com/d"]["u"], "https://cdn.a.com/f.zip")
+        self.assertEqual(st["http://a.com/d"]["ts"], "20261215000000")
+        self.assertNotIn("lost", st["http://a.com/d"])
+        self.assertNotIn("u", st["http://a.com/p"])
+        self.assertNotIn("vetted", st["http://a.com/p"])
+
+
+if __name__ == "__main__":
+    unittest.main()
