@@ -1,0 +1,27 @@
+name: vetsample
+
+# Read-only trial of the file check (archive.py vet) on a real sample. Saves nothing to the Wayback Machine and
+# commits only reports/vetsample/ to the branch it ran on.
+on:
+  push:
+    branches: [claude/vet-sample]
+    paths: [devtools/vetsample.py, .github/workflows/vetsample.yml]
+  workflow_dispatch:
+
+concurrency:
+  group: vetsample
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          VET_PUSH=${{ github.ref_name }} VET_BUDGET=9000 python3 devtools/vetsample.py
