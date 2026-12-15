@@ -1,0 +1,113 @@
+## filesubmit live
+   http://www.filesubmit.com/dl.php?www.themexp.org+themexp+100058.zip
+   -> 403 text/html  final=http://www.filesubmit.com/dl.php?www.themexp.org+themexp+100058.zip len=93 head=b'<html><body><h1>403 Forbidden</h1>\nRequest forbidden by admi'
+## themexp live
+   http://www.themexp.org/
+   -> None URLError <urlopen error [Errno -3] Temporary failure in name resolution>  final=http://www.themexp.org/ len=0 head=b''
+## drive open page
+   https://drive.google.com/open?id=17Mq37uVdZFWP2cbdY-IkfUVyGP1Sx8-B
+   -> 200 text/html; charset=utf-8  final=https://drive.google.com/file/d/17Mq37uVdZFWP2cbdY-IkfUVyGP1Sx8-B/view?usp=drive_open len=4000 head=b'<!DOCTYPE html><html dir="ltr"><head><script nonce="ZqdY3XLz'
+## drive direct
+   https://drive.usercontent.google.com/download?id=17Mq37uVdZFWP2cbdY-IkfUVyGP1Sx8-B&export=download
+   -> 200 application/octet-stream attachment; filename="9SeriesDefault.wmz" final=https://drive.usercontent.google.com/download?id=17Mq37uVdZFWP2cbdY-IkfUVyGP1Sx8-B&export=download len=4000 head=b'PK\x03\x04\x14\x00\x00\x00\x08\x00\xc7a\x951_\xf4\r\xac\xe0\x1b\x00\x00\xda\x1f\x01\x00\n\x00$\x00Corona.wms\n\x00 \x00\x00\x00\x00\x00\x01\x00\x18\x00\xae0\xf4\xa3\x99\xe7\xc4\x01'
+## drive uc
+   https://drive.google.com/uc?export=download&id=17Mq37uVdZFWP2cbdY-IkfUVyGP1Sx8-B
+   -> 200 application/octet-stream attachment; filename="9SeriesDefault.wmz" final=https://drive.usercontent.google.com/download?id=17Mq37uVdZFWP2cbdY-IkfUVyGP1Sx8-B&export=download len=4000 head=b'PK\x03\x04\x14\x00\x00\x00\x08\x00\xc7a\x951_\xf4\r\xac\xe0\x1b\x00\x00\xda\x1f\x01\x00\n\x00$\x00Corona.wms\n\x00 \x00\x00\x00\x00\x00\x01\x00\x18\x00\xae0\xf4\xa3\x99\xe7\xc4\x01'
+## drive open page
+   https://drive.google.com/open?id=1bnEdObxp74zaPcDlnvB4IhANlDg-polB
+   -> 200 text/html; charset=utf-8  final=https://drive.google.com/file/d/1bnEdObxp74zaPcDlnvB4IhANlDg-polB/view?usp=drive_open len=4000 head=b'<!DOCTYPE html><html dir="ltr"><head><script nonce="3VQXupIJ'
+## drive direct
+   https://drive.usercontent.google.com/download?id=1bnEdObxp74zaPcDlnvB4IhANlDg-polB&export=download
+   -> 200 application/octet-stream attachment; filename="anemone.wmz" final=https://drive.usercontent.google.com/download?id=1bnEdObxp74zaPcDlnvB4IhANlDg-polB&export=download len=4000 head=b'PK\x03\x04\x14\x00\x00\x00\x08\x00\x050\xe7(y\xaf\xf8\x1e\xda\x08\x00\x00Q4\x00\x00\x0b\x00$\x00anemone.wms\n\x00 \x00\x00\x00\x00\x00\x01\x00\x18\x00\x9c {G\x13\xe8\xbf'
+## drive uc
+   https://drive.google.com/uc?export=download&id=1bnEdObxp74zaPcDlnvB4IhANlDg-polB
+   -> 200 application/octet-stream attachment; filename="anemone.wmz" final=https://drive.usercontent.google.com/download?id=1bnEdObxp74zaPcDlnvB4IhANlDg-polB&export=download len=4000 head=b'PK\x03\x04\x14\x00\x00\x00\x08\x00\x050\xe7(y\xaf\xf8\x1e\xda\x08\x00\x00Q4\x00\x00\x0b\x00$\x00anemone.wms\n\x00 \x00\x00\x00\x00\x00\x01\x00\x18\x00\x9c {G\x13\xe8\xbf'
+## dropbox dl=1
+   https://www.dropbox.com/s/7auyjhq3338bklo/MSN%204.6%20Skin%20For%20WLM%202009.rar?dl=1
+   -> 200 application/binary attachment; filename="MSN 4.6 Skin For WLM 2009.rar"; filename*=UTF-8''MSN%204.6 final=https://uca98b4873b74dbac35b72acf8d7.dl.dropboxusercontent.com/cd/0/get/DN2kWWxFTChgz97sDaw6jilgj6rNXe_gKZUGjUqSiNzhCsy6Ub8mGbO8k9wPqOxTIZq3ASqVBHfCcY len=4000 head=b'Rar!\x1a\x07\x01\x00\xab TC\x0c\x01\x05\x08\x00\x07\x01\x01\xba\x99\x8d\x80\x00\xaae\x18\x13<\x02\x03\x0b\xb6\xa3\x06\x04\xd1\xe1\n \x05\xc5\xf9\xc2\x80\x0b\x00\x1eMSN 4.6 Ski'
+## mediafire live
+   https://www.mediafire.com/?bwhz2iumxb41f8u
+   -> 403 text/html; charset=UTF-8  final=https://www.mediafire.com/?bwhz2iumxb41f8u len=5196 head=b'<!DOCTYPE html><html lang="en-US"><head><title>Just a moment'
+## desktopthemes live
+   http://desktopthemes.co/?attachment_id=10002
+   -> 500 text/html; charset=UTF-8  final=http://desktopthemes.co/?attachment_id=10002 len=0 head=b''
+## desktopthemes attachment capture
+   https://web.archive.org/web/20140802223102id_/http://desktopthemes.co/?attachment_id=10002
+   -> 200 text/html; charset=UTF-8  final=https://web.archive.org/web/20140819090517id_/http://desktopthemes.co/mcc-vs-for-xp/mcc-vs len=21711 head=b'<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "ht'
+## themexp preview capture
+   https://web.archive.org/web/20070507155554id_/http://www.themexp.org:80/preview.php?mid=100058&type=icon&view=date&page=&cat=&name=MyComputer.zip&proddesc=Icons&catdesc=Computer/OS&namedesc=MyComputer
+   -> 200 text/html  final=https://web.archive.org/web/20070507155554id_/http://www.themexp.org:80/preview.php?mid=100058&type=icon&view=date&page=&cat=&name=MyComputer.zip&prod len=28098 head=b'<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN'
+   link: http://www.themexp.org/index.php?view=downloads
+   link: theme_control.php?view=theme_detail&type=icon&name=MyComputer.zip&mid=100058&page=preview
+   link: theme_control.php?view=theme_detail&type=icon&name=MyComputer.zip&mid=100058&page=preview&test=true
+## mediafire capture
+   https://web.archive.org/web/2010/http://www.mediafire.com/?bwhz2iumxb41f8u
+   -> None URLError <urlopen error timed out>  final=https://web.archive.org/web/2010/http://www.mediafire.com/?bwhz2iumxb41f8u len=0 head=b''
+## CDX filesubmit 200s: 200 15 rows
+   20010922211018 http://filesubmit.com:80/ 200 text/html 961
+   20020328022048 http://www.filesubmit.com:80/ 200 text/html 432
+   20020525034736 http://filesubmit.com:80/ 200 text/html 433
+   20020530110754 http://filesubmit.com:80/ 200 text/html 433
+   20020722200138 http://filesubmit.com:80/ 200 text/html 432
+   20020725164436 http://www.filesubmit.com:80/ 200 text/html 434
+   20020807203516 http://www.filesubmit.com:80/ 200 text/html 433
+   20020811000252 http://www.filesubmit.com:80/ 200 text/html 433
+   20020922011744 http://filesubmit.com:80/ 200 text/html 433
+   20020924161001 http://filesubmit.com:80/ 200 text/html 432
+   20020929013520 http://www.filesubmit.com:80/ 200 text/html 432
+   20021121113044 http://www.filesubmit.com:80/ 200 text/html 2793
+   20021128011025 http://www.filesubmit.com:80/ 200 text/html 2793
+   20021201191922 http://filesubmit.com:80/ 200 text/html 2794
+   20030203153043 http://filesubmit.com:80/ 200 text/html 2547
+## CDX filesubmit dl.php any: 200 15 rows
+   20101212015241 http://www.filesubmit.com:80/dl.php? 302 text/html
+   20110221083916 http://www.filesubmit.com:80/dl.php? 302 text/html
+   20110322202309 http://www.filesubmit.com:80/dl.php? 302 text/html
+   20110423123634 http://www.filesubmit.com:80/dl.php? 302 text/html
+   20110525012103 http://www.filesubmit.com:80/dl.php? 302 text/html
+   20110625105401 http://www.filesubmit.com:80/dl.php? 200 text/html
+   20110718184235 http://www.filesubmit.com:80/dl.php? 200 text/html
+   20110818213205 http://www.filesubmit.com:80/dl.php? 200 text/html
+   20120331010446 http://www.filesubmit.com:80/dl.php? 200 text/html
+   20120430214836 http://www.filesubmit.com:80/dl.php? 200 text/html
+   20150123042311 http://www.filesubmit.com:80/dl.php? 200 text/html
+   20170712040252 http://www.filesubmit.com:80/dl.php? 404 text/html
+   20110831101807 http://www.filesubmit.com/dl.php?celebritypro+ezthemes+41502003bypatio2.exe 302 text/html
+   20110312174413 http://www.filesubmit.com/dl.php?celebritypro+ezthemes+mjdangtourss.zip 302 text/html
+   20110312174549 http://www.filesubmit.com/dl.php?celebritypro+ezthemes+mjmemlss.zip 302 text/html
+## CDX themexp.org files: None 0 rows
+   
+## CDX themexp.org file count: 200 154 rows
+   http://www.themexp.org/
+   http://www.themexp.org/dl.php?44741.zip+http://files.themexp.org/uploads/g/1/4/44741.zip+wp+52196+Y+44741
+   http://www.themexp.org:80/download.php?type=vs&id=1135
+   http://www.themexp.org:80/download.php?type=vs&id=1173
+   http://www.themexp.org:80/download.php?type=login&id=1183
+   http://www.themexp.org:80/download.php?type=vs&id=1187
+   http://www.themexp.org:80/download.php?type=wp&id=1189
+   http://www.themexp.org:80/download.php?type=login&id=1190
+   http://www.themexp.org:80/download.php?type=wp&id=1191
+   http://www.themexp.org:80/download.php?type=wp&id=1192
+   http://www.themexp.org:80/download.php?type=vs&id=1193
+   http://www.themexp.org:80/download.php?type=wp&id=1194
+   http://www.themexp.org:80/download.php?type=login&id=1196
+   http://www.themexp.org:80/download.php?type=login&id=1198
+   http://www.themexp.org/download.php?type=vs&id=377
+## CDX desktopthemes non-image uploads: 200 20 rows
+   http://desktopthemes.co/wp-content/uploads/2011/02/aera04-visual-style-for-windows-xp-150x150.png - warc/revisit
+   http://desktopthemes.co/wp-content/uploads/2011/02/Aero-VG-theme-for-windows-vista-150x150.png - warc/revisit
+   http://desktopthemes.co/wp-content/uploads/2011/02/Aero-VG-theme-for-windows-vista.png?9d7bd4 200 text/html
+   http://desktopthemes.co/wp-content/uploads/2011/02/AeroVG-theme-for-windows-7-150x150.png - warc/revisit
+   http://desktopthemes.co/wp-content/uploads/2011/02/AeroVG-theme-for-windows-7.png - warc/revisit
+   http://desktopthemes.co/wp-content/uploads/2011/02/Aesthetic-Groove-theme-for-windows-xp-150x150.png - warc/revisit
+   http://desktopthemes.co/wp-content/uploads/2011/02/Animus-theme-for-windows-xp-150x150.jpg - warc/revisit
+   http://desktopthemes.co/wp-content/uploads/2011/02/areao4_2_by_heylove-150x150.png - warc/revisit
+   http://desktopthemes.co/wp-content/uploads/2011/02/Auriel-theme-for-windows-xp-150x150.jpg - warc/revisit
+   http://desktopthemes.co/wp-content/uploads/2011/02/Baltimore-Visual-Style-150x150.png - warc/revisit
+   http://desktopthemes.co/wp-content/uploads/2011/02/Black-Mesa-visual-style-for-windows-XP-150x150.jpg - warc/revisit
+   http://desktopthemes.co/wp-content/uploads/2011/02/Blue-Grid-windows-7-theme-150x150.jpg - warc/revisit
+   http://desktopthemes.co/wp-content/uploads/2011/02/Case-theme-for-windows-xp-150x150.jpg - warc/revisit
+   http://desktopthemes.co/wp-content/uploads/2011/02/ChaNinja-theme-for-windows-7-150x150.jpg - warc/revisit
+   http://desktopthemes.co/wp-content/uploads/2011/02/ChaNinja-theme-for-windows-7-630x400.jpg - warc/revisit
+## CDX mediafire direct: 200 0 rows
+   
