@@ -492,17 +492,47 @@ def merge(path):
 # Two runners at 20 s or more each keep the total at 6 captures a minute or fewer.
 GAP_START, GAP_MIN, GAP_MAX = 20, 20, 300
 COOLDOWN = 150       # after a 429 or dropped connection: archive.org is throttling us
-# Runs on the first fix showed the block now trips on the very next submit, even 100 s later, while one 150 s
-# after a block goes through. So after a block the gap jumps to at least BLOCKED_GAP and only creeps back down
-# after a clean stretch: steady submits instead of every other one being dropped (and each drop risking a longer
-# block).
-BLOCKED_GAP = 160
+# After a block archive.org lets a submit through once COOLDOWN has passed. Runs up to 15 Dec 2026 then kept the gap
+# at 100 to 160 s for hours, though blocks came only about once in 20 submits: about 100 submits per runner per run.
+# Now the gap grows by half on a block and shrinks by a fifth after every 5 clean submits, and the cooldown grows
+# while blocks keep coming close together.
+class Pacer:
+    def __init__(self):
+        self.gap, self.streak, self.blocks = GAP_START, 0, 0
+
+    def after(self, blocked):
+        """Seconds to wait after a submit (blocked: archive.org throttled or dropped it)."""
+        if blocked:
+            self.gap, self.streak = min(GAP_MAX, max(30, self.gap * 1.5)), 0
+            self.blocks = min(self.blocks + 1, 4)
+            return COOLDOWN * self.blocks
+        self.streak += 1
+        if self.streak % 5 == 0:
+            self.gap = max(GAP_MIN, self.gap * 0.8)
+        if self.streak % 10 == 0:
+            self.blocks = max(0, self.blocks - 1)
+        return self.gap
 RESUBMIT_AFTER = 86400  # a submitted url isn't sent again for a day; check picks up its capture meanwhile
 POLL_EVERY = 25      # submits between status checks
-RANK = {"page": 0, "download": 1, "preview": 2}
+RANK = {"page": 0, "download": 0, "preview": 1}
 # Hosts whose downloads only work signed in: Save Page Now would capture the login page, so their downloads aren't
 # submitted (pages and previews still are). WinCustomize: guests can't download (site banner, checked 15 Dec 2026).
 LOGIN_WALLED = {"wincustomize.com"}
+
+
+def queue_order(want, kinds, state):
+    # pages and downloads together, then previews; one host and kind at a time, in turn, untried urls before ones
+    # that already failed: a slow or throttled host can't hold the whole queue. Downloads used to wait until every
+    # page was saved, which at the rate archive.org allows left the files for last.
+    queues = {}
+    for u in sorted(want, key=lambda u: (bool(state[u].get("err")), state[u].get("fails", 0))):
+        kind = kinds[u][0]
+        queues.setdefault((RANK.get(kind, 1), kind, host_of(u)), []).append(u)
+    todo = []
+    for rank in sorted({r for r, _, _ in queues}):
+        qs = [q for (r, _, _), q in queues.items() if r == rank]
+        todo += [q[i] for i in range(max(map(len, qs))) for q in qs if i < len(q)]
+    return todo
 
 
 def save_missing(limit, workers=1, match="", shards=1, shard=0):
@@ -517,19 +547,10 @@ def save_missing(limit, workers=1, match="", shards=1, shard=0):
             and now - state[u].get("sent", 0) > RESUBMIT_AFTER and mine(u)
             and not (kinds[u][0] == "preview" and kinds[u][1] in state and not state[kinds[u][1]].get("ts"))
             and not (kinds[u][0] == "download" and host_of(u) in LOGIN_WALLED)]
-    # pages first, then downloads, then previews; one host at a time, in turn, untried urls before ones that already
-    # failed: a slow or throttled host can't hold the whole queue
-    queues = {}
-    for u in sorted(want, key=lambda u: (RANK.get(kinds[u][0], 1), bool(state[u].get("err")), state[u].get("fails", 0))):
-        queues.setdefault((RANK.get(kinds[u][0], 1), host_of(u)), []).append(u)
-    todo = []
-    for rank in sorted({r for r, _ in queues}):
-        qs = [q for (r, _), q in queues.items() if r == rank]
-        todo += [q[i] for i in range(max(map(len, qs))) for q in qs if i < len(q)]
-    todo = todo[:limit]
+    todo = queue_order(want, kinds, state)[:limit]
     print(len(todo), "urls this run,", "authenticated" if auth else "anonymous", flush=True)
     sent = refused = throttled = 0
-    gap, streak, jobs, dead, since_poll = GAP_START, 0, {}, {}, 0
+    pace, jobs, dead, since_poll = Pacer(), {}, {}, 0
     for n, u in enumerate(todo, 1):
         host = host_of(u)
         if dead.get(host, 0) >= DEAD_HOST_AFTER:
@@ -559,21 +580,14 @@ def save_missing(limit, workers=1, match="", shards=1, shard=0):
                     if dead[host] == DEAD_HOST_AFTER:
                         print("host no longer resolves, skipping it this run:", host, flush=True)
         print(job or err or "saved", u, flush=True)
-        if is_transient(err):
-            gap, streak = min(GAP_MAX, max(BLOCKED_GAP, gap * 1.25)), 0
-            time.sleep(COOLDOWN)
-        else:
-            streak += 1
-            if streak >= 10:
-                gap, streak = max(GAP_MIN, gap * 0.9), 0
-            time.sleep(gap)
+        time.sleep(pace.after(is_transient(err)))
         # poll once per POLL_EVERY new submits, not on every submit while old jobs are still pending
         if auth and since_poll >= POLL_EVERY:
             jobs, since_poll = poll_jobs(jobs, state, auth), 0
-            time.sleep(gap)
+            time.sleep(pace.gap)
         if n % 20 == 0:
             save(STATE, state)
-            print(f"-- {n}/{len(todo)}: {sent} submitted, {refused} refused, {throttled} throttled, gap {gap:.0f}s", flush=True)
+            print(f"-- {n}/{len(todo)}: {sent} submitted, {refused} refused, {throttled} throttled, gap {pace.gap:.0f}s", flush=True)
     if auth and jobs:
         time.sleep(120)  # let the last captures finish
         poll_jobs(jobs, state, auth)

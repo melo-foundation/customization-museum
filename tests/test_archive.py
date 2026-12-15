@@ -141,6 +141,36 @@ class ArchiveTest(unittest.TestCase):
         self.assertEqual(tally, {"file": 1, "missing": 1})
         self.assertEqual(st["http://a.com/gone.zip"], {"ts": None, "lost": "1"})
 
+    # saving: pacing and order
+    def test_pacer_recovers_after_a_block(self):
+        p = archive.Pacer()
+        self.assertEqual(p.after(False), 20)
+        self.assertEqual(p.after(True), archive.COOLDOWN)  # first block: one cooldown
+        self.assertEqual(p.gap, 30)
+        self.assertEqual(p.after(True), 2 * archive.COOLDOWN)  # blocks close together: longer cooldown
+        self.assertEqual(p.gap, 45)
+        waits = [p.after(False) for _ in range(30)]
+        self.assertEqual(waits[-1], 20)  # back at the floor after a clean stretch
+        self.assertLess(sum(waits) / len(waits), 35)
+        self.assertEqual(p.blocks, 0)
+        for _ in range(10):
+            p.after(True)
+        self.assertEqual(p.gap, archive.GAP_MAX)
+        self.assertEqual(p.after(True), 4 * archive.COOLDOWN)  # cooldown is capped
+
+    def test_queue_order_mixes_pages_and_downloads_previews_last(self):
+        kinds = {"http://a.com/p1": ("page", None), "http://a.com/p2": ("page", None), "http://a.com/f1.zip": ("download", None),
+                 "http://b.com/f2.zip": ("download", None), "http://a.com/i.png": ("preview", None), "http://a.com/p3": ("page", None)}
+        st = {u: {"ts": None} for u in kinds}
+        st["http://a.com/p1"]["fails"] = 2
+        order = archive.queue_order(list(kinds), kinds, st)
+        self.assertEqual(order[-1], "http://a.com/i.png")
+        self.assertLess(order.index("http://a.com/f1.zip"), 3)
+        self.assertLess(order.index("http://b.com/f2.zip"), 3)
+        self.assertEqual(sorted(order), sorted(kinds))
+        pages = [u for u in order if kinds[u][0] == "page"]
+        self.assertEqual(pages[-1], "http://a.com/p1")  # failed before: after the untried ones
+
     # vet(): what the check does with each answer
     def test_vet_good_file_marked(self):
         u = "http://a.com/f.zip"
