@@ -173,8 +173,15 @@ for f in sorted(glob.glob("data/*.json")):
     for e in json.load(open(f, encoding="utf-8")):
         if HIDDEN & {e.get("page"), e.get("download")} or junk(e["title"]):
             continue
+        mirror = (e.get("extra") or {}).get("Mirror")
+        # no download link of its own: a saved mirror (see archive.all_urls) stands in for it
+        dl = e.get("download") or (mirror if (state.get(mirror or "") or {}).get("ts") else None)
+
         def ts(k):
-            s = state.get(e.get(k) or "") or {}
+            s = state.get((dl if k == "download" else e.get(k)) or "") or {}
+            # a download whose capture turned out to be a web page (login wall, file-host page) isn't the file
+            if k == "download" and s.get("vetted") == "html":
+                return None
             if s.get("ts"):
                 return s["ts"] + ("|" + s["u"] if s.get("u") else "")
             return "2" if dead and e.get(k) else None
@@ -192,7 +199,7 @@ for f in sorted(glob.glob("data/*.json")):
         row = dict(
             i=e["id"], s=src, a=e["app"], k=slug(e["app"]), t=o.get("title", e["title"]), d=o.get("date", e.get("date") or ""),
             y=split(o["type"]) if "type" in o else y, g=split(o["tags"]) if "tags" in o else g,
-            p=e.get("page"), v=f"previews/{e['id']}.png" if e["id"] in PREVIEWS else e.get("preview"), l=e.get("download"),
+            p=e.get("page"), v=f"previews/{e['id']}.png" if e["id"] in PREVIEWS else e.get("preview"), l=dl,
             tp=ts("page"), tv=None if e["id"] in PREVIEWS else ts("preview"), tl=ts("download"),
         )
         if archived(row["tp"], row["tl"], row["l"]):
