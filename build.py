@@ -51,9 +51,11 @@ def classify(app, tags):
 WINDOWS_APPS = {"Windows Desktop Themes", "Windows Visual Styles", "WindowBlinds", "Windows Logon Screens",
                 "Windows Boot Screens", "Windows 7 Start Orbs", "Windows Icons", "CursorXP", "Start menu buttons",
                 "Curtains", "IconPackager", "Suites", "Sound schemes", "Screensavers", "Gadgets", "RightClick", "Tiles"}
+# Vista and Longhorn match inside run-together names too ("winvista", "Lovely_vista7", "LonghornProfessional"),
+# but not ViStart (a start menu app), Vista Style Builder (a tool), "vistas" or "altervista"
 _V = [("Windows 9x", r"\b(9x|win(dows)?\s?(95|98|me)|windows\s?9x)\b"), ("Windows 2000", r"\b(win(dows)?\s?(2000|2k))\b"),
-      ("Windows XP", r"\b(xp|winxp|windowsxp|logonxp|xplogon|windowblindsxp|bootskins?_?xp)\b"), ("Windows Vista", r"\b(vista|longhorn|vistautil)\b"),
-      ("Windows 7", r"\b(win(dows)?\s?7|windows7|seven|startorbs)\b"), ("Windows 8", r"\b(win(dows)?\s?8(\.1)?|windows8\w*)\b"),
+      ("Windows XP", r"\b(xp|winxp|windowsxp|logonxp|xplogon|windowblindsxp|bootskins?_?xp)\b"), ("Windows Vista", r"(?<!alter)vista(?!s\b|rt|\s?style\s?bui)|longhorn"),
+      ("Windows 7", r"\b(win(dows)?\s?7|windows7|seven|startorbs)\b|vista\s?7\b"), ("Windows 8", r"\b(win(dows)?\s?8(\.1)?|windows8\w*)\b"),
       ("Windows 10", r"\b(win(dows)?\s?10|windows10\w*|w10)\b"), ("Windows 11", r"\b(win(dows)?\s?11|windows11\w*|w11)\b")]
 _V = [(name, re.compile(rx, re.I)) for name, rx in _V]
 BARE_VERSION = re.compile(r"^(xp|vista|7|8|8\.1|10|11|win\d+|windows\s?(xp|vista|\d+)\w*)$", re.I)
@@ -71,9 +73,9 @@ def windows_versions(e, src):
     if e["app"] == "Windows 7 Start Orbs":
         text += " windows7"
     found = [name for name, rx in _V if rx.search(text)]
-    if not found and re.search(r"skins windows visualstyles?$", cat):
-        found = ["Windows XP"]  # deviantART's plain Windows > Visual Styles category predates its Vista/7 ones
-    if not found and "LogonStudio" in (e.get("tags") or []) and "LogonStudio XP" not in e["tags"]:
+    if "Windows XP" not in found and re.search(r"skins windows visualstyles?$", cat):
+        found = ["Windows XP"] + found  # deviantART's plain Windows > Visual Styles category predates its Vista/7 ones
+    if found in ([], ["Windows Vista"]) and "LogonStudio" in (e.get("tags") or []) and "LogonStudio XP" not in e["tags"]:
         found = ["Windows Vista", "Windows 7"]  # LogonStudio's non-XP edition (Vista/7)
     return found
 
@@ -225,6 +227,16 @@ if __name__ == "__main__":
     assert windows_versions({"app": "Windows Visual Styles", "title": "Mint", "tags": ["10"]}, "x") == ["Windows 10"]
     assert windows_versions({"app": "Windows Logon Screens", "title": "Blue", "tags": [], "extra": {"Category": "customization/skins/windows/logonxp"}}, "x") == ["Windows XP"]
     assert windows_versions({"app": "Windows Desktop Themes", "title": "Vista feel", "tags": [], "date": "2007-05-01"}, "themeworld") == ["Windows 9x"]
+    for t in ("winvista", "WinVistaLogins", "DZVista Pink", "Lovely_vista7", "LonghornProfessional BS", "QueVista 4"):
+        assert "Windows Vista" in windows_versions({"app": "Windows Logon Screens", "title": t, "tags": []}, "x"), t
+    assert windows_versions({"app": "Windows Logon Screens", "title": "Deadpool_vista7", "tags": ["LogonStudio"]}, "x") == ["Windows Vista", "Windows 7"]
+    assert windows_versions({"app": "Windows Logon Screens", "title": "Borg_vista", "tags": ["LogonStudio"]}, "x") == ["Windows Vista", "Windows 7"]
+    assert windows_versions({"app": "Windows Logon Screens", "title": "Borg_vista", "tags": ["LogonStudio", "LogonStudio XP"]}, "x") == ["Windows XP", "Windows Vista"]
+    assert windows_versions({"app": "Windows Visual Styles", "title": "MilkVista 2.0", "tags": [], "extra": {"Category": "customization/skins/windows/visualstyle"}}, "x") == ["Windows XP", "Windows Vista"]
+    for t in ("Vistart", "Aero7 for ViStart and ViGlance", "Night Vistas", "Altervista Icon"):
+        assert "Windows Vista" not in windows_versions({"app": "Windows Visual Styles", "title": t, "tags": []}, "x"), t
+    assert "Windows Vista" not in windows_versions({"app": "Windows Visual Styles", "title": "Olive", "tags": ["vistastylebuiilder", "windowsxp"]}, "x")
+    assert windows_versions({"app": "Windows Desktop Themes", "title": "Aurora", "tags": ["Windows Vista", "Themes"]}, "themexp") == ["Windows Vista"]
     assert classify("x", []) == (["Other"], [])
     assert junk("paFileDB") and junk(" Home ") and not junk("Home Sweet Home") and not junk(":)")
     assert archived("20090101000000", None, None) and archived(None, "20100101000000|http://x/y.zip", "http://x/y.zip")
