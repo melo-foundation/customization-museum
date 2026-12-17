@@ -28,6 +28,24 @@ def archived(page_ts, download_ts, download):
         re.match(r"https?://([\w-]+\.)?archive\.org/", download or ""))
 
 
+# download links that don't hand a visitor the file: file hosts whose links open the host's own page (Drive/Dropbox links
+# with a saved direct copy are swapped for it before this is checked), dead file hosts, and sites that need a sign-in
+# (archive.LOGIN_WALLED)
+NO_DIRECT = re.compile(r"^https?://([\w-]+\.)*(mediafire|megaupload|rapidshare|4shared|depositfiles|easy-share|"
+                       r"drive\.google|docs\.google|dropbox|wincustomize)\.com/|[?&]attachment_id=", re.I)
+
+
+def download_kind(download, download_ts):
+    """2: a copy of the file itself survives (a Wayback capture of the download link not found to be a web page or bot
+    check, a link that is itself a Wayback capture, or a file hosted on archive.org); 1: a link that should hand over
+    the file but has no copy yet; 0: no download link, or one that only opens a file host's page or a sign-in."""
+    if not download:
+        return 0
+    if bool(download_ts) and download_ts[:14].isdigit() and len(download_ts) >= 14 or re.match(r"https?://([\w-]+\.)?archive\.org/", download):
+        return 2
+    return 0 if NO_DIRECT.search(download) else 1
+
+
 def classify(app, tags):
     """(types, subject tags) for one entry's raw tags."""
     types, subjects = [], []
@@ -152,11 +170,12 @@ def write_index(rows):
         s["apps"] = sorted(s["apps"])
     dump("idx/manifest.json", {
         "total": len(rows), "archived": sum(1 for r in rows if r.get("z")),
+        "downloads": sum(1 for r in rows if r.get("f")), "files_saved": sum(1 for r in rows if r.get("f") == 2),
         "apps": sorted(apps.values(), key=lambda a: -a["count"]),
         "types": dict(sorted(types.items(), key=lambda kv: -kv[1])), "sites": sites,
         "pages": sorted(os.path.basename(p)[:-3] for p in glob.glob("pages/site-*.md")),
     })
-    dump("idx/index.json", [[r["i"], r["t"], r["k"], r["s"], r["d"], r["y"], r["g"], r.get("z", 0)] for r in rows])
+    dump("idx/index.json", [[r["i"], r["t"], r["k"], r["s"], r["d"], r["y"], r["g"], r.get("z", 0), r.get("f", 0)] for r in rows])
 
 
 def dump(path, obj):
@@ -212,6 +231,8 @@ for f in sorted(glob.glob("data/*.json")):
         )
         if archived(row["tp"], row["tl"], row["l"]):
             row["z"] = 1
+        if download_kind(row["l"], row["tl"]):
+            row["f"] = download_kind(row["l"], row["tl"])
         if e.get("description"):
             row["n"] = e["description"]
         if e.get("extra"):
@@ -243,6 +264,14 @@ if __name__ == "__main__":
     assert archived("2", None, None) and archived(None, None, "https://archive.org/download/item/f.wal")
     assert not archived(None, None, "http://example.com/f.zip") and not archived("", "", None)
     assert not archived(None, None, "http://notarchive.org/f.zip") and not archived("2009", None, None)
+    assert download_kind("http://x/y.zip", "20100101000000|http://x/y.zip") == 2 and download_kind("http://x/y.zip", None) == 1
+    assert download_kind("https://web.archive.org/web/2004/http://x/y.xpi", None) == 2 and download_kind("https://archive.org/download/a/b.wal", None) == 2
+    assert download_kind(None, None) == 0 and download_kind("http://x/y.zip", "2") == 1
+    for u in ("http://www.mediafire.com/?abc", "https://drive.google.com/file/d/abcdefghijklmnopqrstuv/view", "https://www.dropbox.com/s/a/b.zip",
+              "http://desktopthemes.co/?attachment_id=5", "http://rapidshare.com/files/1/a.rar",
+              "https://www.wincustomize.com/api/skin/1/download"):
+        assert download_kind(u, None) == 0, u
+    assert download_kind("https://www.dropbox.com/s/a/b.zip?dl=1", "20200101000000") == 2  # its saved direct copy
     assert front_matter("---\ntitle: A: B\ntags: x, y\n---\nbody") == ({"title": "A: B", "tags": "x, y"}, "body")
     write_index(out)
     themes = []

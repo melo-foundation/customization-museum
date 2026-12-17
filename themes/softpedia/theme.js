@@ -28,7 +28,7 @@
   // <input type="image"> has no srcset: the GO button's file is chosen from the pixel ratio when the header is drawn
   const goSrc = () => { const d = (window.devicePixelRatio || 1) * (document.documentElement.dataset.fidelity === 'readable' ? 1.9 : 1); return d > 2.4 ? 'hi/menu_09_2@3x.png' : d > 1.2 ? 'hi/menu_09_2@2x.png' : 'menu_09_2.jpg'; };
   const img = (name, w, h, extra = '') => `<img src="${A}${name}"${hi(name)} width="${w}" height="${h}" border="0"${extra ? ' ' + extra : ''}>`;
-  const reset = (h, r, change) => h.link(r, { app: '', type: '', site: '', tag: '', q: '', arch: '', ...change });
+  const reset = (h, r, change) => h.link(r, { app: '', type: '', site: '', tag: '', q: '', arch: '', dl: '', ...change });
   const ext = u => u && u.startsWith('http') && !u.startsWith(location.origin) ? ' target="_blank" rel="noopener"' : '';
 
   // ---------- header: two navy tables, exactly as in the original ----------
@@ -232,7 +232,7 @@
           <hr size="1"><table width="100%" border="0" cellspacing="0" cellpadding="0"><tr><td width="70%" class="celltext"><a href="#" onclick="scrollTo(0,0);return false">go to top</a></td><td width="30%" align="right" class="celltext" style="padding-right:8px">${pg}</td></tr></table>
           ${f.tags.length ? `<br><div class="celltext" style="width:740px;line-height:16px"><b>Tags:</b> ${f.tags.slice(0, 40).map(([t]) => `<a href="${h.link(r, { tag: r.tag === t ? '' : t })}">${E(t)}</a>`).join(' | ')}</div>` : ''}<br><br></td></tr></table>`;
       const opts = `<form class="spx-opts" onsubmit="location.href='${h.link(r, {})}';return false"><table width="150" border="0" cellspacing="0" cellpadding="0"><tr><td height="34" class="right_title_bkg">Category Options:</td></tr>
-        <tr><td style="padding-left:6px; padding-bottom:5px" class="celltext"> Show only:<br> ${h.archSelect(r).replace('<select', '<select class="searchdrop" style="width:140px"')} <br><br> Sort By:<br> ${h.sortSelect(r).replace('<select', '<select class="searchdrop" style="width:140px"')} <br><br>
+        <tr><td style="padding-left:6px; padding-bottom:5px" class="celltext"> Show only:<br> ${h.archSelect(r).replace('<select', '<select class="searchdrop" style="width:140px"')} <br>${h.dlSelect(r).replace('<select', '<select class="searchdrop" style="width:140px"')} <br><br> Sort By:<br> ${h.sortSelect(r).replace('<select', '<select class="searchdrop" style="width:140px"')} <br><br>
           <input type="checkbox"${r.arch === '1' ? ' checked' : ''} onchange="location.href=this.checked?'${h.link(r, { arch: '1' })}':'${h.link(r, { arch: '' })}'"> Only archived files <br><br> <input type="submit" class="general_button" value="Continue"> </td></tr></table></form>`;
       const side = `${opts}${liBox(h, 'Main categories:', ctx.manifest.apps.slice(0, 20).map(x => [h.url.app(x.slug), x.name]), 5)}<br>
         ${liBox(h, 'File types:', f.types.slice(0, 30).map(([t]) => [h.link(r, { type: t, tag: "" }), t]))}`;

@@ -24,11 +24,11 @@ const DATA = dataParam && /^[a-z0-9_./-]+\/$/i.test(dataParam) && !dataParam.inc
 const getJSON = p => fetch(ROOT + p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
 const manifest = () => once('manifest', () => getJSON(DATA + 'manifest.json'));
 const shard = k => once('app:' + k, () => getJSON(`${DATA}app/${k}.json`));
-const index = () => once('index', () => getJSON(DATA + 'index.json').then(rows => rows.map(([i, t, k, s, d, y, g, z]) => ({ i, t, k, s, d, y, g, z }))));
+const index = () => once('index', () => getJSON(DATA + 'index.json').then(rows => rows.map(([i, t, k, s, d, y, g, z, f]) => ({ i, t, k, s, d, y, g, z, f }))));
 
 // ---------- routes ----------
 // Path holds at most one of app/type/site (canonical section URL); everything else is in the query string.
-const FILTERS = ['app', 'type', 'site', 'tag', 'q', 'sort', 'arch', 'page'];
+const FILTERS = ['app', 'type', 'site', 'tag', 'q', 'sort', 'arch', 'dl', 'page'];
 function parseRoute(href = location.href) {
   const u = new URL(href), rest = u.href.slice(ROOT.length).split(/[?#]/)[0];
   const r = Object.fromEntries(FILTERS.map(k => [k, u.searchParams.get(k) || '']));
@@ -130,6 +130,8 @@ const h = {
   searchForm: (r, placeholder = 'Search') => `<form data-search role="search"><input type="search" name="q" value="${esc(r.q)}" placeholder="${esc(placeholder)}"></form>`,
   sortSelect: r => `<select data-sort aria-label="Sort">${[['', 'Newest'], ['old', 'Oldest'], ['az', 'A–Z'], ['random', 'Random']].map(([v, l]) => `<option value="${v}"${r.sort === v || (v === 'random' && /^r\d+$/.test(r.sort)) ? ' selected' : ''}>${l}</option>`).join('')}</select>`,
   archSelect: r => `<select data-arch aria-label="Archived">${[['', 'All'], ['1', 'Archived'], ['0', 'Not archived']].map(([v, l]) => `<option value="${v}"${r.arch === v ? ' selected' : ''}>${l}</option>`).join('')}</select>`,
+  // dl=1: items with a download link; dl=2: only those whose file itself has a saved copy (build.py download_kind)
+  dlSelect: r => `<select data-dl aria-label="Download">${[['', 'Download: all'], ['1', 'Has a download link'], ['2', 'File saved on Wayback']].map(([v, l]) => `<option value="${v}"${r.dl === v ? ' selected' : ''}>${l}</option>`).join('')}</select>`,
   // numbered pager: [{n, url, current}] plus prev/next
   pager: (r, pages) => {
     const near = new Set([1, pages, r.page - 2, r.page - 1, r.page, r.page + 1, r.page + 2].filter(n => n >= 1 && n <= pages));
@@ -149,6 +151,7 @@ function matches(e, r) {
   if (r.type && !e.y.some(t => slug(t) === slug(r.type))) return false;
   if (r.tag && !e.g.includes(r.tag)) return false;
   if (r.arch && (r.arch === '1') !== !!e.z) return false;
+  if (r.dl && (e.f || 0) < +r.dl) return false;
   if (r.q) {
     const words = r.q.toLowerCase().split(/\s+/).filter(Boolean), hay = (e.t + ' ' + e.g.join(' ') + ' ' + e.y.join(' ')).toLowerCase();
     if (!words.every(w => hay.includes(w))) return false;
@@ -313,6 +316,7 @@ document.addEventListener('change', ev => {
   else if (t.matches('[data-fidelity]')) { localStorage.setItem('fidelity', t.value); render(); }
   else if (t.matches('[data-sort]')) go(withRoute(r, { sort: t.value === 'random' ? 'r' + Math.floor(Math.random() * 1e6) : t.value }));
   else if (t.matches('[data-arch]')) go(withRoute(r, { arch: t.value }));
+  else if (t.matches('[data-dl]')) go(withRoute(r, { dl: t.value }));
 });
 addEventListener('popstate', () => render());
 

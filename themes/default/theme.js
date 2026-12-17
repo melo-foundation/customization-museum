@@ -48,7 +48,7 @@
         <div class="bar types">${chips(h, f.types.map(([t, n]) => [t, t, n]), l.typeName, t => h.link(r, { type: r.type && h.slug(r.type) === h.slug(t) ? '' : t, tag: '' }))}</div>
         ${f.tags.length ? `<div class="bar tags">${chips(h, f.tags.map(([t, n]) => [t, t, n]), r.tag, t => h.link(r, { tag: r.tag === t ? '' : t }))}</div>` : ''}
         ${about ? `<section class="about"><div class="tools"><a href="${h.esc(about.edit)}" target="_blank" rel="noopener">Edit</a><a href="${h.link(r, { site: '' })}">Close</a></div>${about.html}</section>` : ''}
-        <div class="controls"><span>${l.total.toLocaleString()} items</span>${h.sortSelect(r)}${h.archSelect(r)}</div>
+        <div class="controls"><span>${l.total.toLocaleString()} items</span>${h.sortSelect(r)}${h.archSelect(r)}${h.dlSelect(r)}</div>
         <main>${l.rows.length ? `<div class="grid">${l.rows.map(e => card(h, e)).join('')}</div>` : '<p class="empty">No results</p>'}${pager(h, r, l)}</main>`;
     },
     item(ctx) {

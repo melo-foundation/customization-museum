@@ -65,7 +65,7 @@
     return out;
   };
 
-  const clear = r => ({ ...r, app: '', type: '', site: '', tag: '', q: '', arch: '', sort: '', item: '', page: 1 });
+  const clear = r => ({ ...r, app: '', type: '', site: '', tag: '', q: '', arch: '', dl: '', sort: '', item: '', page: 1 });
   const browsing = () => location.hash === '#browse';
   const urls = ctx => {
     const { h, route: r } = ctx, all = clear(r);
@@ -115,7 +115,7 @@ ${nav(u).map(([t, href, a]) => `		<li id="nav${t}"><a href="${href}"${t === 'dow
 		</form>
 		<p align="center">
 		<a href="${FEED}" ${ext}><img src="${A}feedicon.gif" width="14" height="14" alt="RSS Feed"/> Skin updates via RSS</a><br/><br/>
-		<span class="cm-pick">${h.sortSelect(r)}${h.archSelect(r)}</span>
+		<span class="cm-pick">${h.sortSelect(r)}${h.archSelect(r)}${h.dlSelect(r)}</span>
 		</p>
 		<div class="box">
 			<h5>skinning links</h5>

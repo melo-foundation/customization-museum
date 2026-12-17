@@ -258,6 +258,7 @@ ${Object.entries(m.sites).sort((a, b) => b[1].count - a[1].count).slice(0, 6).ma
 <td align="RIGHT">${h.sortSelect(r)}</td>
 <td align="RIGHT" class="search">&nbsp;</td>
 <td align="RIGHT">${h.archSelect(r)}</td>
+<td align="RIGHT">${h.dlSelect(r)}</td>
 <td align="RIGHT" class="search">&nbsp;</td>
 <td align="RIGHT"><input type="submit" value="GO" form="cm-search"></td>
 <td align="RIGHT"><img src="${A}bg_searchbarr.gif" border="0"></td>
