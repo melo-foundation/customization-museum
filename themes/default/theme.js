@@ -35,7 +35,7 @@
       const types = Object.entries(m.types).map(([t, n]) => `<a class="chip" href="${h.url.type(t)}">${h.esc(t)}<i>${n}</i></a>`).join('');
       const sites = Object.entries(m.sites).sort((a, b) => b[1].count - a[1].count).map(([s, i]) => `<a href="${h.url.site(s)}">${h.esc(i.name)} <i>${i.count}</i></a>`).join('');
       return `${header(ctx)}<main class="home">
-        <p class="lead">${m.total.toLocaleString()} items from ${m.apps.length} programs, ${m.archived.toLocaleString()} archived.</p>
+        <p class="lead">${m.total.toLocaleString()} items from ${m.apps.length} programs, ${m.archived.toLocaleString()} archived${m.files_saved ? `, <a href="${h.link({}, { dl: '2' })}">${m.files_saved.toLocaleString()} with the file saved on Wayback</a>` : ''}.</p>
         <h2>Programs</h2><div class="apps">${apps}</div>
         <h2>Types</h2><div class="chips">${types}</div>
         <h2>Sources</h2><div class="sites">${sites}</div></main>`;

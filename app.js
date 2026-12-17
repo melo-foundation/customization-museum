@@ -273,7 +273,7 @@ async function render() {
     ctx.related = ctx.item ? await shard(ctx.item.k) : [];
     document.title = `${ctx.item?.t || 'Not found'} · Customization Museum`;
     html = theme.item(ctx);
-  } else if (!['app', 'type', 'site', 'tag', 'q', 'arch'].some(k => r[k])) {
+  } else if (!['app', 'type', 'site', 'tag', 'q', 'arch', 'dl'].some(k => r[k])) {
     document.title = 'Customization Museum';
     // themes whose original front page listed items set `recent: N` to get the newest N full rows
     if (theme.recent) ctx.recent = (await list({ ...r, sort: '', page: 1 }, theme.recent)).rows;
