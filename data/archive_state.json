@@ -2484,7 +2484,7 @@
  "http://desktopthemes.co/download/60/": {
   "err": "failed error:internal-server-error",
   "job": "spn2-cc8ecfb9a5dac7038da024ec18043b00e92d0112",
-  "sent": 1797453539,
+  "sent": 1797472408,
   "ts": null
  },
  "http://desktopthemes.co/download/634/": {
@@ -2503,25 +2503,25 @@
  "http://desktopthemes.co/download/669/": {
   "err": "failed error:internal-server-error",
   "job": "spn2-b7f663cdfc63d6196cad1f02711e46c16a6d741a",
-  "sent": 1797453180,
+  "sent": 1797469256,
   "ts": null
  },
  "http://desktopthemes.co/download/76/": {
   "err": "failed error:internal-server-error",
   "job": "spn2-21dd9eb288d661cf3dcc2b5394bfc9844603df63",
-  "sent": 1797453818,
+  "sent": 1797475581,
   "ts": null
  },
  "http://desktopthemes.co/download/78/": {
   "err": "failed error:internal-server-error",
   "job": "spn2-0861ccc5b809b492367bc0f765d69f664760b058",
-  "sent": 1797454120,
+  "sent": 1797477974,
   "ts": null
  },
  "http://desktopthemes.co/download/79/": {
   "err": "failed error:internal-server-error",
   "job": "spn2-c4178a16e5252902427ca6fdf72c484f4bd87ab8",
-  "sent": 1797454402,
+  "sent": 1797480407,
   "ts": null
  },
  "http://desktopthemes.co/download/80/": {
@@ -118993,8 +118993,9 @@
  },
  "http://www.ceruleanstudios.com/skins/sk_download.php?skID=12": {
   "err": "URLError [Errno 111] Connection refused",
+  "fails": 3,
   "job": "spn2-550c2e950548a0338c9bb6d86aea5f46a3dec531",
-  "sent": 1797367324,
+  "sent": 1797474662,
   "ts": null
  },
  "http://www.ceruleanstudios.com/skins/sk_download.php?skID=152": {
@@ -119020,7 +119021,7 @@
   "err": "URLError [Errno 111] Connection refused",
   "fails": 3,
   "job": "spn2-66aad72495b5ecfd0d02de8f16ebd588a713e3a0",
-  "sent": 1797453462,
+  "sent": 1797471935,
   "ts": null
  },
  "http://www.ceruleanstudios.com/skins/skins.php?componentID=12": {
@@ -119125,21 +119126,21 @@
   "err": "failed error:not-found",
   "fails": 3,
   "job": "spn2-7d822ca45b6027a938c04f47e46a3c619f127108",
-  "sent": 1797453691,
+  "sent": 1797476757,
   "ts": null
  },
  "http://www.deviantart.com/download/103700185/W7_V2____GLASS_TASKBAR_by_flarejune.rar": {
   "err": "failed error:not-found",
   "fails": 3,
   "job": "spn2-b95104c8b3e633cdd9041889d97a3e638da8c66b",
-  "sent": 1797453991,
+  "sent": 1797479455,
   "ts": null
  },
  "http://www.deviantart.com/download/104043092/W7____SuperBar_by_flarejune.rar": {
   "err": "failed error:not-found",
   "fails": 3,
   "job": "spn2-96a2f5d505c0adaa66b0d2ec12ba9f6a38b1e3c5",
-  "sent": 1797454274,
+  "sent": 1797482017,
   "ts": null
  },
  "http://www.deviantart.com/download/105117105/W_Seven_XP_by_Butch123.zip": {
@@ -120486,8 +120487,10 @@
   "ts": "20121221212714"
  },
  "http://www.deviantart.com/download/96390890/": {
+  "err": "failed error:not-found",
+  "fails": 3,
   "job": "spn2-471ad00e73f5222258a9e26cdf9b7176646c2dc3",
-  "sent": 1797369112,
+  "sent": 1797473903,
   "ts": null
  },
  "http://www.easy-share.com/1905602278/Tema_Soletto_WWW.XANDAODOWNLOAD.COM.zip": {
@@ -287264,8 +287267,9 @@
  },
  "https://drive.google.com/open?id=10skSQAYYqmCq5yzA6oEvt8ccHcVNKI80": {
   "err": "URLError [Errno 111] Connection refused",
+  "fails": 3,
   "job": "spn2-8801efc4a966e85c622c5bde788107f10430f0d1",
-  "sent": 1797366909,
+  "sent": 1797474507,
   "ts": null
  },
  "https://drive.google.com/open?id=11VBw_321hhlPf_w6ySheSls7jl-rjH2A": {
@@ -288829,10 +288833,10 @@
   "ts": "20260418203556"
  },
  "https://github.com/Sand216/Vibranium11/releases/download/1.1/Vibranium11.zip": {
-  "err": "URLError timed out",
-  "job": "spn2-58df112e635c7de7868c854b2a198f7af9448211",
-  "sent": 1795916231,
-  "ts": null
+  "saved": 1797475937,
+  "sent": 1797471054,
+  "ts": "20261217013055",
+  "u": "https://release-assets.githubusercontent.com/github-production-release-asset/900604381/2ef021c0-df13-45d3-83fd-a5a802b45d10?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-17T02%3A21%3A29Z&rscd=attachment%3B+filename%3DVibranium11.zip&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-17T01%3A21%3A02Z&ske=2026-12-17T02%3A21%3A29Z&sks=b&skv=2018-11-09&sig=lDcbEQqN8OM4dS22n9TQ2%2FHS0WhgZ2%2F9f1MoOBHgj3g%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzQ3MTM1NCwibmJmIjoxNzk3NDcxMDU0LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.LduJ_2-2wW9pKdigFMOqAZcPqJacNefc4Y5pdgdqhv8&response-content-disposition=attachment%3B%20filename%3DVibranium11.zip&response-content-type=application%2Foctet-stream"
  },
  "https://github.com/SirJohnLemon/virt": {
   "ts": "20180611020337"
@@ -288862,10 +288866,10 @@
   "ts": "20261129050732"
  },
  "https://github.com/a5632645/aerolite-fix/archive/refs/heads/main.zip": {
-  "err": "URLError [Errno 111] Connection refused",
-  "job": "spn2-c9a52a105ce6a69b8c21304962f0661196ed9caa",
-  "sent": 1796540785,
-  "ts": null
+  "saved": 1797475937,
+  "sent": 1797474356,
+  "ts": "20261217022627",
+  "u": "https://codeload.github.com/a5632645/aerolite-fix/zip/refs/heads/main"
  },
  "https://github.com/abart27/MsstylesArchive": {
   "ts": "20261129055225"
@@ -288961,8 +288965,10 @@
   "ts": "20240902022340"
  },
  "https://github.com/listumps/wine_themes/archive/refs/heads/main.zip": {
-  "err": "URLError [Errno 111] Connection refused",
-  "ts": null
+  "saved": 1797482506,
+  "sent": 1797480075,
+  "ts": "20261217040115",
+  "u": "https://codeload.github.com/listumps/wine_themes/zip/refs/heads/main"
  },
  "https://github.com/mIRC-Scripters/MTS-Themes/tree/master/MTS10/DIGITAL": {
   "saved": 1797123997,
@@ -322080,9 +322086,9 @@
   "ts": "20261216203351"
  },
  "https://raw.githubusercontent.com/PSPmodx/psp-theme-archive/HEAD/official-theme/HunterxHunterWonderAdventure.PTF": {
-  "job": "spn2-85a5405ccc0071301953e7b17899b5db20fd1ef1",
-  "sent": 1797368032,
-  "ts": null
+  "saved": 1797475937,
+  "sent": 1797473151,
+  "ts": "20261217020551"
  },
  "https://raw.githubusercontent.com/PSPmodx/psp-theme-archive/HEAD/official-theme/INeverDidIt.PTF": {
   "err": "refused error:host-crawling-paused",
@@ -509489,8 +509495,10 @@
   "ts": null
  },
  "https://storage.levelleap.com/nina/clients/msnp/msgplus/skins/StarDust-1.0.plsk": {
+  "err": "failed error:no-captures",
+  "fails": 1,
   "job": "spn2-b35e00717c86b1415b11c5f1c38698ebc31abc13",
-  "sent": 1797368198,
+  "sent": 1797473338,
   "ts": null
  },
  "https://storage.levelleap.com/nina/clients/msnp/msgplus/skins/StarDust.jpg": {
@@ -522168,10 +522176,10 @@
   "ts": "20261205235227"
  },
  "https://totalcmd.net/download/ImgToolbar2/main": {
-  "err": "URLError [Errno 111] Connection refused",
-  "job": "spn2-0d8384d07e7cf1d73ec1de23ad59eac5c231b644",
-  "sent": 1797369506,
-  "ts": null
+  "saved": 1797475937,
+  "sent": 1797471778,
+  "ts": "20261217014300",
+  "u": "https://totalcmd.net/mirror/files/im_toolbar2.png"
  },
  "https://totalcmd.net/download/Soul_XP/main": {
   "ts": "20261207170821"
@@ -537894,9 +537902,10 @@
   "ts": null
  },
  "https://www.adiumxtras.com/download/7500": {
-  "job": "spn2-91c1326b5a9ccd76a01ac26b1fb8a7b6db7545e0",
-  "sent": 1797367532,
-  "ts": null
+  "saved": 1797475937,
+  "sent": 1797472250,
+  "ts": "20261217015050",
+  "u": "https://www.adiumxtras.com/download.php/7500"
  },
  "https://www.adiumxtras.com/download/7507": {
   "fails": 0,
@@ -583042,6 +583051,7 @@
   "ts": "20260108083730"
  },
  "https://www.deviantart.com/josephs/art/JosephsART-Cursors-25371707": {
+  "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-985262b462681ec29fe5ddb77e8b6208f65218a6",
   "sent": 1797367698,
   "ts": null
@@ -623552,8 +623562,10 @@
   "u": "http://www.messentools.com/images/avatars/cine/Avatares-Cine-Peliculas-www.MessenTools.com-cavt420766ed81ded.gif"
  },
  "https://www.messentools.com/images/avatars/cine/Avatares-Cine-Peliculas-www.MessenTools.com-dddog (1).gif": {
-  "err": "refused error:too-many-daily-captures",
-  "ts": null
+  "saved": 1797482506,
+  "sent": 1797476449,
+  "ts": "20261216192546",
+  "u": "https://www.messentools.com/images/avatars/cine/Avatares-Cine-Peliculas-www.MessenTools.com-dddog%20(1).gif"
  },
  "https://www.messentools.com/images/avatars/cine/Avatares-Cine-Peliculas-www.MessenTools.com-dddog (4).jpg": {
   "err": "refused error:too-many-daily-captures",
@@ -624615,9 +624627,9 @@
   "ts": "20261216203451"
  },
  "https://www.messentools.com/images/avatars/futbol/www.MessenTools.com-futbol-soccer-Newcastle-United-(new).gif": {
-  "job": "spn2-12ff5ae2332a869ab5643d653e4f6827e31e8d86",
-  "sent": 1797368364,
-  "ts": null
+  "saved": 1797475937,
+  "sent": 1797473527,
+  "ts": "20261217021208"
  },
  "https://www.messentools.com/images/avatars/futbol/www.MessenTools.com-futbol-soccer-Newcastle-United-FC.jpg": {
   "ts": "20261209045623"
@@ -1022807,9 +1022819,9 @@
   "ts": null
  },
  "https://www.wincustomize.com/explore/start_menu_buttons/182/": {
-  "job": "spn2-658acfbd17ff0500a62c07b3cd031b4c89c2477a",
-  "sent": 1797369703,
-  "ts": null
+  "saved": 1797475937,
+  "sent": 1797474205,
+  "ts": "20261217022326"
  },
  "https://www.wincustomize.com/explore/start_menu_buttons/182/download": {
   "ts": null
