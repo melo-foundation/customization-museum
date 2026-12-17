@@ -29200,6 +29200,7 @@
  "http://img08.deviantart.net/9618/i/2002/26/7/d/game_and_watch.gif": {
   "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-fdda7568e893aa9fbadbc9dec4233896defebf7a",
+  "pagechecked": 1,
   "sent": 1796207657,
   "ts": null
  },
@@ -52164,6 +52165,7 @@
   "err": "URLError timed out",
   "fails": 1,
   "job": "spn2-3f867c68d1d8aae2dc51571ae613b695990a9f06",
+  "pagechecked": 1,
   "sent": 1796229588,
   "ts": null
  },
@@ -288070,8 +288072,7 @@
   "ts": "20260301144034"
  },
  "https://drive.usercontent.google.com/download?id=1BBXNdy0XbgDvX6RtI1Rrs2nlckVfmwRa&export=download": {
-  "err": "URLError timed out",
-  "ts": null
+  "ts": "20261216113121"
  },
  "https://drive.usercontent.google.com/download?id=1BKy9HWakIJpIKp4qW9oCgPeigDqbh2s_&export=download": {
   "ts": null
@@ -288540,10 +288541,8 @@
   "ts": "20261209001934"
  },
  "https://drive.usercontent.google.com/download?id=1dskhRM5ak0oFWmlcjhsI5A51joHGtLgK&export=download": {
-  "err": "URLError timed out",
-  "job": "spn2-0a47ac91ec1c9c474650dd71f35d7a6b4b8692a9",
-  "sent": 1797481984,
-  "ts": null
+  "saved": 1797481984,
+  "ts": "20261217043305"
  },
  "https://drive.usercontent.google.com/download?id=1dt0Yb46KY_LyuJ-5WRDE0vpup3NtnM6a&export=download": {
   "ts": "20260228003708"
@@ -288798,9 +288797,8 @@
   "ts": null
  },
  "https://drive.usercontent.google.com/download?id=1r4FZaE7YB1OC6Yt0uXLKIjfWf7pQyqP1&export=download": {
-  "job": "spn2-5f3e4cfab8efcd61c58fab7e4f5c42b5f9a8e4d8",
-  "sent": 1797480801,
-  "ts": null
+  "saved": 1797480801,
+  "ts": "20261216234744"
  },
  "https://drive.usercontent.google.com/download?id=1s3kQfGpv6vKvCkWFu3HzL7pvYETKTB72&export=download": {
   "ts": "20260824093029"
@@ -288861,9 +288859,8 @@
   "ts": "20261216212051"
  },
  "https://drive.usercontent.google.com/download?id=1vLc_-8xvOKP7dTRDMwyEsZthnNoJRN-U&export=download": {
-  "job": "spn2-b0798829fae2c2920ec7449ec3ff3df2c2e3b279",
-  "sent": 1797483246,
-  "ts": null
+  "saved": 1797483246,
+  "ts": "20261217002057"
  },
  "https://drive.usercontent.google.com/download?id=1vPKQokS029JvO3hQR6s90Gc1u-5FBwTt&export=download": {
   "ts": "20260216074901"
@@ -527784,8 +527781,9 @@
   "ts": null
  },
  "https://www.adiumxtras.com/download/1509": {
-  "lost": "20261127035135",
-  "ts": null
+  "fails": 0,
+  "saved": 1795781817,
+  "ts": "20261127035135"
  },
  "https://www.adiumxtras.com/download/1510": {
   "ts": null
@@ -528148,8 +528146,9 @@
   "ts": "20261127201913"
  },
  "https://www.adiumxtras.com/download/1739": {
-  "lost": "20261127130531",
-  "ts": null
+  "fails": 0,
+  "saved": 1795811743,
+  "ts": "20261127130531"
  },
  "https://www.adiumxtras.com/download/1740": {
   "ts": null
@@ -528625,8 +528624,8 @@
   "ts": null
  },
  "https://www.adiumxtras.com/download/198": {
-  "lost": "20261126190638",
-  "ts": null
+  "saved": 1795735893,
+  "ts": "20261126190638"
  },
  "https://www.adiumxtras.com/download/1983": {
   "ts": null
@@ -528670,8 +528669,8 @@
   "ts": null
  },
  "https://www.adiumxtras.com/download/2010": {
-  "lost": "20261126190028",
-  "ts": null
+  "saved": 1795730421,
+  "ts": "20261126190028"
  },
  "https://www.adiumxtras.com/download/2011": {
   "ts": null
@@ -529029,8 +529028,8 @@
   "ts": null
  },
  "https://www.adiumxtras.com/download/2224": {
-  "lost": "20261126190151",
-  "ts": null
+  "saved": 1795730421,
+  "ts": "20261126190151"
  },
  "https://www.adiumxtras.com/download/2225": {
   "fails": 0,
@@ -529376,8 +529375,8 @@
   "u": "http://adiumxtras.com/download/2404"
  },
  "https://www.adiumxtras.com/download/2405": {
-  "lost": "20261126234445",
-  "ts": null
+  "saved": 1795737103,
+  "ts": "20261126234445"
  },
  "https://www.adiumxtras.com/download/2407": {
   "ts": null
@@ -530728,8 +530727,9 @@
   "ts": null
  },
  "https://www.adiumxtras.com/download/3147": {
-  "lost": "20261127130646",
-  "ts": null
+  "fails": 0,
+  "saved": 1795797374,
+  "ts": "20261127130646"
  },
  "https://www.adiumxtras.com/download/3149": {
   "ts": null
@@ -532122,8 +532122,8 @@
   "ts": null
  },
  "https://www.adiumxtras.com/download/3968": {
-  "lost": "20261126190028",
-  "ts": null
+  "saved": 1795730421,
+  "ts": "20261126190028"
  },
  "https://www.adiumxtras.com/download/3970": {
   "fails": 0,
@@ -532383,8 +532383,9 @@
   "ts": null
  },
  "https://www.adiumxtras.com/download/4115": {
-  "lost": "20261127040231",
-  "ts": null
+  "fails": 0,
+  "saved": 1795771169,
+  "ts": "20261127040231"
  },
  "https://www.adiumxtras.com/download/4116": {
   "ts": null
@@ -532483,8 +532484,9 @@
   "ts": null
  },
  "https://www.adiumxtras.com/download/4170": {
-  "lost": "20261127130647",
-  "ts": null
+  "fails": 0,
+  "saved": 1795797374,
+  "ts": "20261127130647"
  },
  "https://www.adiumxtras.com/download/4171": {
   "ts": null
@@ -535159,8 +535161,9 @@
   "ts": "20261127195330"
  },
  "https://www.adiumxtras.com/download/5741": {
-  "lost": "20261126233612",
-  "ts": null
+  "fails": 0,
+  "saved": 1795771489,
+  "ts": "20261126233612"
  },
  "https://www.adiumxtras.com/download/5742": {
   "ts": null
@@ -535230,8 +535233,9 @@
   "ts": null
  },
  "https://www.adiumxtras.com/download/5781": {
-  "lost": "20261127041147",
-  "ts": null
+  "fails": 0,
+  "saved": 1795771489,
+  "ts": "20261127041147"
  },
  "https://www.adiumxtras.com/download/5786": {
   "ts": null
@@ -535768,8 +535772,8 @@
   "ts": null
  },
  "https://www.adiumxtras.com/download/6041": {
-  "lost": "20261126233134",
-  "ts": null
+  "saved": 1795736247,
+  "ts": "20261126233134"
  },
  "https://www.adiumxtras.com/download/6043": {
   "ts": null
@@ -535906,8 +535910,9 @@
   "u": "http://adiumxtras.com/download/6114"
  },
  "https://www.adiumxtras.com/download/6115": {
-  "lost": "20261126234024",
-  "ts": null
+  "fails": 0,
+  "saved": 1795771489,
+  "ts": "20261126234024"
  },
  "https://www.adiumxtras.com/download/6116": {
   "ts": null
@@ -536642,8 +536647,9 @@
   "ts": null
  },
  "https://www.adiumxtras.com/download/6501": {
-  "lost": "20261127171032",
-  "ts": null
+  "fails": 0,
+  "saved": 1795811743,
+  "ts": "20261127171032"
  },
  "https://www.adiumxtras.com/download/6504": {
   "ts": null
@@ -536674,8 +536680,8 @@
   "ts": null
  },
  "https://www.adiumxtras.com/download/6515": {
-  "lost": "20261126191400",
-  "ts": null
+  "saved": 1795736247,
+  "ts": "20261126191400"
  },
  "https://www.adiumxtras.com/download/6516": {
   "err": "URLError timed out",
@@ -536949,8 +536955,9 @@
   "ts": null
  },
  "https://www.adiumxtras.com/download/6692": {
-  "lost": "20261127130632",
-  "ts": null
+  "fails": 0,
+  "saved": 1795826825,
+  "ts": "20261127130632"
  },
  "https://www.adiumxtras.com/download/6693": {
   "ts": null
@@ -537200,8 +537207,9 @@
   "ts": null
  },
  "https://www.adiumxtras.com/download/6812": {
-  "lost": "20261127034858",
-  "ts": null
+  "fails": 0,
+  "saved": 1795771169,
+  "ts": "20261127034858"
  },
  "https://www.adiumxtras.com/download/6821": {
   "ts": null
@@ -537392,8 +537400,9 @@
   "ts": null
  },
  "https://www.adiumxtras.com/download/6920": {
-  "lost": "20261127035818",
-  "ts": null
+  "fails": 0,
+  "saved": 1795771169,
+  "ts": "20261127035818"
  },
  "https://www.adiumxtras.com/download/6921": {
   "ts": null
@@ -537552,8 +537561,8 @@
   "ts": null
  },
  "https://www.adiumxtras.com/download/7005": {
-  "lost": "20261126190637",
-  "ts": null
+  "saved": 1795735893,
+  "ts": "20261126190637"
  },
  "https://www.adiumxtras.com/download/7007": {
   "ts": null
@@ -538228,8 +538237,8 @@
   "ts": null
  },
  "https://www.adiumxtras.com/download/7365": {
-  "lost": "20261126152156",
-  "ts": null
+  "saved": 1795706520,
+  "ts": "20261126152156"
  },
  "https://www.adiumxtras.com/download/7366": {
   "err": "URLError timed out",
@@ -538441,8 +538450,9 @@
   "u": "https://www.adiumxtras.com/download.php/7500"
  },
  "https://www.adiumxtras.com/download/7507": {
-  "lost": "20261127101409",
-  "ts": null
+  "fails": 0,
+  "saved": 1795781817,
+  "ts": "20261127101409"
  },
  "https://www.adiumxtras.com/download/7508": {
   "ts": null
@@ -538659,8 +538669,9 @@
   "ts": null
  },
  "https://www.adiumxtras.com/download/7663": {
-  "lost": "20261127034617",
-  "ts": null
+  "fails": 0,
+  "saved": 1795771169,
+  "ts": "20261127034617"
  },
  "https://www.adiumxtras.com/download/7665": {
   "ts": null
@@ -538832,8 +538843,9 @@
   "ts": null
  },
  "https://www.adiumxtras.com/download/7764": {
-  "lost": "20261127034849",
-  "ts": null
+  "fails": 0,
+  "saved": 1795781817,
+  "ts": "20261127034849"
  },
  "https://www.adiumxtras.com/download/7766": {
   "ts": null
@@ -538850,8 +538862,9 @@
   "ts": null
  },
  "https://www.adiumxtras.com/download/7780": {
-  "lost": "20261127034557",
-  "ts": null
+  "fails": 0,
+  "saved": 1795771169,
+  "ts": "20261127034557"
  },
  "https://www.adiumxtras.com/download/7781": {
   "ts": null
@@ -539120,8 +539133,8 @@
   "u": "http://www.adiumxtras.com/download/7891"
  },
  "https://www.adiumxtras.com/download/7892": {
-  "lost": "20261126152430",
-  "ts": null
+  "saved": 1795706675,
+  "ts": "20261126152430"
  },
  "https://www.adiumxtras.com/download/7899": {
   "ts": null
@@ -539304,8 +539317,9 @@
   "u": "https://www.adiumxtras.com/download.php/7982"
  },
  "https://www.adiumxtras.com/download/7983": {
-  "lost": "20261127035859",
-  "ts": null
+  "fails": 0,
+  "saved": 1795771169,
+  "ts": "20261127035859"
  },
  "https://www.adiumxtras.com/download/7985": {
   "ts": null
@@ -539337,8 +539351,9 @@
   "ts": null
  },
  "https://www.adiumxtras.com/download/7997": {
-  "lost": "20261127171029",
-  "ts": null
+  "fails": 0,
+  "saved": 1795811743,
+  "ts": "20261127171029"
  },
  "https://www.adiumxtras.com/download/7998": {
   "fails": 0,
@@ -539454,8 +539469,9 @@
   "ts": null
  },
  "https://www.adiumxtras.com/download/8063": {
-  "lost": "20261127040544",
-  "ts": null
+  "fails": 0,
+  "saved": 1795771169,
+  "ts": "20261127040544"
  },
  "https://www.adiumxtras.com/download/8064": {
   "ts": null
@@ -539729,8 +539745,9 @@
   "ts": null
  },
  "https://www.adiumxtras.com/download/8259": {
-  "lost": "20261127042232",
-  "ts": null
+  "fails": 0,
+  "saved": 1795782354,
+  "ts": "20261127042232"
  },
  "https://www.adiumxtras.com/download/826": {
   "ts": null
