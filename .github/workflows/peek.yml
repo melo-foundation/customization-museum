@@ -27,7 +27,7 @@ jobs:
             echo "=================== $u"
             curl -sL -m 60 -A "customization-museum/0.1 (+https://github.com/melo-foundation/customization-museum)" \
               -D /tmp/h -o /tmp/b -w 'STATUS %{http_code} %{url_effective} %{size_download} %{content_type}\n' "$u" || echo "STATUS 000"
-            grep -iE '^(location|content-disposition|content-type|content-length):' /tmp/h | tr -d '\r'
+            grep -iE '^(location|content-disposition|content-type|content-length|x-wp-total|x-wp-totalpages):' /tmp/h | tr -d '\r'
             if file /tmp/b | grep -qiE 'html|text|xml'; then
               python3 - "$GREP" "$AROUND" <<'PY'
           import re, sys, html
