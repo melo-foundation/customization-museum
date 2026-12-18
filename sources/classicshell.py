@@ -111,8 +111,11 @@ def attachments(body, url):
         tag = m.group(0)
         alt = re.search(r'alt="([^"]*)"', tag)
         after = text(m.group(2))
-        name = (alt.group(1) if alt and alt.group(1) else "") or (after.split("\n")[0] if after else "")
-        name = html.unescape(re.sub(r"\s*\[.*$", "", name)).strip()
+        # the file name sits in the caption under the picture ("Name.png [ 12 KiB | Viewed ... ]"); the alt text is the
+        # poster's comment on the file when they wrote one
+        caption = re.sub(r"\s*\[.*$", "", after.split("\n")[0]).strip() if after else ""
+        alt = html.unescape(alt.group(1)).strip() if alt else ""
+        name = caption if re.search(r"\.\w{2,4}$", caption) else alt or caption
         size = re.search(r"\[\s*([\d.,]+\s*(?:Bytes|KiB|MiB))", m.group(2))
         local = href.startswith("download/") or "coddec.github.io" in href or not href.startswith("http")
         mirror = absolute(url, href).split("?")[0] if local and ext != "php" else None
@@ -146,6 +149,16 @@ def topic(item):
     return out
 
 
+GENERIC = re.compile(r"^(images?|untitled|download|donwload|exmp|example|sample|button|buttons|start|output.*|capture|screenshot|"
+                     r"unbenannt|new|test|preview|\d+|\d+x\d+|.{1,3})$", re.I)
+
+
+def generic(name):
+    """File names that say nothing about the button: placeholders, numbers and image-host ids ("EnMCjX5a")."""
+    random_id = " " not in name and 5 <= len(name) <= 12 and re.search(r"\d", name) and re.search(r"[a-z][A-Z]|[A-Z][a-z]*[A-Z]", name)
+    return not name or bool(GENERIC.match(name)) or bool(random_id)
+
+
 def scrape():
     pages = forum_pages()
     topics = {t: u for t, u in topic_urls(pages).items() if t not in SKIP_TOPICS}
@@ -160,7 +173,9 @@ def scrape():
     for f in sorted(first.values(), key=lambda f: f["aid"]):
         live = f"{LIVE}download/file.php?id={f['aid']}"
         image = f["ext"] in IMG
-        title = re.sub(r"[_]+", " ", f["name"]).strip() or f"{f['topic']} ({f['aid']})"
+        title = re.sub(r"[_]+", " ", f["name"]).strip()
+        if generic(title):
+            title = f"{f['topic']} ({title})" if title else f["topic"]
         extra = {"Topic": f["topic"], "Forum file": live, "Copy of page": f["mirror_page"]}
         if f["author"]:
             extra["Author"] = f["author"]
