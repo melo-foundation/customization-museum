@@ -10,7 +10,7 @@ please..." bot check, so this reads the HTTrack copy of the site made in June 20
 captures of the live board listings and topics for what was posted after that copy. One entry per attached file; repeats (the compilation topics re-post earlier
 buttons) are folded into the first upload of the same name and size."""
 import gzip, hashlib, html, os, re, time, urllib.error, urllib.parse, urllib.request
-from lib import CACHE, UA, get, pmap
+from lib import CACHE, UA, get, load, pmap
 
 MIRROR = "https://coddec.github.io/Classic-Shell/www.classicshell.net/forum/"
 LIVE = "https://classicshell.net/forum/"
@@ -244,7 +244,9 @@ def wayback(seen):
             key = (t, arg(orig, "start"), arg(orig, "p"))
             if ts > caps.get(key, ("",))[0]:
                 caps[key] = (ts, orig)
-    files = {}
+    # Wayback's file list sometimes times out: keep the captures found by earlier runs
+    files = {int(e["id"].split("-")[1]): e["download"] for e in load("classicshell.json") or []
+             if e["download"].startswith(WB)}
     for ts, orig in cdx("download/file.php"):
         aid = arg(orig, "id")
         if aid and "avatar" not in orig and ("&t=" not in orig and "mode=" not in orig or aid not in files):
