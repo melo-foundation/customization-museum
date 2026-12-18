@@ -2448,7 +2448,7 @@
  "http://desktopthemes.co/download/2310/": {
   "err": "URLError timed out",
   "job": "spn2-00f6de9fe4da882d13df575c8fb5d48e860d6e57",
-  "sent": 1797444298,
+  "sent": 1797554950,
   "ts": null
  },
  "http://desktopthemes.co/download/2311/": {
@@ -2466,7 +2466,7 @@
  "http://desktopthemes.co/download/275/": {
   "err": "failed error:internal-server-error",
   "job": "spn2-789998b78a96c93e72bfb010b7a2d2dae80ff007",
-  "sent": 1797423908,
+  "sent": 1797557348,
   "ts": null
  },
  "http://desktopthemes.co/download/340/": {
@@ -2496,7 +2496,7 @@
  "http://desktopthemes.co/download/547/": {
   "err": "failed error:internal-server-error",
   "job": "spn2-7cf109098c70ee2c3b7f5cfbf758184d252ea4ad",
-  "sent": 1797431852,
+  "sent": 1797559538,
   "ts": null
  },
  "http://desktopthemes.co/download/552/": {
@@ -2515,8 +2515,9 @@
   "ts": "20120308152811"
  },
  "http://desktopthemes.co/download/635/": {
+  "err": "failed error:internal-server-error",
   "job": "spn2-8676d04a9603bcbd95ed1e667628887b2ff2f99f",
-  "sent": 1797448561,
+  "sent": 1797549665,
   "ts": null
  },
  "http://desktopthemes.co/download/637/": {
@@ -2549,10 +2550,9 @@
   "ts": null
  },
  "http://desktopthemes.co/download/80/": {
-  "err": "failed error:internal-server-error",
-  "job": "spn2-3a737aab473b2f3bc859bdca9601b9d2f69a7068",
-  "sent": 1797454707,
-  "ts": null
+  "saved": 1797562313,
+  "sent": 1797561703,
+  "ts": "20261218024143"
  },
  "http://desktopthemes.co/download/83/": {
   "err": "failed error:internal-server-error",
@@ -120781,8 +120781,10 @@
   "u": "http://www.deviantart.com:80/art/Vanilla-for-Windows-8-1-411870973"
  },
  "http://www.deviantart.com/download/102533917/M7_by_Butch123.rar": {
+  "err": "failed error:not-found",
+  "fails": 3,
   "job": "spn2-e04bb2c555b83221687539b157145ec21004668b",
-  "sent": 1797448087,
+  "sent": 1797551432,
   "ts": null
  },
  "http://www.deviantart.com/download/103188004/W7_Visual_Styles_by_flarejune.rar": {
@@ -121356,6 +121358,10 @@
   "ts": null
  },
  "http://www.deviantart.com/download/269001920/lion_pink_w7_by_xxmsrockxx-d4g5n7k.rar": {
+  "err": "failed error:not-found",
+  "fails": 3,
+  "job": "spn2-467b4c015959495d1fbb74ae3f45b64aacd5116b",
+  "sent": 1797554423,
   "ts": null
  },
  "http://www.deviantart.com/download/269207586/vs_anny_by_tochpcru-d4ga1wi.zip": {
@@ -121383,6 +121389,10 @@
   "ts": null
  },
  "http://www.deviantart.com/download/276237432/beginnings_by_nghiatv211-d4kgq60.rar": {
+  "err": "failed error:not-found",
+  "fails": 3,
+  "job": "spn2-0ff094057e6b003b3351504c302b478d1d4b8ab0",
+  "sent": 1797556664,
   "ts": null
  },
  "http://www.deviantart.com/download/276303393/__transformers_3_dark_of_the_moon___windows_7_theme_by_djstefanco-d4ki529.rar": {
@@ -121407,6 +121417,10 @@
   "ts": null
  },
  "http://www.deviantart.com/download/277833004/extraordinary_theme_for_windows_7_by_tutoslily-d4lexbg.rar": {
+  "err": "failed error:not-found",
+  "fails": 3,
+  "job": "spn2-b22a0241bd7ce36679bd6be925ff02ba83d3594d",
+  "sent": 1797559044,
   "ts": null
  },
  "http://www.deviantart.com/download/278833030/metro_glass_vs_for_win7_by_djeos546-d4m0cxy.zip": {
@@ -121485,6 +121499,10 @@
   "ts": null
  },
  "http://www.deviantart.com/download/282133383/windows8artist_edition_visual_style_by_swapnil36fg-d4nz3if.rar": {
+  "err": "failed error:not-found",
+  "fails": 3,
+  "job": "spn2-b406f3bebeb3ca968077bd83293c817b1168b4a1",
+  "sent": 1797561215,
   "ts": null
  },
  "http://www.deviantart.com/download/282137436/windows8artist_edition_v2_visual_styles_by_swapnil36fg-d4nz6n0.rar": {
@@ -294165,10 +294183,10 @@
   "ts": "20261202211505"
  },
  "https://github.com/memoarfaa/aero-darkmode-parser/archive/refs/heads/main.zip": {
-  "err": "URLError [Errno 111] Connection refused",
-  "job": "spn2-27068cbb1d18c11f758cade6badec1770c72778b",
-  "sent": 1796749893,
-  "ts": null
+  "saved": 1797557020,
+  "sent": 1797554610,
+  "ts": "20261218004331",
+  "u": "https://codeload.github.com/memoarfaa/aero-darkmode-parser/zip/refs/heads/main"
  },
  "https://github.com/mg-gouda/itheme-win11": {
   "ts": "20261203065457"
@@ -294267,10 +294285,10 @@
   "ts": "20261204192351"
  },
  "https://github.com/sappyyy/Windows-10-Thick-Borders-Theme/archive/refs/heads/main.zip": {
-  "err": "URLError timed out",
-  "job": "spn2-5b05dd43f8a5022a7815c4eb401ab3a950473997",
-  "sent": 1796417022,
-  "ts": null
+  "saved": 1797557020,
+  "sent": 1797556844,
+  "ts": "20261217134144",
+  "u": "https://codeload.github.com/sappyyy/Windows-10-Thick-Borders-Theme/zip/refs/heads/main"
  },
  "https://github.com/stv0g/unicode-emoji": {
   "ts": "20150208124252"
@@ -294281,17 +294299,17 @@
  "https://github.com/suakitsu/shizuku-codex-pet/releases/download/skin-v1.0.0/Shizuku-Codex-Skin-Windows-v1.0.0.zip": {
   "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-fa1ebb869616efc2c4c81af8dec154ad9d1b497a",
-  "sent": 1796925568,
+  "sent": 1797559218,
   "ts": null
  },
  "https://github.com/swopnil7/Windots": {
   "ts": "20251104125305"
  },
  "https://github.com/swopnil7/Windots/archive/refs/heads/main.zip": {
-  "err": "URLError [Errno 111] Connection refused",
-  "job": "spn2-84a6bd2678176d52e1764330949960ad2a6cf515",
-  "sent": 1796533163,
-  "ts": null
+  "saved": 1797562313,
+  "sent": 1797561383,
+  "ts": "20261217180616",
+  "u": "https://codeload.github.com/swopnil7/Windots/zip/refs/heads/main"
  },
  "https://github.com/syiibfs-hash/ritual-ink-codex-theme-launcher": {
   "ts": "20261205021058"
@@ -326817,22 +326835,34 @@
   "ts": null
  },
  "https://raw.githubusercontent.com/PSPmodx/psp-theme-archive/HEAD/official-theme/OneMillionTonnoBara.PTF": {
-  "ts": null
+  "saved": 1797557020,
+  "sent": 1797549862,
+  "ts": "20261217225044"
  },
  "https://raw.githubusercontent.com/PSPmodx/psp-theme-archive/HEAD/official-theme/OneMillionTonnoBaraBara.ptf": {
-  "ts": null
+  "saved": 1797557020,
+  "sent": 1797553156,
+  "ts": "20261218001916"
  },
  "https://raw.githubusercontent.com/PSPmodx/psp-theme-archive/HEAD/official-theme/OneMillionTonnoBaraBaraNakama.ptf": {
-  "ts": null
+  "saved": 1797557020,
+  "sent": 1797555254,
+  "ts": "20261218005414"
  },
  "https://raw.githubusercontent.com/PSPmodx/psp-theme-archive/HEAD/official-theme/OnePieceRomanceDawnMemoryStick.ptf": {
-  "ts": null
+  "saved": 1797562313,
+  "sent": 1797557652,
+  "ts": "20261218013412"
  },
  "https://raw.githubusercontent.com/PSPmodx/psp-theme-archive/HEAD/official-theme/OnorenoShinzuruMichiwoYuke.ptf": {
-  "ts": null
+  "saved": 1797562313,
+  "sent": 1797559848,
+  "ts": "20261218021048"
  },
  "https://raw.githubusercontent.com/PSPmodx/psp-theme-archive/HEAD/official-theme/OreniHataraketteIwaretemo.PTF": {
-  "ts": null
+  "saved": 1797562313,
+  "sent": 1797562011,
+  "ts": "20261218024651"
  },
  "https://raw.githubusercontent.com/PSPmodx/psp-theme-archive/HEAD/official-theme/ParadoxofGodsandDestinyRevolution.PTF": {
   "ts": null
@@ -512374,28 +512404,41 @@
   "ts": null
  },
  "https://storage.levelleap.com/nina/clients/msnp/msgplus/scripts/Ctrl-W-Closer-1.10.0018.plsc": {
+  "err": "URLError timed out",
   "ts": null
  },
  "https://storage.levelleap.com/nina/clients/msnp/msgplus/scripts/Cup-Holder-Script-1.1.plsc": {
-  "ts": null
+  "saved": 1797557020,
+  "sent": 1797553390,
+  "ts": "20261218002320"
  },
  "https://storage.levelleap.com/nina/clients/msnp/msgplus/scripts/Currency-Calculator-3.1.plsc": {
   "ts": "20220905044102"
  },
  "https://storage.levelleap.com/nina/clients/msnp/msgplus/scripts/DPFromUrl-1.0.5.plsc": {
-  "ts": null
+  "saved": 1797557020,
+  "sent": 1797555408,
+  "ts": "20261218005657"
  },
  "https://storage.levelleap.com/nina/clients/msnp/msgplus/scripts/Date%2BTime-1.0.plsc": {
-  "ts": null
+  "saved": 1797562313,
+  "sent": 1797557804,
+  "ts": "20261218013659"
  },
  "https://storage.levelleap.com/nina/clients/msnp/msgplus/scripts/Date-Calculator-2.99.plsc": {
   "ts": "20220828005510"
  },
  "https://storage.levelleap.com/nina/clients/msnp/msgplus/scripts/DateTime-Live%21-1.0.plsc": {
+  "err": "failed error:no-captures",
+  "fails": 1,
+  "job": "spn2-0595898d7acfd32cecbe673d646ecf2bf2e7aa2b",
+  "sent": 1797560007,
   "ts": null
  },
  "https://storage.levelleap.com/nina/clients/msnp/msgplus/scripts/DeFlog-1.1.plsc": {
-  "ts": null
+  "saved": 1797562313,
+  "sent": 1797562165,
+  "ts": "20261218024935"
  },
  "https://storage.levelleap.com/nina/clients/msnp/msgplus/scripts/Define-Me-0.8.plsc": {
   "ts": null
@@ -516261,7 +516304,9 @@
   "ts": "20250815121619"
  },
  "https://themes10.win/files/Avengers.themepack": {
-  "ts": null
+  "saved": 1797557020,
+  "sent": 1797554046,
+  "ts": "20261217230731"
  },
  "https://themes10.win/files/Avengers_118.themepack": {
   "saved": 1797453864,
@@ -516597,7 +516642,9 @@
   "ts": "20261216212917"
  },
  "https://themes10.win/files/Chameleon.themepack": {
-  "ts": null
+  "saved": 1797562313,
+  "sent": 1797560881,
+  "ts": "20261218022801"
  },
  "https://themes10.win/files/Chameleon_98.themepack": {
   "ts": "20220810193628"
@@ -517279,7 +517326,9 @@
   "ts": "20200809001551"
  },
  "https://themes10.win/files/Flowers.themepack": {
-  "ts": null
+  "saved": 1797562313,
+  "sent": 1797558697,
+  "ts": "20261218015138"
  },
  "https://themes10.win/files/Flowers_97.themepack": {
   "ts": null
@@ -517952,7 +518001,9 @@
   "ts": null
  },
  "https://themes10.win/files/KHR.themepack": {
-  "ts": null
+  "saved": 1797557020,
+  "sent": 1797556303,
+  "ts": "20261218011144"
  },
  "https://themes10.win/files/KHR_112.themepack": {
   "saved": 1797435830,
@@ -519865,7 +519916,9 @@
   "ts": "20250429052422"
  },
  "https://themes10.win/files/Wolverine.themepack": {
-  "ts": null
+  "saved": 1797557020,
+  "sent": 1797550739,
+  "ts": "20261217223018"
  },
  "https://themes10.win/files/Wolverine_128.themepack": {
   "saved": 1797454604,
@@ -533819,7 +533872,10 @@
   "ts": null
  },
  "https://www.adiumxtras.com/download/2607": {
-  "ts": null
+  "saved": 1797562313,
+  "sent": 1797559392,
+  "ts": "20261218020320",
+  "u": "https://www.adiumxtras.com/download.php/2607"
  },
  "https://www.adiumxtras.com/download/2608": {
   "ts": null
@@ -535882,7 +535938,10 @@
   "ts": null
  },
  "https://www.adiumxtras.com/download/378": {
-  "ts": null
+  "saved": 1797562313,
+  "sent": 1797557201,
+  "ts": "20261218012641",
+  "u": "https://www.adiumxtras.com/download.php/378"
  },
  "https://www.adiumxtras.com/download/3781": {
   "ts": null
@@ -537661,7 +537720,10 @@
   "ts": "20261127065451"
  },
  "https://www.adiumxtras.com/download/4767": {
-  "ts": null
+  "saved": 1797557020,
+  "sent": 1797549640,
+  "ts": "20261217224339",
+  "u": "https://www.adiumxtras.com/download.php/4767"
  },
  "https://www.adiumxtras.com/download/4768": {
   "ts": null
@@ -538643,7 +538705,10 @@
   "ts": null
  },
  "https://www.adiumxtras.com/download/5364": {
-  "ts": null
+  "saved": 1797557020,
+  "sent": 1797552159,
+  "ts": "20261217231750",
+  "u": "https://www.adiumxtras.com/download.php/5364"
  },
  "https://www.adiumxtras.com/download/5367": {
   "fails": 0,
@@ -539183,7 +539248,10 @@
   "ts": null
  },
  "https://www.adiumxtras.com/download/5685": {
-  "ts": null
+  "saved": 1797557020,
+  "sent": 1797554799,
+  "ts": "20261218004640",
+  "u": "https://www.adiumxtras.com/download.php/5685"
  },
  "https://www.adiumxtras.com/download/5686": {
   "err": "http 429",
@@ -543144,7 +543212,10 @@
   "ts": null
  },
  "https://www.adiumxtras.com/download/784": {
-  "ts": null
+  "saved": 1797562313,
+  "sent": 1797561550,
+  "ts": "20261218023910",
+  "u": "https://www.adiumxtras.com/download.php/784"
  },
  "https://www.adiumxtras.com/download/7845": {
   "ts": null
@@ -576220,7 +576291,9 @@
   "ts": null
  },
  "https://www.deviantart.com/007tinar/art/LIFE-63969628": {
-  "ts": null
+  "saved": 1797562313,
+  "sent": 1797557500,
+  "ts": "20261218013143"
  },
  "https://www.deviantart.com/007tinar/art/Mac-2-77294901": {
   "ts": null
@@ -584838,6 +584911,7 @@
   "ts": null
  },
  "https://www.deviantart.com/floone/art/Firefox-Windows-8-8-1-theme-for-Windows-7-470193734": {
+  "err": "URLError timed out",
   "job": "spn2-fe17d2954913f6b00cd6901816a75a8ec6f6f389",
   "sent": 1797448707,
   "ts": null
@@ -585301,6 +585375,10 @@
   "ts": null
  },
  "https://www.deviantart.com/gerguter/art/Fireworks-Colorflow-Icons-135604525": {
+  "err": "failed error:not-found",
+  "fails": 3,
+  "job": "spn2-0a107f7b20f1ad59b1a744b77430fb597578c8aa",
+  "sent": 1797555101,
   "ts": null
  },
  "https://www.deviantart.com/gerguter/art/Google-Colorflow-Icon-134160710": {
@@ -585757,6 +585835,10 @@
   "ts": null
  },
  "https://www.deviantart.com/grvrulz/art/Equinox-QtCurve-185315861": {
+  "err": "failed error:not-found",
+  "fails": 3,
+  "job": "spn2-9e9b01a38d21df60726db15ee512446bc4c0a95b",
+  "sent": 1797559697,
   "ts": null
  },
  "https://www.deviantart.com/grvrulz/art/Hope-gtk3-206207315": {
@@ -587939,7 +588021,9 @@
   "ts": "20190722083541"
  },
  "https://www.deviantart.com/iron2000/art/cPro---cMP11-77161746": {
-  "ts": null
+  "saved": 1797557020,
+  "sent": 1797552921,
+  "ts": "20261217224819"
  },
  "https://www.deviantart.com/iron2000/art/cPro---minimal-176605461": {
   "ts": null
@@ -602122,7 +602206,9 @@
   "ts": "20250810093553"
  },
  "https://www.deviantart.com/stopdreaming/art/Albook-extended-VS-V2.0-104364649": {
-  "ts": null
+  "saved": 1797562313,
+  "sent": 1797561857,
+  "ts": "20261218024420"
  },
  "https://www.deviantart.com/stopdreaming/art/Albook-extended-blue-710-icons-100386518": {
   "ts": "20190920054146"
@@ -613713,6 +613799,7 @@
   "ts": null
  },
  "https://www.messentools.com/en/msn-emoticon-details-and-download/id/1199/": {
+  "err": "URLError timed out",
   "ts": null
  },
  "https://www.messentools.com/en/msn-emoticon-details-and-download/id/12/": {
@@ -613724,15 +613811,20 @@
   "u": "http://www.messentools.com:80/en/msn-emoticon-details-and-download/id/120/"
  },
  "https://www.messentools.com/en/msn-emoticon-details-and-download/id/1200/": {
-  "ts": null
+  "saved": 1797557020,
+  "sent": 1797553858,
+  "ts": "20261218003101"
  },
  "https://www.messentools.com/en/msn-emoticon-details-and-download/id/1201/": {
+  "err": "URLError timed out",
   "ts": null
  },
  "https://www.messentools.com/en/msn-emoticon-details-and-download/id/1202/": {
+  "err": "URLError timed out",
   "ts": null
  },
  "https://www.messentools.com/en/msn-emoticon-details-and-download/id/1203/": {
+  "err": "URLError timed out",
   "ts": null
  },
  "https://www.messentools.com/en/msn-emoticon-details-and-download/id/1204/": {
@@ -632696,10 +632788,13 @@
   "ts": null
  },
  "https://www.messentools.com/images/avatars/varios/avatars-various-www.MessenTools.com-3952-863FALH-msnicons.com.jpg": {
+  "err": "refused error:too-many-daily-captures",
   "ts": null
  },
  "https://www.messentools.com/images/avatars/varios/avatars-various-www.MessenTools.com-3953-1360Zapper-msnicons.com.jpg": {
-  "ts": null
+  "saved": 1797557020,
+  "sent": 1797553623,
+  "ts": "20261217225524"
  },
  "https://www.messentools.com/images/avatars/varios/avatars-various-www.MessenTools.com-3995-863FALH-msnicons.com.jpg": {
   "ts": "20160822012045",
@@ -632710,7 +632805,9 @@
   "u": "http://www.messentools.com/images/avatars/varios/avatars-various-www.MessenTools.com-4017-991sarah-msnicons.com.jpg"
  },
  "https://www.messentools.com/images/avatars/varios/avatars-various-www.MessenTools.com-4019-991sarah-msnicons.com.jpg": {
-  "ts": null
+  "saved": 1797557020,
+  "sent": 1797555560,
+  "ts": "20261218005926"
  },
  "https://www.messentools.com/images/avatars/varios/avatars-various-www.MessenTools.com-4026-991sarah-msnicons.com.jpg": {
   "ts": "20160808081829",
@@ -632729,10 +632826,14 @@
   "u": "http://www.messentools.com/images/avatars/varios/avatars-various-www.MessenTools.com-4074-1400vdias-msnicons.com.jpg"
  },
  "https://www.messentools.com/images/avatars/varios/avatars-various-www.MessenTools.com-4084-863FALH-msnicons.com.jpg": {
-  "ts": null
+  "saved": 1797562313,
+  "sent": 1797557957,
+  "ts": "20261218013917"
  },
  "https://www.messentools.com/images/avatars/varios/avatars-various-www.MessenTools.com-41-2XxxPimxxX.jpg": {
-  "ts": null
+  "saved": 1797562313,
+  "sent": 1797560147,
+  "ts": "20261218021548"
  },
  "https://www.messentools.com/images/avatars/varios/avatars-various-www.MessenTools.com-41.gif": {
   "ts": null
@@ -876183,7 +876284,9 @@
   "u": "http://www.wincustomize.com:80/explore/logonstudio/8340/download"
  },
  "https://www.wincustomize.com/explore/logonstudio/8344/": {
-  "ts": null
+  "saved": 1797562313,
+  "sent": 1797558870,
+  "ts": "20261218015431"
  },
  "https://www.wincustomize.com/explore/logonstudio/8344/download": {
   "ts": null
@@ -876195,7 +876298,9 @@
   "ts": null
  },
  "https://www.wincustomize.com/explore/logonstudio/8356/": {
-  "ts": null
+  "saved": 1797557020,
+  "sent": 1797556483,
+  "ts": "20261218011444"
  },
  "https://www.wincustomize.com/explore/logonstudio/8356/download": {
   "ts": null
@@ -950725,7 +950830,9 @@
   "ts": null
  },
  "https://www.wincustomize.com/explore/objectdock/16589/": {
-  "ts": null
+  "saved": 1797562313,
+  "sent": 1797561048,
+  "ts": "20261218023049"
  },
  "https://www.wincustomize.com/explore/objectdock/16589/download": {
   "ts": null
@@ -950754,6 +950861,7 @@
   "u": "http://www.wincustomize.com:80/explore/objectdock/16592/download"
  },
  "https://www.wincustomize.com/explore/objectdock/16594/": {
+  "err": "URLError timed out",
   "ts": null
  },
  "https://www.wincustomize.com/explore/objectdock/16594/download": {
@@ -1021579,7 +1021687,9 @@
   "ts": "20250125153925"
  },
  "https://www.wincustomize.com/explore/screensavers/1244/": {
-  "ts": null
+  "saved": 1797557020,
+  "sent": 1797554234,
+  "ts": "20261217231007"
  },
  "https://www.wincustomize.com/explore/screensavers/1244/download": {
   "ts": null
