@@ -1,7 +1,8 @@
 name: spntest
 
-# Probes Save Page Now. Changes nothing in the repo. With `urls` set: submits each url twice, as a plain fetch
-# (force_get, how downloads are sent) and through its browser (how pages are), and reports what became of each job.
+# Probes Save Page Now. Changes nothing in the repo. With `urls` set: space-separated mode=url probes, where mode is
+# force_get (a plain fetch: how downloads are sent), browser (how pages are) or anon (the anonymous endpoint), and
+# reports what became of each job. A url submitted again soon gets its earlier job back, so give each mode its own url.
 # Without: measures submit latency on missing adiumxtras urls, and how many missing urls CDX already has.
 on:
   workflow_dispatch:
@@ -9,7 +10,7 @@ on:
       n:
         default: "20"
       urls:
-        description: "Space-separated urls to submit both ways (force_get and browser)"
+        description: "Space-separated mode=url probes (mode: force_get, browser, anon)"
         default: ""
 
 permissions:
@@ -29,13 +30,18 @@ jobs:
           auth = os.environ["KEYS"]
           if os.environ["URLS"].strip():
               jobs = {}
-              for u in os.environ["URLS"].split():
-                  for file in (False, True):
-                      job, err = archive.spn2(u, auth, file=file, timeout=120)
-                      print(f"{'force_get' if file else 'browser '}  {job or err}  {u}", flush=True)
-                      if job:
-                          jobs[job] = (u, "force_get" if file else "browser")
+              for probe in os.environ["URLS"].split():
+                  mode, _, u = probe.partition("=")
+                  if mode == "anon":
+                      ts, err = archive.spn(u)
+                      print(f"{'anon':9s} {ts or err}  {u}", flush=True)
                       time.sleep(60)
+                      continue
+                  job, err = archive.spn2(u, auth, file=mode == "force_get", timeout=120)
+                  print(f"{mode:9s} {job or err}  {u}", flush=True)
+                  if job:
+                      jobs[job] = (u, mode)
+                  time.sleep(60)
               for _ in range(40):
                   time.sleep(20)
                   try:
