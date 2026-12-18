@@ -6,7 +6,10 @@
       "MTS Themes",
       "Contact List Styles",
       "Kopete Styles",
-      "Konversation Nicklist Themes"
+      "Konversation Nicklist Themes",
+      "Visual Styles",
+      "Logon Screens",
+      "Boot Screens"
     ],
     "Emoticons": [
       "Emoticons",
@@ -21,7 +24,8 @@
       "Menu Bar Icons",
       "Service Icons",
       "Status Icon Themes",
-      "Animated Connection Icons"
+      "Animated Connection Icons",
+      "ExplorerBar"
     ],
     "Display Pictures": [
       "Display Pictures",
@@ -62,7 +66,15 @@
     ]
   },
   "default_type": {
-    "Windows Desktop Themes": "Skins & Themes"
+    "Windows Desktop Themes": "Skins & Themes",
+    "Windows Visual Styles": "Skins & Themes",
+    "WindowBlinds": "Skins & Themes",
+    "Windows Logon Screens": "Skins & Themes",
+    "Windows Boot Screens": "Skins & Themes",
+    "Start menu buttons": "Skins & Themes",
+    "Windows 7 Start Orbs": "Skins & Themes",
+    "Curtains": "Skins & Themes",
+    "Suites": "Skins & Themes"
   },
   "aliases": {
     "varios": "Misc",
@@ -129,7 +141,11 @@
     "deviantart_cc": "deviantART (2005-2019 categories)",
     "deviantart_api": "deviantART",
     "desktopthemesco": "desktopthemes.co",
-    "temas7": "7temas.com", "bsplayer": "bsplayer.com", "rockbox": "themes.rockbox.org", "ps3themes": "ps3-themes.com", "themebeta": "themebeta.com (Common Crawl)",
+    "temas7": "7temas.com",
+    "bsplayer": "bsplayer.com",
+    "rockbox": "themes.rockbox.org",
+    "ps3themes": "ps3-themes.com",
+    "themebeta": "themebeta.com (Common Crawl)",
     "classicshell": "classicshell.net forum"
   }
 }

@@ -6,7 +6,7 @@ RESOLVED = resolved()
 DEAD = {"wlm"}  # sources scraped from Wayback captures: link Wayback's nearest snapshot until one is recorded
 
 A = json.load(open("aliases.json", encoding="utf-8"))
-TYPE_OF = {t.lower(): ty for ty, tags in A["types"].items() for t in tags}
+TYPE_OF = {t.lower(): ty for ty, tags in A["types"].items() for t in tags + [ty]}  # a source tag that is already a type name ("Skins & Themes") is that type
 ALIAS = {k.lower(): v for k, v in A["aliases"].items()}
 DROP = {t.lower() for t in A["drop"]}
 APP_TAGS = A.get("app_tags", {})
@@ -76,6 +76,11 @@ _V = [("Windows 9x", r"\b(9x|win(dows)?\s?(95|98|me)|windows\s?9x)\b"), ("Window
       ("Windows 7", r"\b(win(dows)?\s?7|windows7|seven|startorbs)\b|vista\s?7\b"), ("Windows 8", r"\b(win(dows)?\s?8(\.1)?|windows8\w*)\b"),
       ("Windows 10", r"\b(win(dows)?\s?10|windows10\w*|w10)\b"), ("Windows 11", r"\b(win(dows)?\s?11|windows11\w*|w11)\b")]
 _V = [(name, re.compile(rx, re.I)) for name, rx in _V]
+VERSIONS = [name for name, _ in _V]
+# programs that only run on later Windows, so an older version named on an item is the look it copies, not where it runs
+FIRST_WINDOWS = {"Windows Visual Styles": "Windows XP", "Windows Logon Screens": "Windows XP", "Windows Boot Screens": "Windows XP",
+                 "CursorXP": "Windows XP", "Start menu buttons": "Windows XP", "Gadgets": "Windows Vista", "Windows 7 Start Orbs": "Windows 7",
+                 "Curtains": "Windows 7"}
 BARE_VERSION = re.compile(r"^(xp|vista|7|8|8\.1|10|11|win\d+|windows\s?(xp|vista|\d+)\w*)$", re.I)
 
 
@@ -86,7 +91,8 @@ def windows_versions(e, src):
     if src == "themeworld":
         return ["Windows 9x"]  # classic Plus!-style .theme packs: 9x generation whatever the upload year
     cat = (e.get("extra") or {}).get("Category", "").replace("/", " ").replace("_", " ")
-    tags = " ".join("windows " + t if re.fullmatch(r"\d+(\.1)?", t.strip()) else t for t in e.get("tags") or [])
+    # a bare "7" or "98" tag is a version; a bare "2000" is usually a year (the Sydney 2000 Olympics)
+    tags = " ".join("windows " + t if re.fullmatch(r"(7|8|8\.1|10|11|95|98)", t.strip()) else t for t in e.get("tags") or [])
     topic = (e.get("extra") or {}).get("Topic", "")  # forum sources: the thread a file was posted in names its version
     text = " ".join([cat, tags, e["title"], topic])
     if e["app"] == "Windows 7 Start Orbs":
@@ -96,6 +102,11 @@ def windows_versions(e, src):
         found = ["Windows XP"] + found  # deviantART's plain Windows > Visual Styles category predates its Vista/7 ones
     if found in ([], ["Windows Vista"]) and "LogonStudio" in (e.get("tags") or []) and "LogonStudio XP" not in e["tags"]:
         found = ["Windows Vista", "Windows 7"]  # LogonStudio's non-XP edition (Vista/7)
+    floor = FIRST_WINDOWS.get(e["app"])
+    if floor:  # e.g. a "Windows 98" visual style is a Windows 10 style that looks like 98: visual styles began with XP
+        found = [v for v in found if VERSIONS.index(v) >= VERSIONS.index(floor)]
+    if any(VERSIONS.index(v) >= VERSIONS.index("Windows Vista") for v in found):
+        found = [v for v in found if v not in ("Windows 9x", "Windows 2000")]  # "Windows 95 Christmas Themepack (Windows 7)": 95 is the look
     return found
 
 
@@ -261,6 +272,18 @@ if __name__ == "__main__":
     assert "Windows Vista" not in windows_versions({"app": "Windows Visual Styles", "title": "Olive", "tags": ["vistastylebuiilder", "windowsxp"]}, "x")
     assert windows_versions({"app": "Windows Desktop Themes", "title": "Aurora", "tags": ["Windows Vista", "Themes"]}, "themexp") == ["Windows Vista"]
     assert classify("x", []) == (["Other"], [])
+    assert classify("Windows Visual Styles", ["Skins & Themes", "DeviantART"]) == (["Skins & Themes"], ["DeviantART"])
+    assert classify("Windows Visual Styles", ["Windows XP", "Visual Styles"])[0] == ["Skins & Themes"]
+    assert classify("Windows Icons", ["ExplorerBar"])[0] == ["Icons"]
+    assert classify("WindowBlinds", ["Windows XP"])[0] == ["Skins & Themes"]
+    for t, tags in (("Turbo Windows Theme for Windows 7", ["10", "7", "win7", "windows98"]), ("Windows 2000 Beta Windows 7 Theme", ["windows2000", "windows98", "windows7"]),
+                    ("Easter 2002 Windows 10 Theme", ["95", "98", "windowsme", "windows10", "windowsxp"]), ("Sydney 2000 Windows 10 Theme", ["10", "2000", "windows10"])):
+        v = windows_versions({"app": "Windows Visual Styles", "title": t, "tags": tags}, "x")
+        assert "Windows 9x" not in v and "Windows 2000" not in v and v[-1] in ("Windows 7", "Windows 10"), (t, v)
+    assert windows_versions({"app": "Windows Desktop Themes", "title": "Windows 95 Christmas Themepacks (Windows 7)", "tags": ["win95", "win7"]}, "x") == ["Windows 7"]
+    assert windows_versions({"app": "Windows Boot Screens", "title": "Windows 98", "tags": ["BootSkins XP"]}, "x") == ["Windows XP"]
+    assert windows_versions({"app": "IconPackager", "title": "Win3D Dusk 9x", "tags": ["IconPackager"]}, "x") == ["Windows 9x"]
+    assert windows_versions({"app": "Sound schemes", "title": "Windows 98", "tags": []}, "x") == ["Windows 9x"]
     assert junk("paFileDB") and junk(" Home ") and not junk("Home Sweet Home") and not junk(":)")
     assert archived("20090101000000", None, None) and archived(None, "20100101000000|http://x/y.zip", "http://x/y.zip")
     assert archived("2", None, None) and archived(None, None, "https://archive.org/download/item/f.wal")
