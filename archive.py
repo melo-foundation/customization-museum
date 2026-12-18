@@ -637,6 +637,14 @@ MEDIAFIRE = re.compile(r"^https?://(www\.)?mediafire\.com/", re.I)
 BUTTON = re.compile(rb"""<a\b[^>]*\bid=["']downloadButton["'][^>]*>""", re.I)  # attribute order varies
 HREF = re.compile(rb"""\bhref=(["'])(.*?)\1""", re.I)
 MF_TRIES = 3
+# the legacy ?KEY link, which redirects to /file/KEY/name: on GitHub's runners every one of these came back 403
+# (18 Dec 2026) while /file/KEY/name/file and /download/KEY/name of the same files were served. The name in the
+# path is cosmetic, so the page is asked for in the modern form.
+MF_LEGACY = re.compile(r"^https?://(?:www\.)?mediafire\.com/\?([\w-]+)", re.I)
+
+
+def mf_page(url):
+    return f"https://www.mediafire.com/file/{MF_LEGACY.match(url).group(1)}/x/file" if MF_LEGACY.match(url) else url
 
 
 def mf_link(html):
@@ -651,10 +659,14 @@ def mf_resolve(page):
     (None, why) when there is none: 'gone' or 'blocked' are MediaFire's verdict on the file (final); anything
     else (a bot check, a timeout, no button found) is a reason to try again next run."""
     try:
-        with call(page, timeout=60) as r:
+        with call(mf_page(page), timeout=60) as r:
             html = r.read()
     except urllib.error.HTTPError as e:
-        return None, "gone" if e.code == 404 else f"http {e.code}"
+        if e.code == 404:
+            return None, "gone"
+        if BOT_CHECK.search(e.read(4096) if e.fp else b""):  # the site's "checking your browser" page, with its own status
+            return None, "bot check"
+        return None, f"http {e.code}"
     except Exception as e:
         return None, f"{type(e).__name__} {e}"[:80]
     link = mf_link(html)

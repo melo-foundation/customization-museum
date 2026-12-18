@@ -335,12 +335,24 @@ class ArchiveTest(unittest.TestCase):
         PAGES["/file/bad/b.zip/file"] = (200, "text/html", b'<div class="MalwareAdvisory">File Access Blocked</div>')
         PAGES["/file/cf/c.zip/file"] = (200, "text/html", self.CHALLENGE)
         PAGES["/file/odd/d.zip/file"] = (200, "text/html", "<html><title>d</title></html>")
+        PAGES["/file/cf403/e.zip/file"] = (403, "text/html", self.CHALLENGE)
+        PAGES["/file/forbid/f.zip/file"] = (403, "text/html", "<html>no</html>")
         self.assertEqual(archive.mf_resolve(f"{WB}/?abc"), ("https://download1078.mediafire.com/TOK/qkey1/a%20b.zip", None))  # follows to the page
         self.assertEqual(archive.mf_resolve(f"{WB}/?del"), (None, "gone"))
         self.assertEqual(archive.mf_resolve(f"{WB}/file/bad/b.zip/file"), (None, "blocked"))
         self.assertEqual(archive.mf_resolve(f"{WB}/file/cf/c.zip/file"), (None, "bot check"))
         self.assertEqual(archive.mf_resolve(f"{WB}/file/odd/d.zip/file"), (None, "no download button"))
         self.assertEqual(archive.mf_resolve(f"{WB}/nothing"), (None, "gone"))  # 404
+        self.assertEqual(archive.mf_resolve(f"{WB}/file/cf403/e.zip/file"), (None, "bot check"))  # a 403 that is the challenge
+        self.assertEqual(archive.mf_resolve(f"{WB}/file/forbid/f.zip/file"), (None, "http 403"))
+
+    def test_mf_page(self):
+        # the legacy ?KEY link, which MediaFire's firewall refuses to datacenter addresses, asked for in the modern form
+        for u in ("http://www.mediafire.com/?vr5ph8hxlyao5oc", "https://www.mediafire.com/?bwhz2iumxb41f8u", "http://www.mediafire.com/?xgjzdgexhe3g3hm#x"):
+            self.assertEqual(archive.mf_page(u), f"https://www.mediafire.com/file/{u.split('?')[1].split('#')[0]}/x/file", u)
+        for u in ("http://www.mediafire.com/download/lt1t3bwb97ts8r1/16547-548.zip", "https://www.mediafire.com/file/xtdpv4wfauhk3mp/corona.wmz/file",
+                  "http://www.mediafire.com/file/bwhz2iumxb41f8u/ResidentEvil.zip", "http://a.com/?x", "http://www.mediafire.com/", "http://www.mediafire.com/error.php?errno=320"):
+            self.assertEqual(archive.mf_page(u), u, u)
 
     def test_mf_due(self):
         page, link = "http://www.mediafire.com/?abc", "https://download1078.mediafire.com/TOK/abc/f.zip"
