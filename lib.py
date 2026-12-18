@@ -64,7 +64,12 @@ def direct_file(url):
 
 def resolved():
     """{entry id: url of the file itself} for entries whose download link is a page in front of the file (or who have
-    none), found in saved copies of their pages: see devtools/resolve_dt.py. Kept apart from data/ so a fresh scrape
-    doesn't drop it."""
+    none): found in saved copies of their pages (see devtools/resolve_dt.py), or read off MediaFire's page as it is
+    fetched for a save (archive.py mediafire). Kept apart from data/ so a fresh scrape doesn't drop it."""
     p = os.path.join(ROOT, "resolved.json")
     return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+
+
+def save_resolved(obj):
+    with open(os.path.join(ROOT, "resolved.json"), "w", encoding="utf-8") as f:
+        json.dump(obj, f, indent=1, ensure_ascii=False, sort_keys=True)

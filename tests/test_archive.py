@@ -10,6 +10,8 @@ CAPTURES = {}
 # fake CDX index: url -> rows of (ts, original, status, mimetype)
 CDX = {}
 CDX_FAIL = set()
+# a site's own pages, by path: (status, content type, body or redirect target url)
+PAGES = {}
 
 
 class Fake(http.server.BaseHTTPRequestHandler):
@@ -44,10 +46,15 @@ class Fake(http.server.BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
-        # /web/<ts>id_/<url>
-        rest = path[len("/web/"):]
-        ts, url = rest.split("id_/", 1)
-        hit = CAPTURES.get((ts, url))
+        # /web/<ts>id_/<url>, or a site's own page
+        if path in PAGES:
+            hit = PAGES[path]
+        elif path.startswith("/web/"):
+            rest = path[len("/web/"):]
+            ts, url = rest.split("id_/", 1)
+            hit = CAPTURES.get((ts, url))
+        else:
+            hit = None
         if not hit:
             self.send_response(404)
             self.end_headers()
@@ -84,6 +91,7 @@ class ArchiveTest(unittest.TestCase):
         CAPTURES.clear()
         CDX.clear()
         CDX_FAIL.clear()
+        PAGES.clear()
 
     def wb(self, ts, url):
         return f"{archive.WB}/web/{ts}id_/{url}"
@@ -305,6 +313,126 @@ class ArchiveTest(unittest.TestCase):
         self.assertFalse(archive.vet_due("d", kinds, st))
         self.assertFalse(archive.vet_due("x", {"x": ("download", None)}, {"x": {"ts": "2"}}))
 
+    # MediaFire: the file's link sits in the page's Download button and expires, so it is fetched and saved at once
+    MF_PAGE = (b'<html><head><title>a</title></head><body><div class="download_link"><a class="input popsok" '
+               b'aria-label="Download file" href="https://download1078.mediafire.com/TOK/qkey1/a%20b.zip" id="downloadButton" '
+               b'rel="nofollow">Download</a></div></body></html>')
+
+    def test_mf_link(self):
+        # attribute order differs between MediaFire's page versions; a Wayback copy rewrites the host but keeps the path
+        self.assertEqual(archive.mf_link(self.MF_PAGE), "https://download1078.mediafire.com/TOK/qkey1/a%20b.zip")
+        self.assertEqual(archive.mf_link(b"<a id=\"downloadButton\" class='x' href='http://download940.mediafire.com/dk/qk/f.zip&amp;x=1'></a>"),
+                         "http://download940.mediafire.com/dk/qk/f.zip&x=1")
+        self.assertIsNone(archive.mf_link(b"<a href=\"http://x/\" id=\"downloadButton2\"><a class=\"dl\" href=\"http://y/\">"))
+        self.assertIsNone(archive.mf_link(self.CHALLENGE.encode()))
+
+    def test_mf_resolve(self):
+        WB = archive.WB
+        PAGES["/?abc"] = (301, "", f"{WB}/file/abc/a.zip/file")
+        PAGES["/file/abc/a.zip/file"] = (200, "text/html", self.MF_PAGE)
+        PAGES["/error.php"] = (404, "text/html", "<html>Invalid or Deleted File</html>")
+        PAGES["/?del"] = (302, "", f"{WB}/error.php")
+        PAGES["/file/bad/b.zip/file"] = (200, "text/html", b'<div class="MalwareAdvisory">File Access Blocked</div>')
+        PAGES["/file/cf/c.zip/file"] = (200, "text/html", self.CHALLENGE)
+        PAGES["/file/odd/d.zip/file"] = (200, "text/html", "<html><title>d</title></html>")
+        PAGES["/file/cf403/e.zip/file"] = (403, "text/html", self.CHALLENGE)
+        PAGES["/file/forbid/f.zip/file"] = (403, "text/html", "<html>no</html>")
+        self.assertEqual(archive.mf_resolve(f"{WB}/?abc"), ("https://download1078.mediafire.com/TOK/qkey1/a%20b.zip", None))  # follows to the page
+        self.assertEqual(archive.mf_resolve(f"{WB}/?del"), (None, "gone"))
+        self.assertEqual(archive.mf_resolve(f"{WB}/file/bad/b.zip/file"), (None, "blocked"))
+        self.assertEqual(archive.mf_resolve(f"{WB}/file/cf/c.zip/file"), (None, "bot check"))
+        self.assertEqual(archive.mf_resolve(f"{WB}/file/odd/d.zip/file"), (None, "no download button"))
+        self.assertEqual(archive.mf_resolve(f"{WB}/nothing"), (None, "gone"))  # 404
+        self.assertEqual(archive.mf_resolve(f"{WB}/file/cf403/e.zip/file"), (None, "bot check"))  # a 403 that is the challenge
+        self.assertEqual(archive.mf_resolve(f"{WB}/file/forbid/f.zip/file"), (None, "http 403"))
+
+    def test_mf_page(self):
+        # the legacy ?KEY link, which MediaFire's firewall refuses to datacenter addresses, asked for in the modern form
+        for u in ("http://www.mediafire.com/?vr5ph8hxlyao5oc", "https://www.mediafire.com/?bwhz2iumxb41f8u", "http://www.mediafire.com/?xgjzdgexhe3g3hm#x"):
+            self.assertEqual(archive.mf_page(u), f"https://www.mediafire.com/file/{u.split('?')[1].split('#')[0]}/x/file", u)
+        for u in ("http://www.mediafire.com/download/lt1t3bwb97ts8r1/16547-548.zip", "https://www.mediafire.com/file/xtdpv4wfauhk3mp/corona.wmz/file",
+                  "http://www.mediafire.com/file/bwhz2iumxb41f8u/ResidentEvil.zip", "http://a.com/?x", "http://www.mediafire.com/", "http://www.mediafire.com/error.php?errno=320"):
+            self.assertEqual(archive.mf_page(u), u, u)
+
+    def test_mf_due(self):
+        page, link = "http://www.mediafire.com/?abc", "https://download1078.mediafire.com/TOK/abc/f.zip"
+        now, old = time.time(), time.time() - 2 * 86400
+        st = {page: {"ts": "2013"}}
+        self.assertTrue(archive.mf_due(page, {}, st, now, "e"))  # nothing resolved yet
+        self.assertFalse(archive.mf_due(page, {"e": link}, {page: {"ts": "2013"}, link: {"ts": "9"}}, now, "e"))  # not vetted yet: check() will
+        self.assertFalse(archive.mf_due(page, {"e": link}, {page: {}, link: {"ts": "9", "vetted": "file"}}, now, "e"))
+        self.assertFalse(archive.mf_due(page, {"e": link}, {page: {}, link: {"ts": None, "sent": now}}, now, "e"))  # just submitted
+        self.assertTrue(archive.mf_due(page, {"e": link}, {page: {}, link: {"ts": None, "sent": old}}, now, "e"))  # came to nothing
+        self.assertTrue(archive.mf_due(page, {"e": link}, {page: {}, link: {"ts": "9", "vetted": "html", "sent": old}}, now, "e"))  # an "expired" page
+        self.assertFalse(archive.mf_due(page, {"e": link}, {page: {"gone": "404"}}, now, "e"))
+        self.assertFalse(archive.mf_due(page, {"e": link}, {page: {"tries": archive.MF_TRIES}}, now, "e"))
+
+    def test_expiring_links_are_left_to_mediafire(self):
+        self.assertTrue(archive.EXPIRING.match("download1078.mediafire.com"))
+        self.assertFalse(archive.EXPIRING.match("www.mediafire.com") or archive.EXPIRING.match("mediafire.com"))
+
+    def test_mediafire_run(self):
+        from unittest import mock
+        WB = archive.WB
+        link = lambda k: f"http://download{len(k)}.mediafire.com/TOK/{k}/{k}.zip"
+        page_for = lambda k: self.MF_PAGE.replace(b"https://download1078.mediafire.com/TOK/qkey1/a%20b.zip", link(k).encode())
+        PAGES["/?ok"] = (301, "", f"{WB}/file/ok/a.zip/file")
+        PAGES["/file/ok/a.zip/file"] = (200, "text/html", page_for("ok"))
+        PAGES["/?busy"] = (200, "text/html", page_for("busy"))
+        PAGES["/?slow"] = (200, "text/html", page_for("slow"))
+        PAGES["/?gone"] = (404, "text/html", "gone")
+        PAGES["/?bad"] = (200, "text/html", b'<div class="MalwareAdvisory"></div>')
+        entries = [{"id": f"mf-{k}", "download": f"{WB}/?{k}"} for k in ("ok", "busy", "slow", "gone", "bad", "done")]
+        data = os.path.join(os.path.dirname(__file__), "_mf_data.json")
+        with open(data, "w") as f:
+            json.dump(entries, f)
+        done_link = "https://download1.mediafire.com/TOK/done/done.zip"
+        st = {f"{WB}/?done": {"ts": "1"}, done_link: {"ts": "1", "vetted": "file"}}
+        found = {"mf-done": done_link}
+        box = {}
+        rows = [{"job_id": "j1", "status": "success", "timestamp": "20261218000000", "original_url": link("ok")},
+                {"job_id": "j2", "status": "success", "timestamp": "20261218000001", "original_url": link("slow")}]
+        orig = archive.glob, archive.load, archive.save, archive.resolved, archive.save_resolved, archive.keys, archive.spn2, archive.post, archive.GAP_START, archive.GAP_MIN, archive.MEDIAFIRE
+        archive.glob = type("g", (), {"glob": staticmethod(lambda pattern: [data])})
+        archive.MEDIAFIRE = re.compile(r"^http://127\.0\.0\.1:")  # the fake server stands in for MediaFire
+        archive.load = lambda name: json.loads(json.dumps(st))
+        archive.save = lambda name, obj: box.setdefault("state", obj)
+        archive.resolved = lambda: dict(found)
+        archive.save_resolved = lambda obj: box.setdefault("resolved", obj)
+        archive.keys = lambda: "k"
+        calls = []
+
+        def spn2(u, auth, file=False, timeout=20):
+            calls.append(u)
+            if "ok" in u:
+                return "j1", None
+            if "slow" in u:  # archive.org doesn't answer the first time
+                return ("j2", None) if calls.count(u) > 1 else (None, "URLError timed out")
+            return None, "refused error:too-many-requests"
+        archive.spn2 = spn2
+        archive.post = lambda *a, **k: rows
+        archive.GAP_START = archive.GAP_MIN = 0
+        try:
+            with mock.patch("time.sleep"):
+                archive.mediafire()
+        finally:
+            archive.glob, archive.load, archive.save, archive.resolved, archive.save_resolved, archive.keys, archive.spn2, archive.post, archive.GAP_START, archive.GAP_MIN, archive.MEDIAFIRE = orig
+            os.remove(data)
+        s, r = box["state"], box["resolved"]
+        self.assertEqual(r["mf-ok"], link("ok"))  # build.py and check() take the file's link from here
+        self.assertEqual(s[link("ok")]["ts"], "20261218000000")  # the save was polled and recorded
+        self.assertNotIn("job", s[link("ok")])
+        self.assertEqual(s[f"{WB}/?ok"]["tries"], 1)
+        self.assertEqual(calls.count(link("slow")), 2)  # a timed-out submit is tried once more with the same link
+        self.assertEqual(s[link("slow")]["ts"], "20261218000001")
+        self.assertEqual(s[f"{WB}/?slow"]["tries"], 1)
+        self.assertEqual(s[f"{WB}/?gone"]["gone"], "gone")
+        self.assertEqual(s[f"{WB}/?bad"]["gone"], "blocked")
+        self.assertNotIn("gone", s[f"{WB}/?done"])  # saved already: not fetched
+        self.assertNotIn("tries", s[f"{WB}/?busy"])  # throttled: not counted against the file
+        self.assertEqual(s[link("busy")]["err"], "refused error:too-many-requests")
+        self.assertNotIn("fails", s[link("busy")])
+
     # merge(): a run's findings must survive being merged into the state on main
     def merged(self, ours, theirs):
         box = {}
@@ -330,6 +458,16 @@ class ArchiveTest(unittest.TestCase):
         self.assertEqual(m["rep"], {"ts": "7", "was": "1", "vetted": "file"})
         self.assertEqual(m["vet"], {"ts": "1", "vetted": "html"})
         self.assertEqual(m["newer"], {"ts": "9"})  # main moved on since: keep main
+
+    def test_merge_carries_mediafire_verdicts(self):
+        page = {"ts": "1"}
+        m = self.merged({"p": dict(page), "q": dict(page), "r": dict(page), "t": {"ts": "1", "tries": 2}},
+                        {"p": {"ts": "1", "gone": "404"}, "q": {"ts": "1", "tries": 1}, "r": {"ts": "1", "tries": 1, "gone": "blocked"},
+                         "t": {"ts": "1", "tries": 1}})
+        self.assertEqual(m["p"], {"ts": "1", "gone": "404"})
+        self.assertEqual(m["q"], {"ts": "1", "tries": 1})
+        self.assertEqual(m["r"], {"ts": "1", "tries": 1, "gone": "blocked"})  # both at once
+        self.assertEqual(m["t"]["tries"], 2)  # main saw more attempts: keep main's count
 
     # poll_jobs(): record the url archive.org filed the capture under
     def test_poll_jobs_records_final_url(self):
