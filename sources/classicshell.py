@@ -164,22 +164,24 @@ def parse(f, t, title, pages, after=""):
 COPY_DATE = "2018-06-08"  # the copy's newest posts are from May 2018
 WB = "https://web.archive.org/web/"
 CDX = "https://web.archive.org/cdx/search/cdx?fl=timestamp,original&filter=statuscode:200&collapse=urlkey&matchType=prefix&url="
-PER_TOPIC = 15  # captures read at most per topic, newest first
+PER_TOPIC = 6  # captures read at most per topic, newest first
 _last = [0.0]
 
 
 def wb_get(url, cache=True):
-    """A Wayback page or CDX answer (raw captures can come gzipped), politely spaced; None when it can't be had."""
+    """A Wayback page or CDX answer (raw captures can come gzipped), politely spaced; None when it can't be had.
+    Wayback refuses connections for a while from a client that asks more than about 15 times a minute, so this keeps
+    to one request every 5 seconds and waits a minute after a refusal."""
     path = os.path.join(CACHE, hashlib.sha1(url.encode()).hexdigest())
     if cache and os.path.exists(path):
         return open(path, encoding="utf-8").read()
     for attempt in range(3):
-        wait = _last[0] + 1.0 - time.time()
+        wait = _last[0] + 5.0 - time.time()
         _last[0] = time.time() + max(wait, 0)
         if wait > 0:
             time.sleep(wait)
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=180) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=90) as r:
                 data = r.read()
             if data[:2] == b"\x1f\x8b":
                 data = gzip.decompress(data)
@@ -191,9 +193,9 @@ def wb_get(url, cache=True):
         except urllib.error.HTTPError as e:
             if e.code in (403, 404, 410):
                 return None
-            time.sleep(5 * (attempt + 1))
+            time.sleep(30 * (attempt + 1))
         except Exception:
-            time.sleep(5 * (attempt + 1))
+            time.sleep(60 * (attempt + 1))
     print("classicshell: gave up on", url)
     return None
 
@@ -249,10 +251,12 @@ def wayback(seen):
             files[aid] = f"{WB}{ts}id_/{orig}"
     out = []
     for i, t in enumerate(sorted(board)):
-        if i % 20 == 0:
+        if i % 10 == 0:
             print(f"classicshell: topic {i} of {len(board)}", flush=True)
         f = board[t]
-        mine = sorted((v for k, v in caps.items() if k[0] == t), reverse=True)[:PER_TOPIC]
+        # whole topic pages first (one per start), then links to single posts, newest first
+        mine = sorted(((k[2] is None, v) for k, v in caps.items() if k[0] == t), reverse=True)[:PER_TOPIC]
+        mine = [v for _, v in mine]
         pages = [(f"{WB}{ts}/{orig}", wb_get(f"{WB}{ts}id_/{orig}")) for ts, orig in mine]
         pages = [(u, p) for u, p in pages if p]
         title = next((text(m.group(1)) for _, p in pages for m in [re.search(r"View topic - (.*?)</title>", p, re.S)] if m), f"Topic {t}")
