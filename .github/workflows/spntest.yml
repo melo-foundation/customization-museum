@@ -1,11 +1,16 @@
 name: spntest
 
-# Measures Save Page Now submit latency and how many missing urls CDX already has. Changes nothing.
+# Probes Save Page Now. Changes nothing in the repo. With `urls` set: submits each url twice, as a plain fetch
+# (force_get, how downloads are sent) and through its browser (how pages are), and reports what became of each job.
+# Without: measures submit latency on missing adiumxtras urls, and how many missing urls CDX already has.
 on:
   workflow_dispatch:
     inputs:
       n:
         default: "20"
+      urls:
+        description: "Space-separated urls to submit both ways (force_get and browser)"
+        default: ""
 
 permissions:
   contents: read
@@ -21,6 +26,31 @@ jobs:
           import json, os, sys, time, urllib.error, urllib.parse, urllib.request
           sys.path.insert(0, ".")
           import archive
+          auth = os.environ["KEYS"]
+          if os.environ["URLS"].strip():
+              jobs = {}
+              for u in os.environ["URLS"].split():
+                  for file in (False, True):
+                      job, err = archive.spn2(u, auth, file=file)
+                      print(f"{'force_get' if file else 'browser '}  {job or err}  {u}", flush=True)
+                      if job:
+                          jobs[job] = (u, "force_get" if file else "browser")
+                      time.sleep(30)
+              for _ in range(40):
+                  time.sleep(20)
+                  try:
+                      rows = archive.post("/save/status", {"job_ids": ",".join(jobs)}, auth, timeout=60)
+                  except Exception as e:
+                      print("status check failed:", type(e).__name__, e, flush=True)
+                      continue
+                  rows = rows if isinstance(rows, list) else [rows]
+                  done = [r for r in rows if r.get("status") != "pending"]
+                  if len(done) == len(jobs):
+                      break
+              for r in rows:
+                  u, how = jobs.get(r.get("job_id"), ("?", "?"))
+                  print(f"{how:9s} {r.get('status'):8s} {str(r.get('status_ext') or ''):28s} ts={r.get('timestamp')}  {u}", flush=True)
+              sys.exit()
           state = json.load(open("data/archive_state.json"))
           missing = [u for u, v in state.items() if not v.get("ts")]
           print(len(missing), "missing")
@@ -35,7 +65,7 @@ jobs:
               print(f"CDX recheck {host}: {hit}/{len(us)} missing urls already captured", flush=True)
 
           # 2. submit latency, one at a time, generous timeout
-          h = {"User-Agent": archive.UA, "Accept": "application/json", "Authorization": "LOW " + os.environ["KEYS"]}
+          h = {"User-Agent": archive.UA, "Accept": "application/json", "Authorization": "LOW " + auth}
           lat = []
           for u in [u for u in missing if "adiumxtras" in u][: int(os.environ["N"])]:
               t0 = time.time()
@@ -58,3 +88,4 @@ jobs:
         env:
           KEYS: ${{ secrets.ARCHIVE_KEYS }}
           N: ${{ inputs.n }}
+          URLS: ${{ inputs.urls }}
