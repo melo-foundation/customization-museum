@@ -31,11 +31,11 @@ jobs:
               jobs = {}
               for u in os.environ["URLS"].split():
                   for file in (False, True):
-                      job, err = archive.spn2(u, auth, file=file)
+                      job, err = archive.spn2(u, auth, file=file, timeout=120)
                       print(f"{'force_get' if file else 'browser '}  {job or err}  {u}", flush=True)
                       if job:
                           jobs[job] = (u, "force_get" if file else "browser")
-                      time.sleep(30)
+                      time.sleep(60)
               for _ in range(40):
                   time.sleep(20)
                   try:
