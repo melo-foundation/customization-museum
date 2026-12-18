@@ -21,7 +21,21 @@ permissions:
   actions: write
 
 jobs:
+  # MediaFire pages whose file has no copy: fetch the page and submit the file's own link at once (it expires).
+  # A no-op once they are all saved; the save job leaves these links alone.
+  mediafire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: printf '%s' "$KEYS" > .archive-keys
+        env:
+          KEYS: ${{ secrets.ARCHIVE_KEYS }}
+      - run: timeout 3000 python3 archive.py mediafire || true
+      - run: devtools/commit-archive.sh
+
   save:
+    needs: mediafire
     # two runners, so two IPs: archive.org paces submits per IP, and the account allows 7 captures a minute in total
     strategy:
       fail-fast: false

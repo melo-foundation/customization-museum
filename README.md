@@ -12,5 +12,6 @@ Request a URL or a whole program: https://github.com/melo-foundation/customizati
 python3 scrape.py miranda adium     # data/<app>.json
 python3 archive.py check            # find existing Wayback snapshots
 python3 archive.py save [N] [W]     # Save Page Now for the rest (.archive-keys = ACCESS:SECRET)
+python3 archive.py mediafire         # MediaFire pages whose file isn't saved: fetch the page and save the file's link at once
 python3 build.py                    # entries.json
 ```

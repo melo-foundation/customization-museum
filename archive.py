@@ -3,10 +3,11 @@
   python3 archive.py check [SHARDS SHARD BUDGET_S]  # record existing snapshots; parallel jobs each take one shard of the hosts
   python3 archive.py save [N] [W] [S] [SHARDS SHARD]  # Save Page Now for what is still missing: at most N urls, only urls
                                                     # containing S, only hosts in this shard (parallel jobs). W is unused
+  python3 archive.py mediafire [N]     # MediaFire pages whose file has no copy: fetch the page, submit the file's link at once
   python3 archive.py stats
 """
 import glob, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request, zlib
-from lib import ROOT, UA, direct_file, load, pmap, resolved, save
+from lib import ROOT, UA, direct_file, load, pmap, resolved, save, save_resolved
 
 STATE = "archive_state.json"
 TRANSIENT = ("http 429", "http 502", "http 503", "URLError", "TimeoutError")
@@ -484,6 +485,12 @@ def merge(path):
     state, theirs = load(STATE), json.load(open(path, encoding="utf-8"))
     for u, s in theirs.items():
         ours = state.get(u)
+        # what a MediaFire page said about its file (mediafire()) travels with the page's entry whatever else
+        # changed on main meanwhile: a run adds one of these and nothing else to an entry that has a capture
+        if ours:
+            for k in ("gone", "tries"):
+                if s.get(k) and (ours.get(k) is None or k == "tries" and s["tries"] > ours["tries"]):
+                    ours[k] = s[k]
         # a capture this run found missing beats the same capture still recorded on main
         if s.get("lost") and ours and ours.get("ts") == s["lost"]:
             state[u] = s
@@ -538,6 +545,10 @@ RANK = {"page": 0, "download": 0, "preview": 1}
 # Hosts whose downloads only work signed in: Save Page Now would capture the login page, so their downloads aren't
 # submitted (pages and previews still are). WinCustomize: guests can't download (site banner, checked 15 Dec 2026).
 LOGIN_WALLED = {"wincustomize.com"}
+# MediaFire's file links (downloadNNNN.mediafire.com/...) carry a token that expires within the hour; mediafire()
+# submits a fresh one straight off the page, so save leaves them alone: a link from an earlier run would only
+# capture the host's "link expired" page
+EXPIRING = re.compile(r"^download\d+\.mediafire\.com$")
 
 
 def queue_order(want, kinds, state):
@@ -566,7 +577,7 @@ def save_missing(limit, workers=1, match="", shards=1, shard=0):
     want = [u for u in all_urls(kinds) if u in state and state[u].get("ts") is None and state[u].get("fails", 0) < 3 and match in u
             and now - state[u].get("sent", 0) > RESUBMIT_AFTER and mine(u)
             and not (kinds[u][0] == "preview" and kinds[u][1] in state and not state[kinds[u][1]].get("ts"))
-            and not (kinds[u][0] == "download" and host_of(u) in LOGIN_WALLED)]
+            and not (kinds[u][0] == "download" and host_of(u) in LOGIN_WALLED) and not EXPIRING.match(host_of(u))]
     todo = queue_order(want, kinds, state)[:limit]
     print(len(todo), "urls this run,", "authenticated" if auth else "anonymous", flush=True)
     sent = refused = throttled = 0
@@ -615,6 +626,123 @@ def save_missing(limit, workers=1, match="", shards=1, shard=0):
     print(f"done: {sent} submitted, {refused} refused, {throttled} throttled", flush=True)
 
 
+# MediaFire: a download link is a page whose Download button holds the file's own address, on a host that hands the
+# file to anyone who asks (no cookie, no referer) but only for a short while: the address carries a token that
+# expires. Checked 18 Dec 2026: a token 19 days old (in a Wayback capture of the page) redirected to the host's
+# "link expired" page; one 6 minutes old still served the file. So the page is fetched and the button's address
+# submitted to Save Page Now at once, and recorded in resolved.json as the file's link (build.py swaps it in);
+# check() then vets the capture like any other download's. A page's verdict on its own file is kept on the page's
+# state entry: gone (a 404, or a file MediaFire blocks as malware) and tries (fetch-and-save attempts so far).
+MEDIAFIRE = re.compile(r"^https?://(www\.)?mediafire\.com/", re.I)
+BUTTON = re.compile(rb"""<a\b[^>]*\bid=["']downloadButton["'][^>]*>""", re.I)  # attribute order varies
+HREF = re.compile(rb"""\bhref=(["'])(.*?)\1""", re.I)
+MF_TRIES = 3
+
+
+def mf_link(html):
+    """The file's own address from the Download button of a MediaFire page (html: bytes), or None."""
+    m = BUTTON.search(html)
+    h = HREF.search(m.group()) if m else None
+    return h.group(2).decode("utf-8", "replace").replace("&amp;", "&") if h else None
+
+
+def mf_resolve(page):
+    """(link, None): the file's own address, from the Download button of the MediaFire page fetched now.
+    (None, why) when there is none: 'gone' or 'blocked' are MediaFire's verdict on the file (final); anything
+    else (a bot check, a timeout, no button found) is a reason to try again next run."""
+    try:
+        with call(page, timeout=60) as r:
+            html = r.read()
+    except urllib.error.HTTPError as e:
+        return None, "gone" if e.code == 404 else f"http {e.code}"
+    except Exception as e:
+        return None, f"{type(e).__name__} {e}"[:80]
+    link = mf_link(html)
+    if link:
+        return link, None
+    if b"MalwareAdvisory" in html:
+        return None, "blocked"
+    if BOT_CHECK.search(html):
+        return None, "bot check"
+    return None, "no download button"
+
+
+def mf_due(page, found, state, now, eid):
+    """A MediaFire page whose file has no saved copy: nothing resolved for it yet, or the link resolved before
+    (dead by now) has no capture that vetting confirmed, or has a capture that is a web page. Not before the
+    resubmit window, so check() gets to find and vet a capture first."""
+    s = state.get(page) or {}
+    if s.get("gone") or s.get("tries", 0) >= MF_TRIES:
+        return False
+    d = found.get(eid)
+    if not d:
+        return True
+    t = state.get(d) or {}
+    return not (t.get("ts") and t.get("vetted") not in ("html", "blocked")) and now - t.get("sent", 0) > RESUBMIT_AFTER
+
+
+def mediafire(limit=10**9):
+    """Fetch each MediaFire page whose file has no saved copy and submit the file's own link to Save Page Now at
+    once, since the link expires. resolved.json gets entry id -> link (build.py and check() take it from there) and
+    the state records the submit; a later run fetches a fresh link for any that came to nothing."""
+    state, found = load(STATE), resolved()
+    auth = keys()
+    now = time.time()
+    todo = []
+    for f in sorted(glob.glob("data/*.json")):
+        if f.endswith(STATE):
+            continue
+        for e in json.load(open(f, encoding="utf-8")):
+            if isinstance(e.get("download"), str) and MEDIAFIRE.match(e["download"]) and mf_due(e["download"], found, state, now, e["id"]):
+                todo.append((e["id"], e["download"]))
+    todo = todo[:limit]
+    print(len(todo), "MediaFire files to fetch and save,", "authenticated" if auth else "anonymous", flush=True)
+    pace, jobs, sent = Pacer(), {}, 0
+    for eid, page in todo:
+        link, why = mf_resolve(page)
+        if why in ("gone", "blocked"):
+            state.setdefault(page, {"ts": None})["gone"] = why
+            print(why, page, flush=True)
+            save(STATE, state)
+            continue
+        if not link:
+            print(why, page, flush=True)  # a moment's failure: next run
+            continue
+        found[eid] = link  # a later run with a fresh link replaces it
+        s = state.setdefault(page, {"ts": None})
+        d = state.setdefault(link, {"ts": None})
+        job = ts = err = busy = None
+        if auth:
+            job, err = spn2(link, auth, file=True)
+            if job:
+                d.update(sent=int(time.time()), job=job)
+                d.pop("err", None)
+                jobs[job] = link
+                sent += 1
+            elif err:
+                busy = record_error(d, err) == "busy"
+            print(job or err, link, flush=True)
+        else:
+            ts, err = spn(link)
+            busy = bool(err) and is_transient(err)
+            if ts:
+                d.update(ts=ts, saved=int(time.time()))
+                sent += 1
+            print(ts or err, link, flush=True)
+        if not busy:
+            s["tries"] = s.get("tries", 0) + 1  # a submit, or an outright refusal: a fresh link would fare no better
+        save(STATE, state)
+        save_resolved(found)
+        time.sleep(pace.after(is_transient(err)))
+    if auth and jobs:
+        time.sleep(120)  # let the captures finish
+        poll_jobs(jobs, state, auth)
+    save(STATE, state)
+    gone = sum(1 for _, p in todo if (state.get(p) or {}).get("gone"))
+    print(f"done: {sent} submitted, {gone} gone", flush=True)
+    stats()
+
+
 def stats():
     state = load(STATE)
     have = sum(1 for s in state.values() if s.get("ts"))
@@ -628,4 +756,4 @@ def stats():
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "stats"
-    {"check": lambda: check(*(int(a) for a in sys.argv[2:4]), *(float(a) for a in sys.argv[4:5])), "save": lambda: save_missing(int(sys.argv[2]) if len(sys.argv) > 2 else 10**9, int(sys.argv[3]) if len(sys.argv) > 3 else 4, sys.argv[4] if len(sys.argv) > 4 else "", *(int(a) for a in sys.argv[5:7])), "stats": stats, "merge": lambda: merge(sys.argv[2])}[cmd]()
+    {"check": lambda: check(*(int(a) for a in sys.argv[2:4]), *(float(a) for a in sys.argv[4:5])), "save": lambda: save_missing(int(sys.argv[2]) if len(sys.argv) > 2 else 10**9, int(sys.argv[3]) if len(sys.argv) > 3 else 4, sys.argv[4] if len(sys.argv) > 4 else "", *(int(a) for a in sys.argv[5:7])), "mediafire": lambda: mediafire(int(sys.argv[2]) if len(sys.argv) > 2 else 10**9), "stats": stats, "merge": lambda: merge(sys.argv[2])}[cmd]()
