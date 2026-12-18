@@ -32,7 +32,7 @@ def archived(page_ts, download_ts, download):
 # with a saved direct copy are swapped for it before this is checked), dead file hosts, and sites that need a sign-in
 # (archive.LOGIN_WALLED)
 NO_DIRECT = re.compile(r"^https?://([\w-]+\.)*(mediafire|megaupload|rapidshare|4shared|depositfiles|easy-share|"
-                       r"drive\.google|docs\.google|dropbox|wincustomize)\.com/|[?&]attachment_id=", re.I)
+                       r"drive\.google|docs\.google|dropbox)\.com/|[?&]attachment_id=", re.I)
 
 
 def download_kind(download, download_ts):
@@ -293,9 +293,9 @@ if __name__ == "__main__":
     assert download_kind("https://web.archive.org/web/2004/http://x/y.xpi", None) == 2 and download_kind("https://archive.org/download/a/b.wal", None) == 2
     assert download_kind(None, None) == 0 and download_kind("http://x/y.zip", "2") == 1
     for u in ("http://www.mediafire.com/?abc", "https://drive.google.com/file/d/abcdefghijklmnopqrstuv/view", "https://www.dropbox.com/s/a/b.zip",
-              "http://desktopthemes.co/?attachment_id=5", "http://rapidshare.com/files/1/a.rar",
-              "https://www.wincustomize.com/api/skin/1/download"):
+              "http://desktopthemes.co/?attachment_id=5", "http://rapidshare.com/files/1/a.rar"):
         assert download_kind(u, None) == 0, u
+    assert download_kind("https://www.wincustomize.com/explore/windowblinds/1/download", None) == 1  # serves the file to guests
     assert download_kind("https://www.dropbox.com/s/a/b.zip?dl=1", "20200101000000") == 2  # its saved direct copy
     assert front_matter("---\ntitle: A: B\ntags: x, y\n---\nbody") == ({"title": "A: B", "tags": "x, y"}, "body")
     write_index(out)

@@ -312,6 +312,20 @@ HOST_LISTING = 300
 SHARED = re.compile(r"(^|\.)(google|googleusercontent|githubusercontent|github|gstatic|imgur|dropbox|mediafire|sourceforge|deviantart|photobucket|tinypic|imageshack|blogspot|wordpress|wikia|fandom|archive)\.(com|org|net|io|us)$")
 
 
+def requeue_opened(urls, kinds, state):
+    """Downloads on an OPENED host whose capture predates the opening (a sign-in page, then) go back in the save queue:
+    'lost' makes merge() take this over the capture still recorded on main. One we saved ourselves is left to vet().
+    Returns how many."""
+    n = 0
+    for u in urls:
+        s = state.get(u) or {}
+        before = OPENED.get(host_of(u))
+        if before and kinds.get(u, ("",))[0] == "download" and s.get("ts") and s["ts"] != "2" and s["ts"] < before and not s.get("saved"):
+            state[u] = {"ts": None, "lost": s["ts"], **({"fails": s["fails"]} if s.get("fails") else {})}
+            n += 1
+    return n
+
+
 def check(shards=1, shard=0, budget=float("inf")):
     """Look up urls on the Wayback Machine. shards/shard: only hosts whose crc32 % shards == shard (parallel jobs);
     budget: seconds after which no new host or 200-url chunk is started."""
@@ -320,6 +334,10 @@ def check(shards=1, shard=0, budget=float("inf")):
     mine = lambda u: zlib.crc32(host_of(u).encode()) % shards == shard
     kinds = {}
     urls = [u for u in all_urls(kinds) if mine(u)]
+    requeued = requeue_opened(urls, kinds, state)
+    if requeued:
+        print(requeued, "sign-in page captures requeued: the host now serves the file", flush=True)
+        save(STATE, state)
     # urls never looked up come first; then missing urls that saw a failed save (a save that timed out
     # on our side sometimes finished on archive.org's side). Each host is saved as it completes, so a
     # run cut short by the step timeout still keeps what it found.
@@ -543,8 +561,15 @@ RESUBMIT_AFTER = 86400  # a submitted url isn't sent again for a day; check pick
 POLL_EVERY = 25      # submits between status checks
 RANK = {"page": 0, "download": 0, "preview": 1}
 # Hosts whose downloads only work signed in: Save Page Now would capture the login page, so their downloads aren't
-# submitted (pages and previews still are). WinCustomize: guests can't download (site banner, checked 15 Dec 2026).
-LOGIN_WALLED = {"wincustomize.com"}
+# submitted (pages and previews still are). None at present: wincustomize.com was listed here from 15 Dec 2026 on
+# the strength of its "please sign in" banner, but /explore/<cat>/<id>/download hands the file to anyone (our saves
+# of 10 and 11 Dec 2026, and one on 18 Dec 2026, are zip files), so it moved to OPENED.
+LOGIN_WALLED = set()
+# Hosts that needed a sign-in for downloads and no longer do: host -> the start of the timestamp of a capture made
+# since. wincustomize.com: /download redirected guests to a sign-in page until 2022 at least (its captures of
+# 2010-2022 are 302s to it) and since 10 Dec 2026 at latest serves the file. check() puts such captures back in the
+# save queue rather than leave them counted as the file.
+OPENED = {"wincustomize.com": "2026"}
 # MediaFire's file links (downloadNNNN.mediafire.com/...) carry a token that expires within the hour; mediafire()
 # submits a fresh one straight off the page, so save leaves them alone: a link from an earlier run would only
 # capture the host's "link expired" page

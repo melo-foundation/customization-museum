@@ -299,6 +299,22 @@ class ArchiveTest(unittest.TestCase):
         self.assertEqual(got[archive.norm(u)], ("4", u))
         self.assertEqual(got[archive.norm(v)], ("6", v))
 
+    # check(): downloads on a host that has since let guests download are asked for again
+    def test_requeue_opened(self):
+        page = "https://www.wincustomize.com/explore/x/1/"
+        old, ours, fresh, placeholder = (f"https://www.wincustomize.com/explore/x/{i}/download" for i in (1, 2, 3, 4))
+        kinds = {page: ("page", None), old: ("download", page), ours: ("download", page), fresh: ("download", page), placeholder: ("download", page),
+                 "http://a.com/old.zip": ("download", None)}
+        st = {page: {"ts": "2015"}, old: {"ts": "20150415073216"}, ours: {"ts": "2015", "saved": 1}, fresh: {"ts": "20261218140539"},
+              placeholder: {"ts": "2"}, "http://a.com/old.zip": {"ts": "2015"}}
+        self.assertEqual(archive.requeue_opened(list(kinds), kinds, st), 1)
+        self.assertEqual(st[old], {"ts": None, "lost": "20150415073216"})  # the sign-in era: back in the save queue
+        self.assertEqual(st[ours], {"ts": "2015", "saved": 1})  # our own: vet() decides
+        self.assertEqual(st[fresh], {"ts": "20261218140539"})  # since the host opened up
+        self.assertEqual(st[placeholder], {"ts": "2"})
+        self.assertEqual(st["http://a.com/old.zip"], {"ts": "2015"})  # another host
+        self.assertEqual(st[page], {"ts": "2015"})  # a page, not a download
+
     def test_vet_due(self):
         old = time.time() - 3 * 86400
         kinds = {"d": ("download", "p"), "p": ("page", None), "q": ("page", None), "r": ("page", None), "v": ("preview", "p")}

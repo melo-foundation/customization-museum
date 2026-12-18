@@ -11,14 +11,14 @@ on:
         default: "1"
       match:
         default: ""
-      mediafire_only:
-        description: "Only the mediafire job, beside the regular run instead of waiting for it"
+      beside:
+        description: "Run beside the regular run instead of waiting for it (own group, no follow-up run): scope it with limit/match"
         default: "no"
 
 # the next job chains a successor whenever urls are missing, and a newer pending run replaces an older one in
-# the group: a run queued behind the chain never starts. A mediafire-only dispatch has the group to itself.
+# the group: a run queued behind the chain never starts. A run dispatched beside it has a group of its own.
 concurrency:
-  group: ${{ inputs.mediafire_only == 'yes' && 'mediafire' || 'archive' }}
+  group: ${{ inputs.beside == 'yes' && 'archive-beside' || 'archive' }}
   cancel-in-progress: false
 
 permissions:
@@ -43,7 +43,6 @@ jobs:
       - run: devtools/commit-archive.sh
 
   save:
-    if: inputs.mediafire_only != 'yes'
     needs: mediafire
     # two runners, so two IPs: archive.org paces submits per IP, and the account allows 7 captures a minute in total
     strategy:
@@ -54,6 +53,8 @@ jobs:
     timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
+      - run: git fetch -q origin main && git checkout -q FETCH_HEAD -- resolved.json data/archive_state.json
+        if: github.ref != 'refs/heads/main'
       - run: printf '%s' "$KEYS" > .archive-keys
         env:
           KEYS: ${{ secrets.ARCHIVE_KEYS }}
@@ -64,8 +65,9 @@ jobs:
           MATCH: ${{ inputs.match }}
       - run: devtools/commit-archive.sh
 
-  # keep going until nothing is left to save; cron alone proved unreliable
+  # keep going until nothing is left to save; cron alone proved unreliable (a run beside the chain doesn't chain)
   next:
+    if: inputs.beside != 'yes'
     needs: save
     runs-on: ubuntu-latest
     steps:
