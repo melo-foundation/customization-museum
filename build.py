@@ -87,7 +87,8 @@ def windows_versions(e, src):
         return ["Windows 9x"]  # classic Plus!-style .theme packs: 9x generation whatever the upload year
     cat = (e.get("extra") or {}).get("Category", "").replace("/", " ").replace("_", " ")
     tags = " ".join("windows " + t if re.fullmatch(r"\d+(\.1)?", t.strip()) else t for t in e.get("tags") or [])
-    text = " ".join([cat, tags, e["title"]])
+    topic = (e.get("extra") or {}).get("Topic", "")  # forum sources: the thread a file was posted in names its version
+    text = " ".join([cat, tags, e["title"], topic])
     if e["app"] == "Windows 7 Start Orbs":
         text += " windows7"
     found = [name for name, rx in _V if rx.search(text)]
@@ -247,6 +248,7 @@ if __name__ == "__main__":
     assert windows_versions({"app": "Windows Visual Styles", "title": "Solace for XP, Vista and Win7", "tags": []}, "x") == ["Windows XP", "Windows Vista", "Windows 7"]
     assert windows_versions({"app": "Windows Visual Styles", "title": "Mint", "tags": ["10"]}, "x") == ["Windows 10"]
     assert windows_versions({"app": "Windows Logon Screens", "title": "Blue", "tags": [], "extra": {"Category": "customization/skins/windows/logonxp"}}, "x") == ["Windows XP"]
+    assert windows_versions({"app": "Start menu buttons", "title": "Luna Silver", "tags": ["Classic Shell"], "extra": {"Topic": "Windows XP Style Button compilation"}}, "classicshell") == ["Windows XP"]
     assert windows_versions({"app": "Windows Desktop Themes", "title": "Vista feel", "tags": [], "date": "2007-05-01"}, "themeworld") == ["Windows 9x"]
     for t in ("winvista", "WinVistaLogins", "DZVista Pink", "Lovely_vista7", "LonghornProfessional BS", "QueVista 4"):
         assert "Windows Vista" in windows_versions({"app": "Windows Logon Screens", "title": t, "tags": []}, "x"), t
