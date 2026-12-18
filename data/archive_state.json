@@ -13334,6 +13334,8 @@
   "u": "http://download.ps3-themes.com:80/downloads4/25934-Xbox_360_Theme.p3t"
  },
  "http://download.ps3-themes.com/downloads4/25938-B13ND_S_by_Frank_Berserk.p3t": {
+  "job": "spn2-84b52da7cb194238bb6a454f49a74dd670c8dc57",
+  "sent": 1797595853,
   "ts": null
  },
  "http://download.ps3-themes.com/downloads4/25944-G0KU_M1G4TT3_N0_G0KU1_By_Frank_Berserk.p3t": {
@@ -13353,6 +13355,8 @@
   "u": "http://download.ps3-themes.com:80/downloads4/25954-BLACK&GOLDIII.p3t"
  },
  "http://download.ps3-themes.com/downloads4/25955-Elder_Scrolls_V_SKYRIM.p3t": {
+  "job": "spn2-3dc6dc0312eccc6049c4eac173066971f3c057c1",
+  "sent": 1797593651,
   "ts": null
  },
  "http://download.ps3-themes.com/downloads4/25960-Naruto-sharingen.p3t": {
@@ -13372,9 +13376,12 @@
   "u": "http://download.ps3-themes.com:80/downloads4/25982-Flower_Dynamic_Theme_Edited.p3t"
  },
  "http://download.ps3-themes.com/downloads4/25992-Gosha_The_Movie_Official_PS3_Themes.p3t": {
+  "job": "spn2-86314172fe502c81c67c86fa8ec0870e96131e2e",
+  "sent": 1797594979,
   "ts": null
  },
  "http://download.ps3-themes.com/downloads4/26004-Enlightened_by_AyRod-ThaGod.p3t": {
+  "err": "URLError timed out",
   "ts": null
  },
  "http://download.ps3-themes.com/downloads4/26006-Unicorn.p3t": {
@@ -13414,14 +13421,18 @@
   "u": "http://download.ps3-themes.com:80/downloads4/26032-SATURATION_I_SINGLES.p3t"
  },
  "http://download.ps3-themes.com/downloads4/26054-Hokuto_no_Ken_by_bakas13_Iron_Dante.p3t": {
-  "ts": null
+  "saved": 1797593541,
+  "sent": 1797590240,
+  "ts": "20261218103720"
  },
  "http://download.ps3-themes.com/downloads4/26055-prueba_1.p3t": {
   "ts": "20181002133217",
   "u": "http://download.ps3-themes.com:80/downloads4/26055-prueba_1.p3t"
  },
  "http://download.ps3-themes.com/downloads4/26069-Kanu_Unchou_By_Zadkiel_From_AnimugenZ.p3t": {
-  "ts": null
+  "saved": 1797593541,
+  "sent": 1797591323,
+  "ts": "20261218105533"
  },
  "http://download.ps3-themes.com/downloads4/26082-H1SCH00L_DXD_H340_BY_ZADKIEL.p3t": {
   "ts": "20180907195632",
@@ -13432,6 +13443,10 @@
   "u": "http://download.ps3-themes.com:80/downloads4/26086-20490-Jurassic-Park.p3t"
  },
  "http://download.ps3-themes.com/downloads4/26092-Resident_Evil_5_Slideshow_Theme_17_June_2018.p3t": {
+  "err": "failed error:not-found",
+  "fails": 3,
+  "job": "spn2-650bf43d8929a08704b670fd9805310bf4a2e58b",
+  "sent": 1797585987,
   "ts": null
  },
  "http://download.ps3-themes.com/downloads4/26093-SakuraSeriesHentaiSlideshowTheme_10-8-2018.p3t": {
@@ -13439,6 +13454,10 @@
   "u": "http://download.ps3-themes.com:80/downloads4/26093-SakuraSeriesHentaiSlideshowTheme_10-8-2018.p3t"
  },
  "http://download.ps3-themes.com/downloads4/26094-MHA_Izuku.p3t": {
+  "err": "failed error:not-found",
+  "fails": 3,
+  "job": "spn2-ffef12dbdb257f5ed562bd813cf32b63bc9fcf93",
+  "sent": 1797587300,
   "ts": null
  },
  "http://download.ps3-themes.com/downloads4/26095-DeadSpace1-ds1-27-8-2018.p3t": {
@@ -13450,6 +13469,10 @@
   "u": "http://download.ps3-themes.com:80/downloads4/26096-DkS2_Emerald_Herald2018.p3t"
  },
  "http://download.ps3-themes.com/downloads4/26104-The_Legend_Of_Zelda.p3t": {
+  "err": "failed error:no-captures",
+  "fails": 1,
+  "job": "spn2-517d84cd0962d34fcd0d44234cf556f3c2ab3710",
+  "sent": 1797588699,
   "ts": null
  },
  "http://download.ps3-themes.com/downloads4/26105-BABYMETAL_Theme.p3t": {
@@ -13457,9 +13480,17 @@
   "u": "http://download.ps3-themes.com:80/downloads4/26105-BABYMETAL_Theme.p3t"
  },
  "http://download.ps3-themes.com/downloads4/26109-Stranger_Things.p3t": {
+  "err": "failed error:not-found",
+  "fails": 3,
+  "job": "spn2-1022cad2063d0cd2f751c48e67932f3218104c6f",
+  "sent": 1797582459,
   "ts": null
  },
  "http://download.ps3-themes.com/downloads4/26110-Blockbuster_Video.p3t": {
+  "err": "failed error:not-found",
+  "fails": 3,
+  "job": "spn2-3c51e599a9f9d7cfdaeda215c12cfcc57aafe77f",
+  "sent": 1797584868,
   "ts": null
  },
  "http://download.ps3-themes.com/downloads4/26123-G0D_0F_W4R_BY_ZADKIEL_ANIMUGENZ.p3t": {
@@ -48913,6 +48944,7 @@
   "u": "https://blogs.opera.com/news/"
  },
  "http://my.opera.com/community/customize/skins/skin.pl?id=11462": {
+  "err": "URLError timed out",
   "job": "spn2-ff5923dbea326747b1608ed69773342e0c6adf12",
   "sent": 1797495100,
   "ts": null
@@ -50209,6 +50241,7 @@
   "ts": "20261212084759"
  },
  "http://my.opera.com/community/customize/skins/skin.pl?id=303": {
+  "err": "URLError timed out",
   "ts": null
  },
  "http://my.opera.com/community/customize/skins/skin.pl?id=304": {
@@ -50224,7 +50257,10 @@
   "ts": null
  },
  "http://my.opera.com/community/customize/skins/skin.pl?id=306": {
-  "ts": null
+  "saved": 1797588839,
+  "sent": 1797585866,
+  "ts": "20261218092519",
+  "u": "https://blogs.opera.com/news/"
  },
  "http://my.opera.com/community/customize/skins/skin.pl?id=3065": {
   "saved": 1797065474,
@@ -50232,7 +50268,10 @@
   "ts": "20261212084951"
  },
  "http://my.opera.com/community/customize/skins/skin.pl?id=308": {
-  "ts": null
+  "saved": 1797588839,
+  "sent": 1797587182,
+  "ts": "20261218094633",
+  "u": "https://blogs.opera.com/news/"
  },
  "http://my.opera.com/community/customize/skins/skin.pl?id=3081": {
   "saved": 1797066291,
@@ -50240,7 +50279,10 @@
   "ts": "20261212085200"
  },
  "http://my.opera.com/community/customize/skins/skin.pl?id=310": {
-  "ts": null
+  "saved": 1797588839,
+  "sent": 1797588552,
+  "ts": "20261218100916",
+  "u": "https://blogs.opera.com/news/"
  },
  "http://my.opera.com/community/customize/skins/skin.pl?id=3104": {
   "err": "http 429",
@@ -50271,7 +50313,10 @@
   "ts": "20261213122656"
  },
  "http://my.opera.com/community/customize/skins/skin.pl?id=312": {
-  "ts": null
+  "saved": 1797593541,
+  "sent": 1797590066,
+  "ts": "20261218103430",
+  "u": "https://blogs.opera.com/news/"
  },
  "http://my.opera.com/community/customize/skins/skin.pl?id=3126": {
   "saved": 1797168795,
@@ -50279,7 +50324,10 @@
   "ts": "20261213124027"
  },
  "http://my.opera.com/community/customize/skins/skin.pl?id=313": {
-  "ts": null
+  "saved": 1797593541,
+  "sent": 1797591182,
+  "ts": "20261218105305",
+  "u": "https://blogs.opera.com/news/"
  },
  "http://my.opera.com/community/customize/skins/skin.pl?id=3132": {
   "saved": 1797168795,
@@ -50292,7 +50340,10 @@
   "ts": "20261213130452"
  },
  "http://my.opera.com/community/customize/skins/skin.pl?id=314": {
-  "ts": null
+  "saved": 1797593541,
+  "sent": 1797592053,
+  "ts": "20261218110737",
+  "u": "https://blogs.opera.com/news/"
  },
  "http://my.opera.com/community/customize/skins/skin.pl?id=3144": {
   "saved": 1797168795,
@@ -50305,7 +50356,10 @@
   "ts": "20261213132550"
  },
  "http://my.opera.com/community/customize/skins/skin.pl?id=315": {
-  "ts": null
+  "saved": 1797593541,
+  "sent": 1797593428,
+  "ts": "20261218113031",
+  "u": "https://blogs.opera.com/news/"
  },
  "http://my.opera.com/community/customize/skins/skin.pl?id=316": {
   "ts": "20040215001200",
@@ -50317,6 +50371,8 @@
   "ts": "20261212091855"
  },
  "http://my.opera.com/community/customize/skins/skin.pl?id=317": {
+  "job": "spn2-d0fe40b889a3e6262fdd25341a449e3e16d427ab",
+  "sent": 1797594850,
   "ts": null
  },
  "http://my.opera.com/community/customize/skins/skin.pl?id=3170": {
@@ -50325,6 +50381,8 @@
   "ts": "20261212092023"
  },
  "http://my.opera.com/community/customize/skins/skin.pl?id=318": {
+  "job": "spn2-d544bde78139903c10a341e32b896b23c92b4dac",
+  "sent": 1797595730,
   "ts": null
  },
  "http://my.opera.com/community/customize/skins/skin.pl?id=319": {
@@ -117906,7 +117964,7 @@
  "http://windows7themer.com/wp-content/plugins/download-monitor/download.php?id=Svart+VS+Windows+Blind+Theme": {
   "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-fdd9427a790ad54a74cc25d28a0bc72e4e9a90eb",
-  "sent": 1797487046,
+  "sent": 1797583790,
   "ts": null
  },
  "http://windows7themer.com/wp-content/uploads/2012/08/metro_8_by_swapnil36fg-d4qkxtz.jpg": {
@@ -122840,8 +122898,10 @@
   "ts": null
  },
  "http://www.filesubmit.com/dl.php?www.themexp.org+themexp+101594.zip": {
+  "err": "failed error:no-request",
+  "fails": 1,
   "job": "spn2-9ca218eaf29cad3de058a7ef25c413adc385927d",
-  "sent": 1797494408,
+  "sent": 1797582979,
   "ts": null
  },
  "http://www.filesubmit.com/dl.php?www.themexp.org+themexp+101598.zip": {
@@ -123144,6 +123204,10 @@
   "ts": null
  },
  "http://www.filesubmit.com/dl.php?www.themexp.org+themexp+102433.zip": {
+  "err": "failed error:no-request",
+  "fails": 1,
+  "job": "spn2-5f99e35c550360aca46f0e418486e7346bb4112a",
+  "sent": 1797591579,
   "ts": null
  },
  "http://www.filesubmit.com/dl.php?www.themexp.org+themexp+102435.zip": {
@@ -123154,6 +123218,10 @@
   "ts": null
  },
  "http://www.filesubmit.com/dl.php?www.themexp.org+themexp+102452.zip": {
+  "err": "failed error:no-request",
+  "fails": 1,
+  "job": "spn2-858ccbbe4bab4cb7bc271b92b53480dfdabfe48a",
+  "sent": 1797585122,
   "ts": null
  },
  "http://www.filesubmit.com/dl.php?www.themexp.org+themexp+102465.zip": {
@@ -123162,30 +123230,56 @@
   "ts": null
  },
  "http://www.filesubmit.com/dl.php?www.themexp.org+themexp+102539.zip": {
+  "err": "failed error:no-request",
+  "fails": 1,
+  "job": "spn2-87eaac08002e5a553862661b94bc7cd84570f6e1",
+  "sent": 1797586691,
   "ts": null
  },
  "http://www.filesubmit.com/dl.php?www.themexp.org+themexp+102544.zip": {
+  "err": "failed error:no-request",
+  "fails": 1,
+  "job": "spn2-3f3de929a7ee1198f745df83ced4dd858c2e53ae",
+  "sent": 1797590587,
   "ts": null
  },
  "http://www.filesubmit.com/dl.php?www.themexp.org+themexp+102546.zip": {
+  "err": "failed error:no-request",
+  "fails": 1,
+  "job": "spn2-557b3f4e8a898d1574d525703eef3f14350f70c2",
+  "sent": 1797587539,
   "ts": null
  },
  "http://www.filesubmit.com/dl.php?www.themexp.org+themexp+102548.zip": {
+  "err": "failed error:no-request",
+  "fails": 1,
+  "job": "spn2-85fdd9bc887abd23a29b5371868016202455f6d9",
+  "sent": 1797592901,
   "ts": null
  },
  "http://www.filesubmit.com/dl.php?www.themexp.org+themexp+102576.zip": {
+  "err": "failed error:no-request",
+  "fails": 1,
+  "job": "spn2-2a5e1cc5f487b0b191aa9c3b6a18919ba1689343",
+  "sent": 1797589103,
   "ts": null
  },
  "http://www.filesubmit.com/dl.php?www.themexp.org+themexp+102577.zip": {
+  "job": "spn2-50c46a1c3d33cd6a1a229a7d54102c1b8e0d8d9d",
+  "sent": 1797595237,
   "ts": null
  },
  "http://www.filesubmit.com/dl.php?www.themexp.org+themexp+1026.zip": {
+  "job": "spn2-3e7c2082591ead8b5f7fe9aec733cf0b9c668c73",
+  "sent": 1797593889,
   "ts": null
  },
  "http://www.filesubmit.com/dl.php?www.themexp.org+themexp+102624.zip": {
   "ts": null
  },
  "http://www.filesubmit.com/dl.php?www.themexp.org+themexp+102628.zip": {
+  "job": "spn2-d5e320abef4ae0f4ba28cb7db4163c4e7b72398b",
+  "sent": 1797596558,
   "ts": null
  },
  "http://www.filesubmit.com/dl.php?www.themexp.org+themexp+102660.zip": {
@@ -172736,8 +172830,9 @@
   "u": "http://www.gadudodatki.pl:80/dodatki/pobierzDodatek/id/40403/kategoria/dzwonki"
  },
  "http://www.gadudodatki.pl/dodatki/pobierzDodatek/id/40419/kategoria/awatary": {
+  "err": "failed error:internal-server-error",
   "job": "spn2-637330cbdc876ba38c9a0d456b740e5b8bdf749b",
-  "sent": 1797494926,
+  "sent": 1797581905,
   "ts": null
  },
  "http://www.gadudodatki.pl/dodatki/pobierzDodatek/id/40438/kategoria/awatary": {
@@ -173081,21 +173176,37 @@
   "ts": null
  },
  "http://www.gadudodatki.pl/dodatki/pobierzDodatek/id/40944/kategoria/awatary": {
+  "err": "failed error:internal-server-error",
+  "job": "spn2-788328d07c75d54d85b31a5ed3868ec74c73e088",
+  "sent": 1797583915,
   "ts": null
  },
  "http://www.gadudodatki.pl/dodatki/pobierzDodatek/id/40957/kategoria/awatary": {
+  "err": "failed error:internal-server-error",
+  "job": "spn2-e69de73d608eac711a1b4109770479d1247676b0",
+  "sent": 1797585498,
   "ts": null
  },
  "http://www.gadudodatki.pl/dodatki/pobierzDodatek/id/40995/kategoria/awatary": {
+  "err": "failed error:internal-server-error",
+  "job": "spn2-e3863c6e6692b8ee27371edb27819eb021c1b3a3",
+  "sent": 1797587058,
   "ts": null
  },
  "http://www.gadudodatki.pl/dodatki/pobierzDodatek/id/40999/kategoria/awatary": {
+  "err": "failed error:internal-server-error",
+  "job": "spn2-4a16e6089a0632de7ef059d4bfafbad7344a57f2",
+  "sent": 1797588406,
   "ts": null
  },
  "http://www.gadudodatki.pl/dodatki/pobierzDodatek/id/41001/kategoria/awatary": {
+  "err": "http 503",
   "ts": null
  },
  "http://www.gadudodatki.pl/dodatki/pobierzDodatek/id/41010/kategoria/awatary": {
+  "err": "failed error:internal-server-error",
+  "job": "spn2-a6a1a42d0e0de42db5d4f55bc73107c9e9b35c33",
+  "sent": 1797591041,
   "ts": null
  },
  "http://www.gadudodatki.pl/dodatki/pobierzDodatek/id/41015/kategoria/awatary": {
@@ -173103,9 +173214,15 @@
   "u": "http://www.gadudodatki.pl:80/dodatki/pobierzDodatek/id/41015/kategoria/awatary"
  },
  "http://www.gadudodatki.pl/dodatki/pobierzDodatek/id/41022/kategoria/awatary": {
+  "err": "failed error:internal-server-error",
+  "job": "spn2-b7c2bc663f2fb8c4226c9061cdd24a9adae1fcd1",
+  "sent": 1797591935,
   "ts": null
  },
  "http://www.gadudodatki.pl/dodatki/pobierzDodatek/id/41026/kategoria/awatary": {
+  "err": "failed error:internal-server-error",
+  "job": "spn2-19577604c60c0fa2119faa885bba7bb717c04a88",
+  "sent": 1797593308,
   "ts": null
  },
  "http://www.gadudodatki.pl/dodatki/pobierzDodatek/id/41039/kategoria/dzwonki": {
@@ -173117,6 +173234,8 @@
   "u": "http://www.gadudodatki.pl:80/dodatki/pobierzDodatek/id/41041/kategoria/awatary"
  },
  "http://www.gadudodatki.pl/dodatki/pobierzDodatek/id/41065/kategoria/awatary": {
+  "job": "spn2-df81c516305b417213eae8a28cb476209d62d721",
+  "sent": 1797594718,
   "ts": null
  },
  "http://www.gadudodatki.pl/dodatki/pobierzDodatek/id/41085/kategoria/dzwonki": {
@@ -173124,6 +173243,8 @@
   "u": "http://www.gadudodatki.pl:80/dodatki/pobierzDodatek/id/41085/kategoria/dzwonki"
  },
  "http://www.gadudodatki.pl/dodatki/pobierzDodatek/id/41090/kategoria/awatary": {
+  "job": "spn2-b34ee1b76918ee6f4e65fee45d33c39483314251",
+  "sent": 1797595607,
   "ts": null
  },
  "http://www.gadudodatki.pl/dodatki/pobierzDodatek/id/41111/kategoria/awatary": {
@@ -180570,7 +180691,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/23660": {
   "err": "failed error:internal-server-error",
   "job": "spn2-40127ea692b6abd61955daa573f3729e2bbb04e0",
-  "sent": 1797480031,
+  "sent": 1797583673,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/23666": {
@@ -180680,7 +180801,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/23758": {
   "err": "failed error:internal-server-error",
   "job": "spn2-c029695d485e45aa1e2efc78c5f92e87895ac6e0",
-  "sent": 1797489145,
+  "sent": 1797585376,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/23760": {
@@ -180730,7 +180851,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/23798": {
   "err": "failed error:internal-server-error",
   "job": "spn2-21cc6fdcb06656af3838efc8cea5cddad5a8a6de",
-  "sent": 1797490499,
+  "sent": 1797586935,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/23800": {
@@ -180812,7 +180933,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/23840": {
   "err": "failed error:internal-server-error",
   "job": "spn2-98cf625a83c7e2c50b8463aaf2243f1c57182870",
-  "sent": 1797491924,
+  "sent": 1797588260,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/23842": {
@@ -182674,7 +182795,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/24940": {
   "err": "failed error:internal-server-error",
   "job": "spn2-e87e30c800f8a575e0b040943929338a152468b4",
-  "sent": 1797493382,
+  "sent": 1797589338,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/24944": {
@@ -183436,7 +183557,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/25504": {
   "err": "failed error:internal-server-error",
   "job": "spn2-b1b058bbd585c34eda07735dfabb594529b19172",
-  "sent": 1797494753,
+  "sent": 1797590901,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/25510": {
@@ -185208,7 +185329,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/26618": {
   "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-047313bbb22905f6cc2311165da97bf7abb21f85",
-  "sent": 1797448667,
+  "sent": 1797591816,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/26620": {
@@ -185258,7 +185379,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/26642": {
   "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-62ab1725fdd4ce3dc78859edc95e50e74a0a6a50",
-  "sent": 1797480929,
+  "sent": 1797593173,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/26644": {
@@ -185706,7 +185827,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/27000": {
   "err": "URLError [Errno 111] Connection refused",
   "job": "spn2-da9719d67c24b2989d17f75681cfd56fedd394ba",
-  "sent": 1797483400,
+  "sent": 1797595484,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/27006": {
@@ -186766,7 +186887,7 @@
  "http://www.gadudodatki.pl/skiny/show/id/27702": {
   "err": "failed error:internal-server-error",
   "job": "spn2-b000897f4d3b1cd4e645f70a17a903bf981449f8",
-  "sent": 1797464991,
+  "sent": 1797596807,
   "ts": null
  },
  "http://www.gadudodatki.pl/skiny/show/id/27704": {
@@ -222836,6 +222957,8 @@
   "ts": "20111108022350"
  },
  "http://www.msgplus.net/DownloadManager.jpg?DocumentID=1396&Download=true": {
+  "err": "refused error:invalid-host-resolution",
+  "fails": 3,
   "ts": null
  },
  "http://www.msgplus.net/DownloadManager.jpg?DocumentID=13980&Download=true": {
@@ -222848,12 +222971,16 @@
   "ts": "20111108023218"
  },
  "http://www.msgplus.net/DownloadManager.jpg?DocumentID=1401&Download=true": {
+  "err": "refused error:invalid-host-resolution",
+  "fails": 3,
   "ts": null
  },
  "http://www.msgplus.net/DownloadManager.jpg?DocumentID=14025&Download=true": {
   "ts": "20111108015757"
  },
  "http://www.msgplus.net/DownloadManager.jpg?DocumentID=1403&Download=true": {
+  "err": "refused error:invalid-host-resolution",
+  "fails": 3,
   "ts": null
  },
  "http://www.msgplus.net/DownloadManager.jpg?DocumentID=14043&Download=true": {
@@ -231146,9 +231273,12 @@
   "ts": null
  },
  "http://www.msgplus.net/scripts/?act=view&id=385": {
+  "err": "URLError timed out",
   "ts": null
  },
  "http://www.msgplus.net/scripts/?act=view&id=386": {
+  "err": "refused error:invalid-host-resolution",
+  "fails": 3,
   "ts": null
  },
  "http://www.msgplus.net/scripts/?act=view&id=387": {
@@ -231156,6 +231286,8 @@
   "u": "http://msgplus.net/scripts/?act=view&id=387"
  },
  "http://www.msgplus.net/scripts/?act=view&id=388": {
+  "err": "refused error:invalid-host-resolution",
+  "fails": 3,
   "ts": null
  },
  "http://www.msgplus.net/scripts/?act=view&id=389": {
@@ -294850,7 +294982,9 @@
   "ts": "20261216113121"
  },
  "https://drive.usercontent.google.com/download?id=1BKy9HWakIJpIKp4qW9oCgPeigDqbh2s_&export=download": {
-  "ts": null
+  "saved": 1797593541,
+  "sent": 1797593039,
+  "ts": "20261218112400"
  },
  "https://drive.usercontent.google.com/download?id=1BRmEktQ2yn68Do_YKJJZ4cmgHoBMTcZh&export=download": {
   "err": "URLError [Errno 111] Connection refused",
@@ -294969,6 +295103,7 @@
   "ts": "20261217122816"
  },
  "https://drive.usercontent.google.com/download?id=1Hotfk605k0vESGiCm8hAkJU_9xIp390H&export=download": {
+  "err": "URLError timed out",
   "ts": null
  },
  "https://drive.usercontent.google.com/download?id=1I0_UwBfMVSbx_J3cYZxSZ0bCdUTwy9pm&export=download": {
@@ -295121,6 +295256,8 @@
   "ts": "20260227122058"
  },
  "https://drive.usercontent.google.com/download?id=1RGLwyYWokHRYDPtySUFPVnOKO2GDoEWE&export=download": {
+  "job": "spn2-0dac7a3f595c845a7b45832ab971844dab1f733e",
+  "sent": 1797595361,
   "ts": null
  },
  "https://drive.usercontent.google.com/download?id=1RQragM6edesMmyo2RFMlYKJuj0cVL1AB&export=download": {
@@ -295217,7 +295354,9 @@
   "ts": "20261218004226"
  },
  "https://drive.usercontent.google.com/download?id=1VcplQPV7FdrGcyEKMXx806GLdH_CMEHp&export=download": {
-  "ts": null
+  "saved": 1797593541,
+  "sent": 1797589220,
+  "ts": "20261218102022"
  },
  "https://drive.usercontent.google.com/download?id=1WIil7D7uRjPMSyV2CjMKSdAP67CyXrtP&export=download": {
   "err": "failed error:not-found",
@@ -295265,7 +295404,9 @@
   "ts": "20261216044412"
  },
  "https://drive.usercontent.google.com/download?id=1ZeaVUlMop3hBVemmGuiYzZ5Dg0zWZrfR&export=download": {
-  "ts": null
+  "saved": 1797593541,
+  "sent": 1797591697,
+  "ts": "20261218110138"
  },
  "https://drive.usercontent.google.com/download?id=1Zmpvm5x0sqrjdjx5r0LiUoEzMG0EjjCH&export=download": {
   "ts": "20261113035724"
@@ -295297,7 +295438,9 @@
   "ts": "20260219234801"
  },
  "https://drive.usercontent.google.com/download?id=1a6RrLa-JVq8K6gqZrynbK9Cgtz2Dx7T5&export=download": {
-  "ts": null
+  "saved": 1797588839,
+  "sent": 1797586813,
+  "ts": "20261218094013"
  },
  "https://drive.usercontent.google.com/download?id=1aG4JOmzdJJtpYniZBy3MOzKh-u3OG1kQ&export=download": {
   "ts": "20260303061621",
@@ -295475,6 +295618,7 @@
   "ts": "20261216225026"
  },
  "https://drive.usercontent.google.com/download?id=1iqqE8Tvv8kf-oOxpVuNqNN-8PyywsZFv&export=download": {
+  "err": "URLError timed out",
   "ts": null
  },
  "https://drive.usercontent.google.com/download?id=1j5DrNJyWat5A8PnJFwW77FB3E_FMlwoS&export=download": {
@@ -295523,7 +295667,9 @@
   "ts": "20260224195441"
  },
  "https://drive.usercontent.google.com/download?id=1m-brRtS35UftmHyfguPMxtjWwuMNd4ID&export=download": {
-  "ts": null
+  "saved": 1797588839,
+  "sent": 1797585249,
+  "ts": "20261218091410"
  },
  "https://drive.usercontent.google.com/download?id=1mYzkUh0IXIc2DMToRdzU1xXWs1I5hCpD&export=download": {
   "ts": "20261208034426"
@@ -295559,7 +295705,9 @@
   "ts": "20261207110018"
  },
  "https://drive.usercontent.google.com/download?id=1nzmyxh2WT5eykAaJ-H-d6L9OGVJbvrcS&export=download": {
-  "ts": null
+  "saved": 1797593541,
+  "sent": 1797590761,
+  "ts": "20261218104602"
  },
  "https://drive.usercontent.google.com/download?id=1oEiX20du63ouOnNz_ADa6LnlHRgJ8xg4&export=download": {
   "saved": 1797579178,
@@ -295627,6 +295775,8 @@
   "ts": "20260108102741"
  },
  "https://drive.usercontent.google.com/download?id=1qrsZPTEcvdZfzfq1IE0QvnOXpALGiKNk&export=download": {
+  "job": "spn2-4b1cf1a6675fb1bb522ae280cdf31abebdefad32",
+  "sent": 1797594009,
   "ts": null
  },
  "https://drive.usercontent.google.com/download?id=1qsTtYOiUbOXLX_rRi8FUM6qVVzWGFWwh&export=download": {
@@ -295768,6 +295918,8 @@
   "ts": "20261216131040"
  },
  "https://drive.usercontent.google.com/download?id=1yjUkY952HxLiaJfsa9cZPdQF6Jjd8_MV&export=download": {
+  "job": "spn2-3bd8367e6c719ccedfff92c842aa8e0e37d89a40",
+  "sent": 1797596683,
   "ts": null
  },
  "https://drive.usercontent.google.com/download?id=1zBYXchbKqnUetNWVaWuAPUixPSQjQ5v9&export=download": {
@@ -660450,6 +660602,7 @@
   "ts": null
  },
  "https://www.themeworld.com/cgi-bin/dl.pl/themes/dmpbg.zip": {
+  "err": "URLError timed out",
   "ts": null
  },
  "https://www.themeworld.com/cgi-bin/dl.pl/themes/dmpblack.zip": {
@@ -660497,7 +660650,9 @@
   "ts": null
  },
  "https://www.themeworld.com/cgi-bin/dl.pl/themes/dmpcm.zip": {
-  "ts": null
+  "saved": 1797593541,
+  "sent": 1797592767,
+  "ts": "20261218111927"
  },
  "https://www.themeworld.com/cgi-bin/dl.pl/themes/dmpcr.zip": {
   "saved": 1797076141,
@@ -660872,6 +661027,8 @@
   "ts": null
  },
  "https://www.themeworld.com/cgi-bin/dl.pl/themes/dmprotk.zip": {
+  "job": "spn2-1d5c8efb506a6328f19cb836b762564fc18987f2",
+  "sent": 1797593770,
   "ts": null
  },
  "https://www.themeworld.com/cgi-bin/dl.pl/themes/dmprp2.zip": {
@@ -660887,7 +661044,9 @@
   "ts": "20261214101211"
  },
  "https://www.themeworld.com/cgi-bin/dl.pl/themes/dmpsb.zip": {
-  "ts": null
+  "saved": 1797588839,
+  "sent": 1797587418,
+  "ts": "20261218095018"
  },
  "https://www.themeworld.com/cgi-bin/dl.pl/themes/dmpsc.zip": {
   "saved": 1797106529,
@@ -661089,6 +661248,7 @@
   "ts": null
  },
  "https://www.themeworld.com/cgi-bin/dl.pl/themes/dmsbbw.zip": {
+  "err": "refused error:too-many-daily-captures",
   "ts": null
  },
  "https://www.themeworld.com/cgi-bin/dl.pl/themes/dmscwt01.zip": {
@@ -662296,6 +662456,8 @@
   "ts": null
  },
  "https://www.themeworld.com/cgi-bin/dl.pl/themes/eowyn.zip": {
+  "job": "spn2-d7a604703520c14f84b7ea5914cc16882c1c183b",
+  "sent": 1797595108,
   "ts": null
  },
  "https://www.themeworld.com/cgi-bin/dl.pl/themes/epcot.zip": {
@@ -664442,7 +664604,9 @@
   "ts": null
  },
  "https://www.themeworld.com/cgi-bin/dl.pl/themes/haldir.zip": {
-  "ts": null
+  "saved": 1797593541,
+  "sent": 1797588984,
+  "ts": "20261218101624"
  },
  "https://www.themeworld.com/cgi-bin/dl.pl/themes/halfbake.zip": {
   "ts": null
@@ -664657,7 +664821,9 @@
   "ts": null
  },
  "https://www.themeworld.com/cgi-bin/dl.pl/themes/hbbttn.zip": {
-  "ts": null
+  "saved": 1797593541,
+  "sent": 1797590413,
+  "ts": "20261218104014"
  },
  "https://www.themeworld.com/cgi-bin/dl.pl/themes/hchamber.zip": {
   "ts": null
@@ -666072,6 +666238,7 @@
   "ts": null
  },
  "https://www.themeworld.com/cgi-bin/dl.pl/themes/jon_dale.zip": {
+  "err": "URLError timed out",
   "job": "spn2-1d93f38b169787afda3ab3f8f0d7168d12230ec8",
   "sent": 1797495246,
   "ts": null
@@ -675148,6 +675315,7 @@
   "ts": null
  },
  "https://www.themeworld.com/cgi-bin/dl.pl/themes/tcsm.zip": {
+  "err": "URLError timed out",
   "ts": null
  },
  "https://www.themeworld.com/cgi-bin/dl.pl/themes/td-eworm.zip": {
@@ -675989,7 +676157,9 @@
   "ts": "20261212201320"
  },
  "https://www.themeworld.com/cgi-bin/dl.pl/themes/trbrd.zip": {
-  "ts": null
+  "saved": 1797593541,
+  "sent": 1797591463,
+  "ts": "20261218105744"
  },
  "https://www.themeworld.com/cgi-bin/dl.pl/themes/trbycb.zip": {
   "ts": null
