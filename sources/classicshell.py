@@ -175,7 +175,7 @@ def wb_get(url, cache=True):
     path = os.path.join(CACHE, hashlib.sha1(url.encode()).hexdigest())
     if cache and os.path.exists(path):
         return open(path, encoding="utf-8").read()
-    for attempt in range(3):
+    for attempt in range(4):
         wait = _last[0] + 5.0 - time.time()
         _last[0] = time.time() + max(wait, 0)
         if wait > 0:
@@ -186,9 +186,8 @@ def wb_get(url, cache=True):
             if data[:2] == b"\x1f\x8b":
                 data = gzip.decompress(data)
             text = data.decode("utf-8", "replace")
-            if cache:
-                os.makedirs(CACHE, exist_ok=True)
-                open(path, "w", encoding="utf-8").write(text)
+            os.makedirs(CACHE, exist_ok=True)
+            open(path, "w", encoding="utf-8").write(text)
             return text
         except urllib.error.HTTPError as e:
             if e.code in (403, 404, 410):
@@ -197,7 +196,8 @@ def wb_get(url, cache=True):
         except Exception:
             time.sleep(60 * (attempt + 1))
     print("classicshell: gave up on", url)
-    return None
+    # a fresh answer was wanted (a CDX list) but an older one beats none
+    return open(path, encoding="utf-8").read() if os.path.exists(path) else None
 
 
 def cdx(path, since=""):
@@ -297,7 +297,8 @@ def scrape():
         topics = [(f, t, u) for t, u in sorted(topic_urls(pages, f).items()) if t not in SKIP_TOPICS]
         print(f"classicshell f={f}:", len(pages), "listing pages,", len(topics), "topics", flush=True)
         files += [a for group in pmap(topic, topics, 4) for a in group]
-    files += wayback({a["aid"] for a in files})
+    later = wayback({a["aid"] for a in files})
+    files += later
     # a skin's screenshot is a picture posted with it
     shots = {}
     for a in files:
@@ -332,4 +333,10 @@ def scrape():
             download=a["mirror"] or a.get("wayback") or live,
             preview=(a["mirror"] or a.get("wayback")) if image else shots.get(a["post"]),
             tags=tags, extra=extra))
+    if not later:
+        # Wayback's lists failed this run: keep what earlier runs found after the copy rather than drop it
+        have = {e["id"] for e in out}
+        kept = [e for e in load("classicshell.json") or [] if e["extra"].get("Copy of page", "").startswith(WB) and e["id"] not in have]
+        print("classicshell: Wayback gave nothing this time; kept", len(kept), "earlier finds")
+        out += kept
     return out
