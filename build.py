@@ -67,7 +67,7 @@ def classify(app, tags):
 
 # Windows version labels for Windows customization, so each Windows program can be filtered by OS.
 WINDOWS_APPS = {"Windows Desktop Themes", "Windows Visual Styles", "WindowBlinds", "Windows Logon Screens",
-                "Windows Boot Screens", "Windows 7 Start Orbs", "Windows Icons", "CursorXP", "Start menu buttons",
+                "Windows Boot Screens", "Windows 7 Start Orbs", "Windows Icons", "CursorXP", "Start menu buttons", "Classic Shell",
                 "Curtains", "IconPackager", "Suites", "Sound schemes", "Screensavers", "Gadgets", "RightClick", "Tiles"}
 # Vista and Longhorn match inside run-together names too ("winvista", "Lovely_vista7", "LonghornProfessional"),
 # but not ViStart (a start menu app), Vista Style Builder (a tool), "vistas" or "altervista"

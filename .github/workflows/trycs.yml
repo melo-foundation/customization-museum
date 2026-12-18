@@ -7,7 +7,13 @@ permissions:
 jobs:
   t:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: .cache
+          key: scrape-classicshell-x
+          restore-keys: |
+            scrape-classicshell-
       - run: python3 try.py
