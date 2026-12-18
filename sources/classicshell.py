@@ -311,7 +311,7 @@ def scrape():
     for a in sorted(first.values(), key=lambda a: a["aid"]):
         live = f"{LIVE}download/file.php?id={a['aid']}"
         image = a["ext"] in IMG
-        title = re.sub(r"[_]+", " ", a["name"]).strip()
+        title = re.sub(r"[_]+", " ", urllib.parse.unquote(a["name"])).strip()
         if generic(title):
             title = f"{a['topic']} ({title})" if title else a["topic"]
         extra = {"Topic": a["topic"], "Forum file": live, "Copy of page": a["mirror_page"]}
