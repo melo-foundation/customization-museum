@@ -420,12 +420,12 @@ def post(path, data, auth, timeout=20):
         return json.load(r)
 
 
-def spn2(url, auth, file=False):
+def spn2(url, auth, file=False, timeout=20):
     """Submit one url to authenticated Save Page Now without waiting for the capture. Returns (job id|None, error|None);
     poll_jobs reads the outcome later in the run, and the next check finds the capture."""
     try:
         # direct files: a plain GET, the cheapest capture (no HEAD request, no headless browser)
-        body = post("/save", {"url": url, "skip_first_archive": 1, **({"force_get": 1} if file else {})}, auth)
+        body = post("/save", {"url": url, "skip_first_archive": 1, **({"force_get": 1} if file else {})}, auth, timeout)
         if body.get("job_id"):
             return body["job_id"], None
         # refusals come back as 200 with a message (unreachable host, blocked url, daily limit...)
@@ -725,7 +725,13 @@ def mediafire(limit=10**9):
         d = state.setdefault(link, {"ts": None})
         job = ts = err = busy = None
         if auth:
-            job, err = spn2(link, auth, file=True)
+            # the link stays good for a while yet, so a submit archive.org didn't answer gets one more try after the
+            # cooldown (in the runs of 18 Dec 2026, beside the save jobs, every failure was this timeout)
+            for attempt in range(2):
+                job, err = spn2(link, auth, file=True, timeout=90)
+                if job or not is_transient(err):
+                    break
+                time.sleep(pace.after(True))
             if job:
                 d.update(sent=int(time.time()), job=job)
                 d.pop("err", None)

@@ -379,9 +379,10 @@ class ArchiveTest(unittest.TestCase):
         PAGES["/?ok"] = (301, "", f"{WB}/file/ok/a.zip/file")
         PAGES["/file/ok/a.zip/file"] = (200, "text/html", page_for("ok"))
         PAGES["/?busy"] = (200, "text/html", page_for("busy"))
+        PAGES["/?slow"] = (200, "text/html", page_for("slow"))
         PAGES["/?gone"] = (404, "text/html", "gone")
         PAGES["/?bad"] = (200, "text/html", b'<div class="MalwareAdvisory"></div>')
-        entries = [{"id": f"mf-{k}", "download": f"{WB}/?{k}"} for k in ("ok", "busy", "gone", "bad", "done")]
+        entries = [{"id": f"mf-{k}", "download": f"{WB}/?{k}"} for k in ("ok", "busy", "slow", "gone", "bad", "done")]
         data = os.path.join(os.path.dirname(__file__), "_mf_data.json")
         with open(data, "w") as f:
             json.dump(entries, f)
@@ -389,7 +390,8 @@ class ArchiveTest(unittest.TestCase):
         st = {f"{WB}/?done": {"ts": "1"}, done_link: {"ts": "1", "vetted": "file"}}
         found = {"mf-done": done_link}
         box = {}
-        rows = [{"job_id": "j1", "status": "success", "timestamp": "20261218000000", "original_url": link("ok")}]
+        rows = [{"job_id": "j1", "status": "success", "timestamp": "20261218000000", "original_url": link("ok")},
+                {"job_id": "j2", "status": "success", "timestamp": "20261218000001", "original_url": link("slow")}]
         orig = archive.glob, archive.load, archive.save, archive.resolved, archive.save_resolved, archive.keys, archive.spn2, archive.post, archive.GAP_START, archive.GAP_MIN, archive.MEDIAFIRE
         archive.glob = type("g", (), {"glob": staticmethod(lambda pattern: [data])})
         archive.MEDIAFIRE = re.compile(r"^http://127\.0\.0\.1:")  # the fake server stands in for MediaFire
@@ -398,7 +400,16 @@ class ArchiveTest(unittest.TestCase):
         archive.resolved = lambda: dict(found)
         archive.save_resolved = lambda obj: box.setdefault("resolved", obj)
         archive.keys = lambda: "k"
-        archive.spn2 = lambda u, auth, file=False: ("j1", None) if "ok" in u else (None, "refused error:too-many-requests")
+        calls = []
+
+        def spn2(u, auth, file=False, timeout=20):
+            calls.append(u)
+            if "ok" in u:
+                return "j1", None
+            if "slow" in u:  # archive.org doesn't answer the first time
+                return ("j2", None) if calls.count(u) > 1 else (None, "URLError timed out")
+            return None, "refused error:too-many-requests"
+        archive.spn2 = spn2
         archive.post = lambda *a, **k: rows
         archive.GAP_START = archive.GAP_MIN = 0
         try:
@@ -412,6 +423,9 @@ class ArchiveTest(unittest.TestCase):
         self.assertEqual(s[link("ok")]["ts"], "20261218000000")  # the save was polled and recorded
         self.assertNotIn("job", s[link("ok")])
         self.assertEqual(s[f"{WB}/?ok"]["tries"], 1)
+        self.assertEqual(calls.count(link("slow")), 2)  # a timed-out submit is tried once more with the same link
+        self.assertEqual(s[link("slow")]["ts"], "20261218000001")
+        self.assertEqual(s[f"{WB}/?slow"]["tries"], 1)
         self.assertEqual(s[f"{WB}/?gone"]["gone"], "gone")
         self.assertEqual(s[f"{WB}/?bad"]["gone"], "blocked")
         self.assertNotIn("gone", s[f"{WB}/?done"])  # saved already: not fetched

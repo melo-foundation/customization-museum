@@ -33,6 +33,9 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      # a run from a branch starts from main's records: that is where the last run's links and state went
+      - run: git fetch -q origin main && git checkout -q FETCH_HEAD -- resolved.json data/archive_state.json
+        if: github.ref != 'refs/heads/main'
       - run: printf '%s' "$KEYS" > .archive-keys
         env:
           KEYS: ${{ secrets.ARCHIVE_KEYS }}
